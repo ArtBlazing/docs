@@ -4,7 +4,15 @@ description: "Save P1–P3 for Limit and Strategy forms, and control last used v
 icon: "bookmark"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 Order Presets save a complete set of order-form values under **P1**, **P2**, or **P3**. They are different from the quick trigger and amount buttons: those buttons enter one value, while a saved P1–P3 preset recalls a whole form. Open a token → **Limit** or **Strategy** to use them.
+
+
+<TokenPanelDemo initialView="limit" />
 
 ## Where P1–P3 appear
 
@@ -19,11 +27,13 @@ Order Presets save a complete set of order-form values under **P1**, **P2**, or 
 
 Each side has its own P1–P3. The form opens without a selected preset. With **Last used values** inactive, its required fields start blank. The quick buttons below each field remain available, but they do not mean a value has been selected.
 
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="A Limit buy opens with P1–P3 and empty trigger and amount fields.">
     <img src="/assets/guide-screenshots/limit_buy_blank_p123_2026_11.png" alt="Blank Limit buy form with P1, P2, P3, trigger, amount, and expiry controls." width={538} height={1000} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Save and recall a form
 
@@ -34,38 +44,46 @@ Each side has its own P1–P3. The form opens without a selected preset. With **
 
 The screenshot below stops before both actions. Selecting values for a screenshot did not place an order or save P1.
 
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="After choosing a trigger and amount, Save to P1 appears beside Create breakout buy.">
     <img src="/assets/guide-screenshots/limit_buy_preset_edited_2026_11.png" alt="Selected P1 Limit buy form with an unsaved trigger and amount and Save to P1 button." width={538} height={1000} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 **Expiry** and **Add step** are part of the Limit form. A saved Limit preset may contain up to three steps. Review every step after recall before creating orders.
 
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="P1–P3 also appear on DCA Time Interval, with market-cap bounds, order count, and interval.">
     <img src="/assets/guide-screenshots/strategy_dca_presets_2026_11.png" alt="DCA Time Interval buy form with P1, P2, P3 and empty order fields." width={538} height={828} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Show or hide preset rows
 
 Open `/settings` → **Presets**. Switch **Counter trade**, **DCA interval**, **DCA ladder**, **Limit order**, **Trailing SL**, or **Dev Sell** separately. Turning one off hides its P1–P3 row; it does not delete saved values. The switches are on by default, but check your saved state.
 
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Presets has one switch for each of the six supported order types.">
     <img src="/assets/guide-screenshots/settings-presets-refresh-2026-11.png" alt="Presets settings with P1 to P3 order-type switches and Last used values." width={537} height={475} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Last used values
 
 Open **Settings → Presets → Last used values**. When **Active**, each Limit or Strategy tab reopens with the last complete values you entered, even on another token; you do not need to place an order for those values to be remembered. When **Inactive**, the tab opens blank unless you choose P1–P3. Inactive is the default.
 
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Last used values is a separate setting; this example is Inactive.">
     <img src="/assets/guide-screenshots/last_used_values_2026_11.png" alt="Last used values setting explaining when order forms reopen with previous values." width={515} height={270} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 Presets and Last used values belong to your **login** across profiles; Paper has a separate set. A recalled fixed market cap keeps its dollar value on a different token. Check the new token's current market cap and the preview: an intended dip buy can become a **Breakout** buy when its target sits above the current market, and a DCA ladder can place rungs on a different side of the market. See [Limit orders](/features/limit-orders) and [DCA orders](/features/dca-orders) before submitting.

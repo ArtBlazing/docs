@@ -4,6 +4,11 @@ description: "Set automatic exits, choose the percentage reference, and use brea
 icon: "bullseye"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 A **take-profit** attempts to sell after a rise. A **stop-loss** attempts to sell after a fall. In the current **Limit → Selling** builder, the direction of each trigger determines which one you create; there is no separate global Stop loss / Take profit switch.
 
 The form opens with empty trigger and amount fields unless [Last used values or a saved P1–P3 preset](/features/order-presets) supplies them. Check the market-cap reference and every step after recalling values on a different token.
@@ -11,6 +16,9 @@ The form opens with empty trigger and amount fields unless [Last used values or 
 For the exact values accepted by **custom**, see [Custom trigger examples](/features/limit-orders#enter-a-custom-trigger).
 
 You need a holding in the selected wallets.
+
+
+<TokenPanelDemo initialView="limit" initialSide="sell" />
 
 ## Choose the percentage reference first
 
@@ -48,11 +56,13 @@ This reference is captured when you place a manual order; later buys do not move
     </Steps>
 
 {/* Screenshot: limit_sell_take_profit.png | Selling Limit panel with upward trigger, sell amount, and Market / Dynamic style. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Selling Limit panel with upward trigger, sell amount, and Market / Dynamic style.">
     <img src="/assets/guide-screenshots/limit_sell_take_profit.png" alt="Selling Limit panel with upward trigger, sell amount, and Market / Dynamic style." width={752} height={1007} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
   </Tab>
   <Tab title="Stop-loss">
     <Steps>
@@ -71,11 +81,13 @@ This reference is captured when you place a manual order; later buys do not move
     </Steps>
 
 {/* Screenshot: limit_sell_stop_loss.png | Selling Limit panel with downward trigger and sell amount. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Selling Limit panel with downward trigger and sell amount.">
     <img src="/assets/guide-screenshots/limit_sell_stop_loss.png" alt="Selling Limit panel with downward trigger and sell amount." width={752} height={960} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
   </Tab>
 </Tabs>
 
@@ -97,11 +109,13 @@ In thin liquidity, selling an entire position at once can push the price down. *
 The Dynamic option appears only for take-profit steps. Stop-loss steps remain Market. You can also select Dynamic for future automatic take-profit levels in [Auto orders](/features/settings/auto-tp-sl#choose-how-a-take-profit-sells).
 
 {/* Screenshot: limit_sell_mixed_steps.png | One upward and one downward step with Create orders. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="One upward and one downward step with Create orders.">
     <img src="/assets/guide-screenshots/limit_sell_mixed_steps.png" alt="One upward and one downward step with Create orders." width={752} height={1017} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 If Cove says **Entry target already passed**, no orders were placed for those invalid targets. Adjust the percentages and review again.
 

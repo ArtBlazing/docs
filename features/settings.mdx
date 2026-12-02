@@ -4,30 +4,37 @@ description: "Use the current Settings menu to find trading controls, presets, a
 icon: "sliders"
 ---
 
-Send `/settings` and check the active profile shown at the top. The main menu now places the most used controls directly in **Trading guardrails**, **Trade Panel**, **Auto orders**, **Amounts**, **Presets**, **Autobuy**, and **Monitor**. Security and notification choices are below them.
+import { SettingsDemo } from "/snippets/settings-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
 
-<div className="cove-guide-figure">
-  <Frame caption="Current Settings menu. The values shown are saved choices for this account, not recommended defaults.">
-    <img src="/assets/guide-screenshots/settings-hub-refresh-2026-11.png" alt="Settings root with Trading guardrails, Trade Panel, Auto orders, Amounts, Presets, Autobuy, Monitor, Security and 2FA, Notifications, and Language." width={513} height={1052} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+Send `/settings` and check the active profile shown at the top. The root gives direct access to **Trading guardrails**, **Trade Panel**, **Positions Panel**, **Auto orders**, **Auto alerts**, **Amounts**, **Presets**, **Autobuy**, and **Monitor**. **Perps** appears when available for your account and profile. Security, notifications and language are below the trading controls.
+
+<SettingsDemo />
+
+The example shows the controls without changing your account. The real menu displays your saved states and may omit gated features.
 
 ## Where to go
 
+<Accordion title="Every setting and where it opens">
 | Button in `/settings` | What it opens |
 |---|---|
 | **Trading guardrails** | [Slippage, scam warnings, liquidity and impact checks, trade-size confirmations, gas surplus, and group-link trading](/features/settings/guardrails) |
 | **Trade Panel** | [Buy/Sell confirmation, wallet visibility, PnL display, Capital Display, chart and extra links](/features/settings/trade-panel) |
+| **Positions Panel** | [Sell links, confirmation, supply percentage and 24h PnL display](/features/settings/position-panel) |
 | **Auto orders** | [Separate automatic exit templates for Market buys and Limit & DCA fills](/features/settings/auto-tp-sl) |
+| **Auto alerts** | [Future-buy target alerts and their enabled state](/features/auto-alerts) |
 | **Amounts** | [Market Buy/Sell buttons, Limit amounts and trigger presets, and quick Sell links](/features/settings/trade-panel#amounts-and-limit-triggers) |
 | **Presets** | [Saved P1–P3 order forms and Last used values](/features/order-presets) |
 | **Autobuy** | [Auto-buy on paste, its amount, market-cap and liquidity bounds, and Skip holdings](/features/settings/auto-buy) |
 | **Monitor** | [Recent-token or Positions shortcuts at the top of a market token panel](/features/settings/trade-panel#monitor) |
-| **Security & 2FA** | [Receive transfers, two-factor authentication, and Trading lock](/features/settings/security) |
+| **Security & 2FA** | [Receive transfers, two-factor authentication, Trading lock, and Devices](/features/settings/security) |
 | **Notifications** | [Telegram updates and optional Pushover phone alerts](/features/settings/notifications) |
+| **Perps** | [Perps visibility, liquidation alerts, amount presets, order input and wallet](/features/settings/perps), when available |
 | **Language** | [English or Chinese](/features/settings/language) |
 
-The **Panel settings** button in `/positions` opens position-list controls, including Sell 100% links and confirmation. See [Position display and filters](/features/settings/position-panel). Token-panel **Customize** can open the same Trade Panel options in context.
+</Accordion>
+
+The **Panel settings** button in `/positions` opens the same Positions Panel screen, including 24h PnL display. Token-panel **Customize** opens the same **Trade Panel / Amounts / Monitor** tabs in context; Back returns to the token panel.
 
 ## Which settings follow your profile?
 
@@ -42,7 +49,7 @@ Profiles can [copy trading settings](/essentials/profiles) when created. A displ
 | Trading wallets | `/wallets` or the trading panel's wallet selector |
 | Split Total / Per Wallet, variance, delay, primary first | [Multi-wallet preferences](/features/multi-wallet-trading) |
 | Position filters, hidden tokens, and sort order | `/positions` → **Filters**, **Hidden**, or **Sort** |
-| Manual and automatic token price alerts | `/alerts` → [Alerts](/features/price-alerts) or [Auto alerts](/features/auto-alerts) |
+| Manual token price alerts | `/alerts` → [Alerts](/features/price-alerts) |
 | Trader and wallet notification rules | `/track` → [Tracker](/features/trader-alerts) or [Confluence](/features/confluence) |
 | Profile name, copying settings, archive/restore | `/profiles` |
 | Agent permissions and spending limits | [MCP guide](/builders/mcp-tools) |

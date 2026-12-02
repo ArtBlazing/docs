@@ -1,0 +1,43 @@
+---
+title: "Perps settings"
+description: "Control Perps visibility, liquidation warnings, amount presets, and order input."
+icon: "sliders"
+---
+
+Open `/settings` → **Perps**, or choose **Customize** on a Perps market card. These controls belong to the active profile. They appear only when your Cove account has Perps access.
+
+| Control | Effect |
+|---|---|
+| **Perps · On/Off** | Show or hide Perps in this profile |
+| **Liquidation alerts** | Choose when Cove warns that a position is approaching liquidation |
+| **Amount presets** | Edit the four Long/Short quick amounts |
+| **Order input** | Choose **Size** or **Margin** for USD entry |
+| **Perps wallet** | Inspect the designated wallet and reach its transfer controls |
+
+<Frame caption="The Perps settings for the active profile in Telegram.">
+  <img src="/assets/guide-screenshots/settings-perps-2026-12.png" alt="Cove Perps settings with Perps toggle, liquidation alerts, amount presets, order input and wallet controls." width={536} height={597} className="cove-guide-screenshot" />
+</Frame>
+
+Turning Perps off requires the profile to have **no open positions, open orders, balance or in-progress transfer**. If Cove cannot confirm that state, it leaves Perps on and gives a reason. Turning it off in one profile does not close positions for you.
+
+## Liquidation alerts
+
+Choose **All** for warnings at 50%, 75% and 90% of the buffer to liquidation used, **Urgent only** for 90%, or **Off**. Turning warnings off requires a confirmation. Fills and liquidations can still send notifications when warnings are off. These thresholds describe risk alerts, not an automatic stop-loss or a promise to prevent liquidation.
+
+## Amount presets
+
+Open **Amount presets** and switch between **Margin** and **Order Size**. Edit any of the four buttons or use **Reset defaults** for the selected list. The chosen values appear on both Perps market and limit panels.
+
+<Accordion title="See the four amount presets">
+  <Frame caption="Margin and Order Size have separate lists of four editable quick amounts.">
+    <img src="/assets/guide-screenshots/settings-perps-presets-2026-12.png" alt="Cove Perps amount presets in Margin mode with four editable amounts and an Order Size tab." width={543} height={493} className="cove-guide-screenshot" />
+  </Frame>
+</Accordion>
+
+The **Order input** setting decides which list the USD buttons use. With **Size**, a button names the position's USD notional; with **Margin**, it names the initial collateral and the panel also shows the resulting size. Changing leverage while in Margin mode keeps the margin amount and changes the size. Review the final quote after switching modes or editing a preset.
+
+## Perps wallet
+
+Each profile uses one perps wallet. **Perps wallet** shows the currently designated wallet and gives access to transfers. Before the first transfer, Cove asks you to pick a wallet if the profile has more than one. Changing an active wallet is restricted while funds, positions, orders or transfers remain. See [Perps setup and funding](/features/perps).
+
+The unrelated **Positions Panel → 24h PnL display** setting controls how both On-chain and Perps PnL appears on `/start` and `/positions`; it does not change order size or trading risk.

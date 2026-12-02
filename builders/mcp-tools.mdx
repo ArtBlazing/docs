@@ -25,22 +25,20 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 <Note>
   **Access is enabled by Cove, then controlled by you.** The MCP is off by default. Cove
   switches on agent access for your **account** (once — not per profile or wallet). After
-  that, everything else is yours to manage in Telegram with **`/agent`**: which kind of
+  that, everything else is yours to manage in Telegram with **`/agent`** (or **`/mcp`**): which kind of
   token, which wallets, whether money can leave, and how much an agent may spend.
   See [Requesting access](#requesting-access).
 </Note>
 
 <Info>
-  **What's new (September 2026)**
+  **Current capabilities**
 
   - **Global tokens** covering your whole account, alongside per-profile tokens.
   - **Self-serve controls in `/agent`:** pick wallets, switch **Money-out** on per
     wallet, and set your own **spending limits** — no support ticket needed.
   - **Connect AI apps (OAuth):** connect apps that support MCP sign-in without pasting a
     token, approved from Telegram.
-  - **New tools:** `get_capabilities`, `reconcile_market_order`, `get_trade_surplus_offer`,
-    profile & wallet management, bridge authorization, the wallet marketplace, and
-    private disperse — 66 tools in total.
+  - **Live tool discovery:** `get_capabilities` and `tools/list` show the current tool set for your token. Where your account has access, Lighter Perps tools cover market research, explicit funding, positions, TP/SL and limit orders.
   - **Stronger trade safety:** high-impact confirmations are now tied to the exact quote
     you saw, and every market order can be reconciled to an authoritative fill.
 </Info>
@@ -67,6 +65,7 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - [Gas-surplus offers](#gas-surplus-offers)
 - [Notifications & webhooks](#notifications--webhooks)
 - [Tool reference](#tool-reference)
+- [Perps tools](#perps-tools)
 - [Errors & availability](#errors--availability)
 - [Need help?](#need-help)
 
@@ -88,6 +87,7 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - **Move funds** *(needs Money-out)* — withdraw to an external wallet, send USDC to
   another Cove user, move tokens between your own wallets, bring USDC home from other
   chains, buy aged wallets from the marketplace, and privately fund your own wallets.
+- **Trade Perps when enabled** — read Lighter markets and balances, explicitly transfer into or out of the Perps balance, open and manage leveraged positions, and place or cancel Perps limit orders. Perps tools are hidden when the rollout gate is off and unavailable in Paper mode.
 
 Read-only tokens can see and research, but can never trade, change anything, or move
 money.
@@ -847,6 +847,8 @@ JSON to it for market and transfer orders:
 Everything your agent can call, grouped by what it does. `tools/list` (and
 `get_capabilities`) always show the exact, current arguments.
 
+Type `/mcp` if you prefer the short alias for the same Telegram agent controls as `/agent`.
+
 - **Needs:** **read** = any token; **RW** = read-write token with trade on the target;
   **RW + money-out** = read-write with Money-out on the source wallet; **Global RW** = a
   Global read-write token.
@@ -894,6 +896,23 @@ Everything your agent can call, grouped by what it does. `tools/list` (and
 
 Buys use the wallet profile's slippage setting; a sell can pass `slippageBps` for that
 call. Check `get_settings` for the stored and effective profile values.
+
+### Perps tools
+
+These tools appear only when Lighter Perps is enabled for your account and the deployment. Perps uses one designated EVM wallet per profile and a **separate Perps USDC balance**. Opening, closing, TP/SL and collateral changes do not silently transfer on-chain funds. Read [Perps setup and funding](/features/perps) before allowing an agent to trade.
+
+| Tool | Purpose |
+|---|---|
+| `perps_list_markets`, `perps_get_market` | Find live markets and inspect a market |
+| `perps_get_account`, `perps_get_wallet` | Read the Perps balance, positions, and designated wallet |
+| `perps_quote` | Preview a market action without sending an order |
+| `perps_transfer`, `perps_get_transfer`, `perps_bring_home` | Move funds explicitly to/from Perps and inspect or continue a parked return |
+| `perps_open_position`, `perps_close_position` | Open or close a position |
+| `perps_set_tpsl`, `perps_add_collateral` | Manage an exit or add collateral from free Perps balance |
+| `perps_set_wallet` | Change the designated wallet only when the old wallet is empty and inactive |
+| `perps_list_orders`, `perps_place_limit_order`, `perps_cancel_order` | Inspect, place, or cancel Perps limit orders |
+
+Write tools require a read-write token with trade permission for the designated wallet. Opens count against spending limits by **position notional**; adding collateral counts by the added USD amount. A high-leverage or large-collateral open can require a second, quote-bound confirmation. Each write needs a fresh idempotency key and should be reconciled with the relevant read tool before retrying an uncertain result. See the live tool schema for the exact fields and current availability.
 
 ### Automate (limit orders)
 

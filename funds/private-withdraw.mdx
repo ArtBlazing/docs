@@ -6,13 +6,13 @@ icon: "arrow-up-right-from-square"
 
 Private Withdraw routes a payment through exchanges, with optional splits and delays, to **one external address**. You pay from **Solana USDC**; where the output-asset choice is enabled, the recipient can receive a supported stablecoin or the network's native asset.
 
-<Note>This feature is available only on enabled accounts. Look for **Private Withdraw** in `/withdraw`. Standard [Withdraw](/funds/withdraw) remains the alternative.</Note>
+<Note>This feature is available only on enabled accounts. In the current `/withdraw` form, use the inline **Private** toggle for a simple route. Choose **Configure** in its preview to open the full Private Withdraw flow in Cove Wallets. [Standard Withdraw](/funds/withdraw) is available with Private off.</Note>
 
 ## Create a private withdrawal
 
 <Steps>
   <Step title="Choose the paying wallet">
-    Open `/withdraw` → **Private Withdraw**. In Cove Wallets, choose a source holding **Solana USDC**.
+    Open `/withdraw`, select **Private**, then **Configure** to open Cove Wallets. Choose a source holding **Solana USDC**.
   </Step>
   <Step title="Enter the destination">
     Under **Where does it go?**, enter the address and select its network. Where offered, select the asset the recipient will receive. Check the address, network, and asset carefully.

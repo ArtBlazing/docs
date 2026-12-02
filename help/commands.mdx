@@ -10,7 +10,7 @@ Send commands to the [Cove Trading](https://t.me/cove_trading_bot) bot in Telegr
 
 | Command | Opens |
 |---|---|
-| `/start` | Main menu and onboarding |
+| `/start` | Main menu, balances, and optional On-chain / Perps 24h PnL |
 | `/chains` | Current list of recognized networks; check the relevant panel for route availability |
 | `/wallets` | Wallets and trading selection |
 | `/accounts` | Alias for Wallets |
@@ -18,9 +18,10 @@ Send commands to the [Cove Trading](https://t.me/cove_trading_bot) bot in Telegr
 | `/deposit` | Deposit addresses |
 | `/bridge` | Parked funds and bridge approvals |
 | `/withdraw` | External stablecoin withdrawal |
-| `/transfer` | USDC transfer, disperse, and collect |
-| `/positions` | Holdings |
-| `/orders` | Orders in the active profile |
+| `/transfer` | On-chain USDC transfer, disperse, collect, send to a Cove user, and Perps funding where available |
+| `/perps` | Perps markets, balance, and funding when your account has access |
+| `/positions` | On-chain holdings and, where available, Perps positions |
+| `/orders` | On-chain orders and, where available, Perps orders in the active profile |
 | `/track` | [Unified Tracker](/features/trader-alerts) for traders, [public wallets](/features/wallet-tracker), Leaderboard, and [Confluence](/features/confluence), when available |
 | `/trending` | [Trending tokens](/features/token-discovery#trending) by time window and chain |
 | `/runners` | [Token gainers](/features/token-discovery#runners) by time window and chain |
@@ -35,7 +36,8 @@ Send commands to the [Cove Trading](https://t.me/cove_trading_bot) bot in Telegr
 | Command | Opens |
 |---|---|
 | `/settings` | Settings hub |
-| `/lock` | Lock trading immediately when the optional trading lock is enabled; unlock from Security with an authenticator code |
+| `/lock` | Lock trading immediately when the optional trading lock is enabled |
+| `/unlock` | Enter an authenticator code to unlock trading, then return to the refused action to review it |
 | `/slippage` | Slippage control |
 | `/trade_panel_settings` | Trade panel preferences |
 | `/autobuy` | Auto-buy on paste |
@@ -45,7 +47,7 @@ Send commands to the [Cove Trading](https://t.me/cove_trading_bot) bot in Telegr
 | `/docs` | Documentation |
 | `/bots` | Primary and backup bots |
 | `/help` | Current command help |
-| `/agent` | Agent controls; see the [MCP guide](/builders/mcp-tools) |
+| `/agent` or `/mcp` | Agent controls; see the [MCP guide](/builders/mcp-tools) |
 
 ## Commands that reply to a token panel
 

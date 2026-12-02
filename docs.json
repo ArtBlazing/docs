@@ -4,9 +4,12 @@
   "theme": "mint",
   "colors": {
     "primary": "#007AFF",
-    "light": "#007AFF",
-    "dark": "#60A5FA"
+    "light": "#65ADFF",
+    "dark": "#007AFF"
   },
+  "fonts": { "family": "Inter" },
+  "appearance": { "default": "system" },
+  "background": { "color": { "light": "#FFFFFF", "dark": "#05090f" } },
   "favicon": "/assets/favicon.svg",
   "navigation": {
     "tabs": [
@@ -14,11 +17,12 @@
         "tab": "User guide",
         "groups": [
           {
-            "group": "Essentials",
+            "group": "Get started",
             "pages": [
               "essentials/introduction",
-              "essentials/supported-chains",
               "essentials/getting-started",
+              "essentials/paper-trading",
+              "essentials/supported-chains",
               "essentials/accounts",
               "essentials/fees-structure",
               "features/referrals"
@@ -26,11 +30,7 @@
           },
           {
             "group": "Using Cove",
-            "pages": [
-              "essentials/navigating-cove",
-              "essentials/mini-apps",
-              "essentials/paper-trading"
-            ]
+            "pages": ["essentials/navigating-cove", "essentials/mini-apps"]
           },
           {
             "group": "Wallets & funds",
@@ -66,33 +66,39 @@
               "features/trading",
               "features/token-discovery",
               "features/token-panel",
-              "features/multi-wallet-trading",
+              "features/multi-wallet-trading"
+            ]
+          },
+          {
+            "group": "Orders",
+            "pages": [
+              "features/orders-overview",
+              "features/order-presets",
+              "features/limit-orders",
+              "features/take-profit-stop-loss",
+              "features/trailing-stop",
+              "features/dca-orders",
+              "features/dev-sell",
+              "features/counter-sell",
+              "features/managing-orders"
+            ]
+          },
+          {
+            "group": "Perps",
+            "pages": [
+              "features/perps",
+              "features/perps-trading",
+              "features/perps-orders"
+            ]
+          },
+          {
+            "group": "Alerts & tracking",
+            "pages": [
               "features/trader-alerts",
               "features/confluence",
               "features/wallet-tracker",
-              {
-                "group": "Order guides",
-                "icon": "crosshairs",
-                "pages": [
-                  "features/orders-overview",
-                  "features/order-presets",
-                  "features/limit-orders",
-                  "features/take-profit-stop-loss",
-                  "features/trailing-stop",
-                  "features/dca-orders",
-                  "features/dev-sell",
-                  "features/counter-sell",
-                  "features/managing-orders"
-                ]
-              },
-              {
-                "group": "Alerts",
-                "icon": "bell",
-                "pages": [
-                  "features/price-alerts",
-                  "features/auto-alerts"
-                ]
-              }
+              "features/price-alerts",
+              "features/auto-alerts"
             ]
           },
           {
@@ -115,6 +121,7 @@
               "features/settings/auto-buy",
               "features/settings/auto-tp-sl",
               "features/settings/position-panel",
+              "features/settings/perps",
               "features/settings/group-links",
               "features/settings/notifications",
               "features/settings/receive-transfers",
@@ -138,9 +145,7 @@
         "groups": [
           {
             "group": "For groups & channels",
-            "pages": [
-              "groups/cove-buy"
-            ]
+            "pages": ["groups/cove-buy"]
           }
         ]
       },
@@ -149,16 +154,11 @@
         "groups": [
           {
             "group": "Integrations",
-            "pages": [
-              "builders/deep-links",
-              "builders/mcp-tools"
-            ]
+            "pages": ["builders/deep-links", "builders/mcp-tools"]
           },
           {
             "group": "Brand",
-            "pages": [
-              "design-system/brand-kit"
-            ]
+            "pages": ["design-system/brand-kit"]
           }
         ]
       }
@@ -169,12 +169,12 @@
     "dark": "/assets/logo-white.png"
   },
   "navbar": {
-    "links": [
-      {
-        "label": "Launch Cove",
-        "href": "https://t.me/cove_trading_bot"
-      }
-    ]
+    "links": [{ "label": "Website", "href": "https://cove.trade" }],
+    "primary": {
+      "type": "button",
+      "label": "Open Cove",
+      "href": "https://t.me/cove_trading_bot"
+    }
   },
   "footer": {
     "socials": {
@@ -186,8 +186,14 @@
       {
         "header": "Legal",
         "items": [
-          { "label": "Privacy Policy", "href": "https://www.cove.trade/privacy" },
-          { "label": "Terms of Service", "href": "https://www.cove.trade/terms" }
+          {
+            "label": "Privacy Policy",
+            "href": "https://www.cove.trade/privacy"
+          },
+          {
+            "label": "Terms of Service",
+            "href": "https://www.cove.trade/terms"
+          }
         ]
       }
     ]

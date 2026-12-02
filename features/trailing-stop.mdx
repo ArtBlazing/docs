@@ -4,9 +4,17 @@ description: "Follow a token's peak and sell if it falls by your chosen percenta
 icon: "chart-line"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 A trailing stop tracks the highest price since you placed it. It attempts to sell when the price falls by the **Trailing %** from that peak.
 
 For example, a 20% trail begins at a peak of 1m market cap with an illustrative 800k threshold. If the peak rises to 1.5m, the threshold rises to about 1.2m. It does not move down just because the price falls.
+
+
+<TokenPanelDemo initialView="limit" initialTab="trailing" initialSide="sell" />
 
 ## Create from the panel
 
@@ -29,11 +37,13 @@ For example, a 20% trail begins at a peak of 1m market cap with an illustrative 
 </Steps>
 
 {/* Screenshot: trailing_blank_p123_2026_11.png | Trailing SL blank fields and P1–P3. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Trailing SL opens with empty required fields, quick choices, and P1–P3 slots.">
     <img src="/assets/guide-screenshots/trailing_blank_p123_2026_11.png" alt="Blank Trailing SL form with trail choices, sell-size choices, expiry, and P1–P3." width={538} height={469} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Use the reply command
 

@@ -1,0 +1,46 @@
+---
+title: "Perps limit orders and exits"
+description: "Place an entry, set take profit or stop loss, then inspect active Perps orders."
+icon: "list-check"
+---
+
+Perps has its own **Entry limit orders** and **Exit limit orders**. Open a market card's **Active orders**, or send `/orders` and choose the **Perps** tab. On-chain token orders are in the separate **On-chain** tab.
+
+## Set a limit entry
+
+Open the market's **Limit** panel. Choose **Long** or **Short**, the target **price**, size or margin, and leverage. Review the side, target, amount and profile before placing the order. The required collateral must fit the profile's free Perps balance; a resting order can hold funds that are then unavailable for another action.
+
+The limit panel says how long the entry may remain open; the captured panel shows **up to 28 days**. An order only fills at its price or better when the market reaches it, and can remain unfilled or expire.
+
+<Frame caption="Perps limit entry: pick side, target price, margin or size, and leverage before placing.">
+  <img src="/assets/guide-screenshots/perps-limit-entry-2026-12.png" alt="BTC Perps limit entry panel with Long and Short, price presets, margin presets, leverage and final action." width={543} height={466} className="cove-guide-screenshot" />
+</Frame>
+
+In custom price fields, `+10` and `-5` mean percentage changes, while `69k`, `$150.5` and `150` are **prices**. A perp target is a market price, not a token market cap. The panel's current example and quote determine how the value will be interpreted.
+
+An unfilled entry appears under **Entry limit orders**. The card offers **Edit**, **Cancel**, and a count-aware **cancel all** action. Editing an entry can cancel and replace the old order; check the resulting active order after the confirmation. A cancellation does not reverse a fill that happened first.
+
+## Set take profit and stop loss
+
+Open **TP/SL** from an active Perps position. Enter targets in price or percentage terms as the current panel permits, review the portion to exit and confirm. These are position-linked exit orders. A target's trigger uses Lighter's mark price, and a triggered order can still fill at a different execution price.
+
+Percentage targets on this panel use the position's **average entry price**. The take-profit and stop-loss tabs can be combined in one setup; review both resulting prices before submitting.
+
+<Accordion title="See take-profit and stop-loss examples">
+  <Frame caption="A take-profit target chosen from percentage presets.">
+    <img src="/assets/guide-screenshots/perps-take-profit-2026-12.png" alt="BTC Perps TP/SL panel with a 25 percent take-profit target selected." width={542} height={432} className="cove-guide-screenshot" />
+  </Frame>
+  <Frame caption="A combined take-profit and stop-loss setup, with both target prices visible.">
+    <img src="/assets/guide-screenshots/perps-take-profit-stop-loss-2026-12.png" alt="BTC Perps TP/SL panel with take profit at plus 25 percent and stop loss at minus 10 percent." width={542} height={432} className="cove-guide-screenshot" />
+  </Frame>
+</Accordion>
+
+The market card lists the active legs under **Exit limit orders**, with **Edit** and **Cancel** on eligible rows. Cancelling one leg leaves the position open and does not imply the other leg was cancelled. When several TP or SL legs exist, use the TP/SL panel to manage the set. **Cancel all** names the count and asks for confirmation.
+
+## Check status and notifications
+
+In `/orders` → **Perps**, check the active profile and market before editing or cancelling. The market card's **Active orders** count includes both entry and exit orders. A filled order belongs in the resulting position or trade receipt rather than in the active list.
+
+If trading is locked, use **Unlock** on the refusal or `/unlock`. A successful unlock does not silently submit the financial action: return to the still-live card or use **Back** to the reopened screen, review its values and tap again. See [2FA and trading lock](/features/settings/security).
+
+For on-chain token limits, DCA, Dev Sell and other strategies, use [Order guides](/features/orders-overview). Their trigger units and execution rules differ from Perps.

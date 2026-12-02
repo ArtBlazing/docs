@@ -1,0 +1,46 @@
+---
+title: "Perps on Lighter"
+description: "Set up a perps wallet, move funds, and find markets in Cove."
+icon: "chart-line"
+---
+
+Cove offers leveraged **long and short perpetual futures** on Lighter's Robinhood Chain instance for accounts with Perps access. Markets include stocks, ETFs, crypto and other assets shown in the live `/perps` list. Perps are real-money trading and are unavailable in Paper mode. A market's maximum leverage and availability come from its current panel.
+
+<Warning>Leverage can liquidate a position and consume its collateral. A market moving against you can cause a rapid loss. Check the market, side, size, leverage and liquidation price before opening.</Warning>
+
+## Find Perps
+
+Use `/perps`, the **Perps** button in `/start`, or a supported ticker search. A ticker that matches both an on-chain token and a perp opens a picker: choose the instrument you intend to trade. The Perps market list shows current prices and market information; selecting one opens its trading card. The card links to its chart, orders and settings.
+
+The directory lets you filter **All**, **Stocks**, **Crypto**, or **Other**, then sort by **Volume**, **Open interest**, or **24h change**. Each row shows the market's price, 24h move, open interest, and available leverage. The list is live, so market count and prices can change.
+
+<Frame caption="The live Perps directory in Telegram: categories, sorting, market prices, leverage and Perps balance.">
+  <img src="/assets/guide-screenshots/perps-market-directory-2026-12.png" alt="Cove Perps market directory with BTC, SPY and other markets, category and sort controls, Perps wallet and transfer buttons." width={544} height={980} className="cove-guide-screenshot" />
+</Frame>
+
+Perps access has a rollout gate, and a profile can also have Perps turned off. If the button is absent, do not treat an on-chain token with the same ticker as a substitute for the perp.
+
+## One perps wallet per profile
+
+Each real profile uses **one designated Cove EVM wallet** for Perps. On the first **Transfer to Perps**, Cove asks you to choose that wallet when the profile has more than one. The selection is not made silently. A profile with no real wallet points you to **Wallets** first.
+
+The wallet owns its Lighter account. The profile's Perps balance is separate from the on-chain USDC balance; moving money between them is an explicit action. A funded or active perps wallet cannot simply be switched to another wallet. Review open positions, orders and balance before changing the designation or deleting the wallet.
+
+## Move money into and out of Perps
+
+1. Open `/perps` or `/transfer` → **To perps account**.
+2. Pick the profile's perps wallet if none is designated. On first use, review **Enable Perps** and the displayed terms.
+3. Enter a USDC amount, review the paying wallet and final confirmation, then submit. Wait for **Transferred to Perps** or an explicit failure receipt. A processing notice is not final.
+4. To return free funds, choose **Transfer to on-chain** from the Perps wallet or directory. Review the amount and wait for the return receipt.
+
+Only **free** Perps balance can be transferred out. Collateral allocated to an open position stays with that position. Closing a position returns its proceeds to the Perps balance; it does not automatically move them to on-chain USDC. A return may pass through Robinhood Chain before reaching the on-chain balance. If it is reported as paused or still settling, check the transfer status before trying again.
+
+The on-chain USDC [Transfer form](/features/transfers) moves funds between your Cove wallets or to a Cove user. It is a different action from **Transfer to Perps**.
+
+## Where to see the balance
+
+`/start` shows a compact on-chain view while Perps is empty. Once the Perps wallet has a displayed balance, resting order or recent position exposure, it can show separate **On-chain** and **Perps** columns. The **Perps** tab in `/positions` shows the profile's perps positions and portfolio figures; the **Perps** tab in `/orders` shows its entry and exit orders.
+
+The 24h PnL figure describes invested positions, not the change in your free USDC balance. **—** means Cove could not show a proven figure or the relevant window has no position exposure; it does not mean zero profit. You can choose **Off**, **% change**, **$ change**, or **% + $** under [Positions Panel settings](/features/settings/position-panel).
+
+Continue with [open and manage a position](/features/perps-trading), [Perps orders and exits](/features/perps-orders), or [Perps settings](/features/settings/perps).

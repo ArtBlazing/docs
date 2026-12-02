@@ -4,9 +4,17 @@ description: "Use trigger and amount presets for dip, breakout, take-profit, and
 icon: "crosshairs"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
+
 A cove limit order waits for a market-cap target or percentage move, then attempts a market trade with your selected wallets and applicable settings. The **Limit** builder has separate quick trigger and amount buttons for buys and sells, plus optional [saved P1–P3 Order Presets](/features/order-presets) for complete forms.
 
 Use a **dip buy** below the current market or a **breakout buy** above it. You enter the amount to spend separately from the trigger.
+
+<TokenPanelDemo initialView="limit" />
 
 ## Buy a dip
 
@@ -34,17 +42,21 @@ Use a **dip buy** below the current market or a **breakout buy** above it. You e
 </Steps>
 
 {/* Screenshot: limit_buy_blank_p123_2026_11.png | Limit Buying panel with no trigger or amount selected. */}
+<Accordion title="Reference: blank Limit form">
 <div className="cove-guide-figure">
   <Frame caption="The current Limit Buying form opens blank, with quick value buttons and P1–P3 slots.">
     <img src="/assets/guide-screenshots/limit_buy_blank_p123_2026_11.png" alt="Blank Limit buy form showing quick trigger and amount buttons, P1–P3, expiry, and Add step." width={538} height={1000} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 {/* Screenshot: limit_order_created.png | A newly created order in /orders. */}
+<Accordion title="Reference: order in Active orders">
 <div className="cove-guide-figure">
   <Frame caption="A newly created order in /orders.">
     <img src="/assets/guide-screenshots/limit_order_created.png" alt="A newly created order in /orders." width={752} height={632} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Example
 
@@ -71,11 +83,13 @@ Tap **custom** under **Trigger** to see the formats Cove accepts. The sell promp
 The trigger sets **when** an order can run. Choose the buy or sell amount separately. Check the reference shown on the panel, the resulting target, and the order direction before creating it. On a sell, an unsigned **100%** is a positive trigger; it does not mean “sell 100%” until you select that in **Sell amount**.
 
 {/* Screenshot: limit_custom_trigger_menu.png | Sell custom-trigger prompt with market-cap, take-profit, and stop-loss input examples. */}
+<Accordion title="Reference: custom-trigger formats">
 <div className="cove-guide-figure">
   <Frame caption="Sell custom-trigger prompt with market-cap, take-profit, and stop-loss input examples.">
     <img src="/assets/guide-screenshots/limit_custom_trigger_menu.png" alt="Sell custom-trigger prompt with market-cap, take-profit, and stop-loss input examples." width={752} height={705} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Edit limit presets
 
@@ -86,17 +100,21 @@ These quick values are separate from **Order Presets P1–P3**, which store a co
 The default buy triggers are **+20%, +50%, +75%, +100%, -20%, -50%, -75%**, with **\$200 / \$500 / \$1,000** amounts. The default sell triggers are **1.5x, 2x, 5x, 10x, -20%, -50%, -75%**, with **20 / 50 / 100%** amounts. Your saved choices may differ. A trigger preset can point up or down on either side.
 
 {/* Screenshot: settings_limit_buy_presets.png | Triggers tab and editable buy slots. */}
+<Accordion title="Reference: Limit buy presets">
 <div className="cove-guide-figure">
   <Frame caption="Triggers tab and editable buy slots.">
     <img src="/assets/guide-screenshots/settings_limit_buy_presets.png" alt="Triggers tab and editable buy slots." width={752} height={632} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 {/* Screenshot: settings_limit_sell_presets.png | Triggers tab and editable Limit sell trigger slots. */}
+<Accordion title="Reference: Limit sell presets">
 <div className="cove-guide-figure">
   <Frame caption="Triggers tab and editable Limit sell trigger slots.">
     <img src="/assets/guide-screenshots/settings_limit_sell_presets.png" alt="Triggers tab and editable Limit sell trigger slots." width={752} height={632} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## More than one target
 

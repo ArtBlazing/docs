@@ -1,8 +1,15 @@
 ---
-title: "Getting Started"
+title: "Make your first trade"
+sidebarTitle: "First trade"
 description: "Start the bot, fund a wallet, and follow a buy through to your positions."
 icon: "rocket"
 ---
+
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 
 Start the bot, add USDC on Solana, buy a token, and find it in your positions. Cove creates your first wallet for you; you do not need to create or import another one to get started.
 
@@ -10,20 +17,26 @@ The same trading balance lets you buy tokens on **Elysium, Arc**, and other [sup
 
 To learn with virtual money first, use [Paper trading](/essentials/paper-trading).
 
-<Note>Screenshots use different example accounts and tokens. Follow the steps in your own account and always copy your own deposit address. The amounts and settings shown are examples, not recommendations. Select an image to enlarge it.</Note>
+Try the trading controls below, then follow the steps in your own Telegram chat. This example starts with confirmation enabled.
+
+<TokenPanelDemo confirmInitially={true} initialHolding={0} initialView="contract" />
+
+<Note>Screenshots use different example accounts and tokens. Follow the steps in your own account and always copy your own deposit address. The amounts and settings shown are examples, not recommendations. Open a reference screenshot when you need to compare a step with Telegram.</Note>
 
 <Steps>
   <Step title="Start Cove">
     Open the [Cove Trading](https://t.me/cove_trading_bot) bot in Telegram and tap **Start**, or send `/start`. Complete the age confirmation if shown.
 
-    cove creates your **Main** profile and a wallet. The main menu gives you access to **Deposit**, **Positions**, **Active orders**, **Price Alerts**, **Tracker**, and **Settings**. Send `/chains` for the currently recognized networks.
+    Cove creates your **Main** profile and a wallet. The main menu gives you access to **Deposit**, **Positions**, **Active orders**, **Price Alerts**, **Tracker**, and **Settings**. Send `/chains` for the currently recognized networks.
 
     {/* Screenshot: start_menu_2026_11.png | Main menu with the active profile and navigation buttons. */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: main menu">
+<div className="cove-guide-figure">
       <Frame caption="The current main menu; personal balance and position values are hidden.">
         <img src="/assets/guide-screenshots/start_menu_2026_11.png" alt="Main menu with Positions, Active orders, funds, Price Alerts, Tracker, Wallets, Settings, and Rewards." width={495} height={480} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
   <Step title="Deposit USDC on Solana">
     Tap **Deposit** or send `/deposit`. Copy your wallet's address under **Deposit SOL**.
@@ -33,11 +46,13 @@ To learn with virtual money first, use [Paper trading](/essentials/paper-trading
     Wait for **Deposit received**, then send `/start` and check that **Balance** has increased before continuing. For other funding options, see [Deposit funds](/funds/deposit).
 
     {/* Screenshot reuse: deposit-addresses.png */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: deposit addresses">
+<div className="cove-guide-figure">
       <Frame caption="Open Deposit and copy your own address under Deposit SOL to receive USDC on Solana.">
         <img src="/assets/guide-screenshots/deposit-addresses.png" alt="The Deposit panel with the Deposit SOL address used for USDC on Solana." width={733} height={1002} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
   <Step title="Open a token">
     Paste the token's contract address or a supported token link into the bot. Select the intended chain if asked.
@@ -47,11 +62,13 @@ To learn with virtual money first, use [Paper trading](/essentials/paper-trading
     Check the token address, chain, selected wallet, and any warnings. Make sure the panel is on **Buying**.
 
     {/* Screenshot: trade-buy-panel.png | An example Buying panel; presets and slippage are saved user settings, not recommendations. */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: Buying panel">
+<div className="cove-guide-figure">
       <Frame caption="An example Buying panel; presets and slippage are saved user settings, not recommendations.">
         <img src="/assets/guide-screenshots/trade-buy-panel.png" alt="An example Buying panel; presets and slippage are saved user settings, not recommendations." width={752} height={795} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
   <Step title="Choose an amount and buy">
     For a separate confirmation like the one below, first open `/settings` → **Trade Panel** and enable **Buy confirm**, then return to the token panel.
@@ -61,11 +78,13 @@ To learn with virtual money first, use [Paper trading](/essentials/paper-trading
     <Warning>Buy confirm is off by default. Without it, choosing a preset or entering a custom amount can submit the purchase immediately.</Warning>
 
     {/* Screenshot reuse: trade-buy-confirm.png */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: buy confirmation">
+<div className="cove-guide-figure">
       <Frame caption="With Buy confirm enabled, the selected amount appears on the final Buy button.">
         <img src="/assets/guide-screenshots/trade-buy-confirm.png" alt="A selected buy amount and the Buy confirmation button on the token panel." width={733} height={988} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
   <Step title="Check the purchase result">
     Wait for **Buy Executed** and check **Spent** and **Received**. **Spent** includes the trading fee. If the purchase is still processing, wait for its result before trying again.
@@ -73,11 +92,13 @@ To learn with virtual money first, use [Paper trading](/essentials/paper-trading
     The token panel now shows your holding: **Cost**, **Worth**, and **PnL**. The screenshot below shows this updated position, not the execution receipt.
 
     {/* Screenshot reuse: trade-position-after-buy.png */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: holding after a buy">
+<div className="cove-guide-figure">
       <Frame caption="After a buy, the token panel shows your position's cost, current worth, and PnL.">
         <img src="/assets/guide-screenshots/trade-position-after-buy.png" alt="The token position after a purchase, showing Cost, Worth, and PnL." width={733} height={700} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
   <Step title="Find your token in Positions">
     Send `/positions` or tap **Positions** in the main menu. Find your token in the list and check its **Worth** and **PnL**. Tap the token's ticker to reopen its trading panel.
@@ -85,11 +106,13 @@ To learn with virtual money first, use [Paper trading](/essentials/paper-trading
     If it is missing, tap **Refresh** and check the selected profile and filters. See [View and manage positions](/features/positions) for more options.
 
     {/* Screenshot reuse: positions-list.png */}
-    <div className="cove-guide-figure">
+    <Accordion title="Reference: Positions list">
+<div className="cove-guide-figure">
       <Frame caption="The /positions list shows your holdings, their current worth, and PnL.">
         <img src="/assets/guide-screenshots/positions-list.png" alt="The Telegram /positions list with token holdings, Worth, PnL, and Refresh." width={712} height={1184} className="cove-guide-screenshot" />
       </Frame>
     </div>
+</Accordion>
   </Step>
 </Steps>
 

@@ -73,3 +73,7 @@ Where available, `/wallets` → **⚙️ → Downgrade Smart Wallet** removes th
 Tap **Switch to this Telegram account**. If that fails, close the app and reopen it from the intended Telegram account. Use `/bots` to find the primary bot when a secure operation is unavailable on a backup.
 
 Manage external agents using the [MCP guide](/builders/mcp-tools). [Support](/features/support) never needs your keys or access tokens.
+
+## Review signed-in devices
+
+Open `/settings` → **Security & 2FA** → **Set up 2FA and trading lock**, then choose the **Devices** tab in Cove Wallets. It lists Cove Wallets sign-ins in a browser or Telegram Mini App, with their last-used time and any available device label or location. You can **Sign out** one listed session, or choose **Sign out everywhere** and confirm. The latter also cancels a sign-in still awaiting approval and signs Cove Wallets out. **Your Telegram account remains signed in, and agent tokens remain active**; revoke agent access separately under `/agent` if needed. If a new-sign-in notice is unfamiliar, review Devices promptly. The list can be empty even while your Telegram bot is open.

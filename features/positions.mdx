@@ -4,7 +4,7 @@ description: "Find holdings, read wallet coverage, and open the action you need.
 icon: "chart-pie"
 ---
 
-Send `/positions` or choose **Positions**. The list shows holdings in the **active profile**, grouped by token and chain and aggregated across its wallets.
+Send `/positions` or choose **Positions**. When Perps is available, choose **On-chain** for token holdings or **Perps** for leveraged positions and their separate balance. The On-chain list shows holdings in the **active profile**, grouped by token and chain and aggregated across its wallets.
 
 ## Read a position
 
@@ -17,7 +17,7 @@ Send `/positions` or choose **Positions**. The list shows holdings in the **acti
 | **Supply %** | Holding as a share of token supply |
 | Wallet count / **View detailed** | Expand the wallets that hold the token |
 
-The footer shows spendable balance, positions value, any parked funds, and the profile you are viewing.
+The footer shows spendable balance, positions value, any parked funds, and the profile you are viewing. The 24h PnL headline on Start and Positions is a separate time-window measure; choose its format under [Positions Panel settings](/features/settings/position-panel#choose-the-24h-pnl-headline).
 
 <div className="cove-guide-figure">
   <Frame caption="Current Positions panel with token rows, portfolio totals, filters, sorting, hidden holdings, and Panel settings.">
@@ -43,7 +43,9 @@ The footer shows spendable balance, positions value, any parked funds, and the p
 
 ## Filter, sort, and hide
 
-Use **Filters** for dust, liquidity, suspicious tokens, and native/wrapped tokens. **Chains** and **Wallets** narrow the visible list; their buttons show the current selection count. **Sort by Worth** opens the sort choices: Worth, Age, and PnL. **Hidden** opens tokens you concealed. **Panel settings** controls Sell 100% links and position sell confirmation. See [Position filters](/features/settings/position-panel).
+Use **Filters** for dust, liquidity, suspicious tokens, and native/wrapped tokens. **Chains** and **Wallets** narrow the visible list; their buttons show the current selection count. **Sort by Worth** opens the sort choices: Worth, Age, and PnL. **Hidden** opens tokens you concealed. **Panel settings** controls Sell 100% links, confirmation, supply percentage, and 24h PnL display. See [Position filters](/features/settings/position-panel).
+
+For **Perps**, the tab shows positions and current exposure for the same profile. Select a market to inspect entry, mark, collateral, liquidation price, PnL and active orders. Use [Trade and manage a perp](/features/perps-trading) for closing or adding collateral. On-chain filters and token transfer actions do not move funds out of the Perps balance.
 
 If [Monitor → Positions](/features/settings/trade-panel#monitor) is enabled for this profile, an ordinary market token panel can show the open token and up to five positions as quick switches. It follows the wallet and chain filters, hidden/dust choices, and sort order you use here. A missing or incomplete position list can leave the row absent; the setting itself does not change your holdings.
 

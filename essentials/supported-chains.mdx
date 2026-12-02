@@ -4,9 +4,17 @@ description: "See supported trading networks, including Elysium, and find the ri
 icon: "globe"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 cove uses a **USDC trading balance on Solana** to trade supported tokens on multiple networks. Send `/chains` for the current list of networks the bot recognizes. **Elysium** means Kinetiq's EVM mainnet (chain ID **99901**), not the unrelated network with the same name. Recognition does not mean that every token, deposit, withdrawal, or trading route is available on that network.
 
 The token determines the trading chain; an ambiguous address opens a chain picker. Check the current panel before trading, depositing, or withdrawing.
+
+
+<TokenPanelDemo initialView="contract" />
 
 ## Network reference
 
@@ -40,11 +48,13 @@ Story appears in `/chains`, but the production route was gated off in the review
 For token-specific workflows and risk checks, browse the [Cove network guides](https://www.cove.trade/chains).
 
 {/* Screenshot: chains-withdraw-menu.png | The network picker for a withdrawal; available destinations are shown here. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="The network picker for a withdrawal; available destinations are shown here.">
     <img src="/assets/guide-screenshots/chains-withdraw-menu.png" alt="The network picker for a withdrawal; available destinations are shown here." width={733} height={1166} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Trade tokens on Arc
 

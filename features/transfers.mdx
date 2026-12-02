@@ -1,91 +1,82 @@
 ---
 title: "Transfer, disperse, and collect"
-description: "Move USDC between wallets, across profiles, or to another Cove user."
+description: "Use one USDC form to move funds between your wallets or send to a Cove user."
 icon: "arrow-right-arrow-left"
 ---
 
-Send `/transfer` to open **Transfer USDC**. These transfers use **USDC on Solana**, with a minimum of **\$0.01**. Check available funds and any displayed cost before the final send action.
+import { TransferFlowDemo } from "/snippets/transfer-demo.jsx";
+import { DemoButton, DemoRow, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
 
-| Your goal | Choose |
-|---|---|
-| One wallet to another, including another profile | **Simple transfer** |
-| One wallet to several of your wallets | **Disperse USDC** |
-| Several wallets into one | **Collect USDC** |
-| Send to another Cove user | **To Telegram user** |
-| Send a token other than USDC | [Transfer from Positions](/funds/token-transfers) |
-| Fund wallets using routed payments | [Private Disperse](/funds/private-disperse), if offered |
+Send `/transfer` to move **Solana USDC**. If Perps is available, choose **On-chain** for the USDC form or **To perps account** for a [Perps transfer](/features/perps#move-money-into-and-out-of-perps). Otherwise the form opens directly. **Private** is a toggle inside the on-chain form.
 
-{/* Screenshot: transfer-menu.png | The USDC transfer menu: simple transfer, disperse, collect, and other available options. */}
-<div className="cove-guide-figure">
-  <Frame caption="The USDC transfer menu: simple transfer, disperse, collect, and other available options.">
-    <img src="/assets/guide-screenshots/transfer-menu.png" alt="The USDC transfer menu: simple transfer, disperse, collect, and other available options." width={733} height={632} className="cove-guide-screenshot" />
+<Accordion title="See the /transfer entry screen">
+  <Frame caption="Choose the on-chain form or a transfer to the Perps account.">
+    <img src="/assets/guide-screenshots/transfer-chooser-2026-12.png" alt="Telegram transfer entry with On-chain and To perps account choices." width={357} height={238} className="cove-guide-screenshot" />
   </Frame>
-</div>
+</Accordion>
 
-## Transfer between your wallets
+<TransferFlowDemo />
 
-<Steps>
-  <Step title="Choose Simple transfer">
-    Open `/transfer` → **Simple transfer** and select the paying wallet.
-  </Step>
-  <Step title="Choose the receiving wallet">
-    Pick your destination wallet. The picker can browse another real profile for a cross-profile transfer.
-  </Step>
-  <Step title="Set the amount and send">
-    Enter the amount or percentage. Review source, destination, and total before the final send action.
-  </Step>
-  <Step title="Check the receipt">
-    Look for the completed result and check both wallets. A sent or processing message is not yet a completion.
-  </Step>
-</Steps>
+The example above is a local simulation with sample balances. The real form reads your selected wallets and live balances; sending from it moves funds.
 
-{/* Screenshot: transfer-simple-review.png | Review the amount and destination wallet before sending a simple USDC transfer. */}
-<div className="cove-guide-figure">
-  <Frame caption="Review the amount and destination wallet before sending a simple USDC transfer.">
-    <img src="/assets/guide-screenshots/transfer-simple-review.png" alt="Review the amount and destination wallet before sending a simple USDC transfer." width={733} height={698} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+## One form, four operations
+
+The operation changes automatically as you choose the source and destination:
+
+| From | To | Operation |
+|---|---|---|
+| One wallet | One of your wallets, including another profile | Transfer |
+| One wallet | Several of your wallets on the selected To profile | Disperse |
+| Several wallets on the selected From profile | One of your wallets | Collect |
+| One or several wallets | One Cove user's `@username` | Send to user |
+
+Several sources **and** several destinations are refused because there is no unique allocation. A wallet cannot be on both sides. The **From** and **To** buttons expand the wallet lists; **Switch** changes the profile for that side. Profile buttons show wallet counts and balances. An unreadable balance appears as **?**, not as zero.
+
+<Frame caption="A standard transfer from one wallet to another. The green button states the amount before you send.">
+  <img src="/assets/guide-screenshots/transfer-one-wallet-2026-12.png" alt="Cove Telegram USDC Transfer form: one source wallet, one receiving wallet, 25 percent, and final Send button." width={598} height={716} className="cove-guide-screenshot" />
+</Frame>
+
+### Choose the amount
+
+Use **25% / 50% / 75% / 100%** or **Custom**. With **one source**, typing `35` means **35 USDC** and `35%` means 35% of that wallet's balance. With **several sources**, Custom takes a percentage of **each selected wallet's balance**; `35` and `35%` both mean 35% per wallet. If you switch from one source to several, an absolute amount is cleared so it cannot silently become a percentage.
+
+The bottom action names the amount and operation when the form is ready. Before that, it identifies the first missing field, such as **Select source wallet**, **Select destination**, or **Fix amount**. Check the actual total and every destination before tapping the final action. Standard USDC transfers start at **$0.01**, subject to the live balance and any displayed cost.
 
 ## Send to another Cove user
 
-1. Open `/transfer` → **To Telegram user**.
-2. Select your paying wallet and enter the recipient's **@username**.
-3. Check that Cove resolves the intended recipient.
-4. Enter the amount and review the final send action.
-5. Check the receipt.
+While the form is open, paste a Cove user's **@username** or **t.me profile link** into the Telegram chat. The form applies that user as **To**, resolves their account and checks their receiving policy. A transfer to a username may collect from several source wallets; with 2FA enabled, the reviewed send uses one fresh code.
 
-The recipient must have started Cove and have a Telegram username. Funds arrive in their **primary wallet**, and they receive a **Transfer Received** notification.
+The recipient must have started Cove and allow transfers under **Settings → Security & 2FA → Receive transfers**. Funds go to their primary wallet. If the recipient cannot be resolved or cannot receive funds, the form will not send. [Receiving preferences](/features/settings/receive-transfers) explain the policy.
 
-The recipient can choose **Settings → Receive transfers → Everyone / Allow-list only / Off**. If receiving by handle is disabled or you are not on their allow-list, the send cannot proceed. Ask the recipient to review that setting; do not retry an uncertain send without checking its receipt.
+## Disperse and collect
 
-When [2FA](/features/settings/security) is on, a send to another user requires a fresh authenticator code for the reviewed amount and destination. Internal transfers between your own wallets use the trust check described in the Security guide.
+For **Disperse**, choose one funded source and several receiving wallets. For **Collect**, choose several funded sources and one receiving wallet. Each side lists wallets from one selected profile; the **From** and **To** profiles can differ. Use **Switch** on either side to choose a profile without changing the other side or the account's active profile. Switching a side to a different profile clears that side's selected wallets.
 
-## Disperse USDC
-
-1. Choose **Disperse USDC**.
-2. Select one paying wallet and your receiving wallets in the same profile.
-3. Set the amount using the offered controls.
-4. Review the preview for **each destination**, then submit.
-5. Check the per-wallet results.
-
-{/* Screenshot: transfer-disperse-preview.png | Review the source wallet, selected recipients, and allocation before sending a standard disperse. */}
-<div className="cove-guide-figure">
-  <Frame caption="Review the source wallet, selected recipients, and allocation before sending a standard disperse.">
-    <img src="/assets/guide-screenshots/transfer-disperse-preview.png" alt="Review the source wallet, selected recipients, and allocation before sending a standard disperse." width={733} height={654} className="cove-guide-screenshot" />
+<Accordion title="Compare Disperse and Collect in Telegram">
+  <Frame caption="Disperse: one source wallet and two receiving wallets; the form shows the amount per recipient.">
+    <img src="/assets/guide-screenshots/transfer-disperse-2026-12.png" alt="USDC Disperse form with one source, two destinations and a per-recipient amount." width={598} height={767} className="cove-guide-screenshot" />
   </Frame>
-</div>
+  <Frame caption="Collect: two source wallets, one destination, and 25% of each selected source balance.">
+    <img src="/assets/guide-screenshots/transfer-collect-2026-12.png" alt="USDC Collect form with two sources, one destination and a percentage per wallet." width={598} height={716} className="cove-guide-screenshot" />
+  </Frame>
+</Accordion>
 
-## Collect USDC
+Review the total and the per-wallet result. A partial batch can leave some legs completed and others failed; read the receipt and transaction links before sending a replacement. **Close** ends the form, but does not reverse a transfer that has already started.
 
-1. Choose **Collect USDC** when at least two wallets hold funds.
-2. Select the source wallets and one receiving wallet.
-3. Review the amounts to collect, then submit.
-4. Check the combined result and each source.
+## Private mode in the same form
 
-Disperse and Collect stay within **one profile** and on the same chain. Use Simple transfer to move between profiles.
+When offered, tap **Private** above the final action. It is available for transfers **from one source to your own receiving wallet or wallets**. It does not send privately to a `@username` and does not collect from several sources.
 
-## Partial results and errors
+The form shows a route preview and estimated receive amount. **Randomize** tries another eligible major exchange; **Best rate** selects the Husher route; **Configure** opens Cove Wallets for more control over the route, splits and timing. A selected route remains selected while you adjust the amount. The current minimum is **$12.50 per recipient**, or a higher live provider minimum; a quote must still be feasible after fees. Do not treat the estimate as a completed payment.
 
-A multi-wallet operation can succeed for some destinations and fail for others. Read every ✅/❌ result and explorer link before retrying the missing part.
+<Frame caption="Private Disperse adds a route preview and estimated receive amount before the final action.">
+  <img src="/assets/guide-screenshots/transfer-private-preview-2026-12.png" alt="Private Disperse inside the Telegram USDC form with route, estimated receive, Randomize, Best rate and Configure controls." width={599} height={846} className="cove-guide-screenshot" />
+</Frame>
 
-If you see **User not found**, ask the recipient to start Cove. If a panel expires or the profile changes, reopen `/transfer`. Paper wallets cannot send real funds.
+For external destinations, use [Withdraw](/funds/withdraw), which has its own Private toggle. For the full Mini App controls, see [Private Disperse](/funds/private-disperse).
+
+## Check the result
+
+The progress message and final receipt are separate states. A completed Disperse or Collect receipt shows the total and each leg's result. Check the receiving wallets and any failed legs before retrying. If a send's outcome is uncertain, consult [Support](/features/support) with the receipt reference.
+
+For a token other than Solana USDC, open its position and use [Token Transfer](/funds/token-transfers).

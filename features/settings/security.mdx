@@ -4,7 +4,7 @@ description: "Set up an authenticator code, control the optional trading lock, a
 icon: "shield-halved"
 ---
 
-Open **/settings → Security & 2FA** in the primary Cove bot. This hub contains **Receive transfers**, **2FA**, and **Trading lock**. Tap **2FA** to open **Cove Wallets → Security**. The panel shows whether 2FA is on and whether trading is locked. These controls cover **every wallet and profile** in your Cove account.
+Open **/settings → Security & 2FA** in the primary Cove bot. This hub shows **Receive transfers**, **2FA**, and **Trading lock**. Tap **Set up 2FA and trading lock** to open **Cove Wallets → Security**; its **Devices** tab shows Cove Wallets sign-ins. The panel shows whether 2FA is on and whether trading is locked. These controls cover **every wallet and profile** in your Cove account. [Review signed-in devices](/essentials/security#review-signed-in-devices) explains session sign-out.
 
 ## Set up 2FA
 
@@ -40,9 +40,9 @@ Once enrolled, Cove asks for a fresh code to export keys, send funds externally 
 
 **Trading lock** is a separate option and starts **off**. Turn it on in **Cove Wallets → Security → Trading lock** and choose how long Cove may stay inactive before locking. The available presets are **1, 4, 8, 12, or 24 hours, 3 days, or 7 days**. The starting selection is **4 hours**.
 
-Using the bot or trading in the app or extension restarts an active timer. Automated orders and agent requests do not keep it unlocked. When locked, Cove blocks new trades and changes to limit or DCA orders; **already placed orders continue running**. Viewing balances and navigating still work. A code used for a send does not unlock trading.
+Using the bot or trading in a Cove Mini App restarts an active timer. Automated orders and agent requests do not keep it unlocked. When locked, Cove blocks new trades and changes to limit or DCA orders; **already placed orders continue running**. Viewing balances and navigating still work. A code used for a send does not unlock trading.
 
-To unlock, tap **Unlock trading** in **/settings → Security** or on a blocked-trade message, then enter a fresh 6-digit authenticator code in the chat. You can also unlock in Cove Wallets → Security. A blocked trade is not retried for you: review it and submit it again. **/lock** locks trading immediately when the option is enabled.
+To unlock, tap **Unlock trading** in the Security controls or on a blocked-trade message, or send `/unlock`, then enter a fresh 6-digit authenticator code in the chat. You can also unlock in Cove Wallets → Security. Cove can offer **Back** to the screen that refused your action. Review its live values and tap again; unlocking alone does not submit the trade or transfer. **/lock** locks trading immediately when the option is enabled.
 
 {/* Screenshot: security_trading_lock.png | Trading lock controls and duration choices. */}
 <div className="cove-guide-figure">

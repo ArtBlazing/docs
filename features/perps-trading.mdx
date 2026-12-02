@@ -1,0 +1,59 @@
+---
+title: "Trade and manage a perp"
+description: "Read a Lighter market card, open or close a position, and understand collateral."
+icon: "arrows-left-right"
+---
+
+Start at [Perps on Lighter](/features/perps) to choose a market and fund the profile's Perps balance. A perp is a leveraged contract, separate from an on-chain token with the same ticker.
+
+## Read the market card
+
+The card shows the instrument, mark price, market data such as open interest and funding, and the controls for **Long** and **Short**. A stock market can remain open while the underlying US market is closed; the card explains when Lighter uses its order book for off-hours pricing. Tap **Chart** for the in-Telegram candlestick Mini App, where you can change the timeframe and inspect the market. The chart and trading card can update at different moments; review the live quote before trading.
+
+Use the card's **Markets** link to browse other perps. **Customize** opens [Settings → Perps](/features/settings/perps) and returns to the card.
+
+<Frame caption="A BTC Perps market card with an open position: entry, worth, liquidation price, balance and trading controls.">
+  <img src="/assets/guide-screenshots/perps-btc-market-card-2026-12.png" alt="BTC Perps trading card with current position, PnL, entry and liquidation prices, balance, leverage, long or short controls, limit and TP/SL." width={510} height={845} className="cove-guide-screenshot" />
+</Frame>
+
+The card's **Share** link sends a separate referral card with **Shill in TG** and **Post on Twitter**. A market-specific referral link can open this perp for a new user when their account has access. Review the card's text before sharing; sharing does not open a trade.
+
+## Choose size, margin and leverage
+
+Pick **Long** if you expect the market price to rise, or **Short** if you expect it to fall. Choose the amount and leverage shown for that market.
+
+| Input mode | What you type | What Cove sizes |
+|---|---|---|
+| **Size** | Position's USD notional | Collateral is determined from size and leverage |
+| **Margin** | Initial USD collateral | Position size is approximately margin × leverage |
+
+Change the per-profile mode under **Settings → Perps → Order input**. Its four [amount presets](/features/settings/perps#amount-presets) feed the Long/Short buttons on market and limit panels. Cove rounds the resulting order to the market's permitted size step.
+
+The confirmation shows the actual position size, collateral, leverage and price conditions. A higher leverage reduces the initial collateral for the same size but makes liquidation closer. Cove uses **isolated margin** for these positions. If free Perps balance is short, use **Transfer to Perps**; opening does not silently bridge or borrow money.
+
+## Open and follow a position
+
+1. Select the side, size or margin, and leverage on the market card.
+2. Read the quote and any extra confirmation for a large or high-leverage action.
+3. Submit once. Wait for the fill or a clear **no fill** result before deciding what to do next.
+4. Open `/positions` → **Perps** or reopen the market card to see entry, mark, PnL, collateral, liquidation price and active orders.
+
+A market order can fill partly, fail to fill, or be refused when the free balance is insufficient. A no-fill result leaves the unused Perps balance available. An uncertain or pending result calls for checking positions, orders and the receipt before another submission.
+
+## Manage collateral and close
+
+The position card can offer **Add collateral** using free Perps balance. This changes the position's liquidation distance; it does not transfer on-chain USDC into Perps for you. The card also offers closing controls. Review whether you are closing a portion or the full position, the side, and the current quote. A **Close 100%** link may appear in the Perps positions list when you enable Sell 100% links; its confirmation behaviour follows the profile's position-panel setting.
+
+After a close, check the receipt and remaining position. Realized proceeds stay in the Perps balance. Use [Transfer to on-chain](/features/perps#move-money-into-and-out-of-perps) separately when you want free funds back in on-chain USDC.
+
+## PnL and alerts
+
+The position card and Perps positions tab distinguish an open position's current value from realized PnL on a completed trade. Where available, **Generate PnL** creates a shareable card for the trade. A 24h figure on `/start` or `/positions` is a time-window view of position performance; transfers between your own balances are not trading profit.
+
+<Accordion title="See the Perps positions tab">
+  <Frame caption="The Perps tab lists position side, leverage, PnL, worth, size, entry, mark and liquidation price.">
+    <img src="/assets/guide-screenshots/perps-positions-2026-12.png" alt="Perps positions tab with open long and short positions, balances, 24h PnL, side filter and sort controls." width={454} height={896} className="cove-guide-screenshot" />
+  </Frame>
+</Accordion>
+
+Set **Liquidation alerts** under [Perps settings](/features/settings/perps). TP/SL and limit exits are [orders](/features/perps-orders), not a guarantee of execution at a chosen price. Cove can notify you of fills, liquidation risk and liquidation; keep access to the bot and check the position directly when timing matters.

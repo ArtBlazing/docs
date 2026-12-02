@@ -4,9 +4,17 @@ description: "Sell part of a holding in response to other traders' buys."
 icon: "arrows-rotate"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 **Counter Sell** watches buys of a token by other traders. When a qualifying buy is observed, Cove attempts a market sale from the wallets you selected. It can respond to several buys until your total sell limit is reached or the order ends.
 
 <Warning>Counter Sell acts after another trader's buy. A buy is not a guaranteed sale: the signal, market-cap floor, minimum trade size, liquidity, slippage, and your remaining holding can prevent execution. The trigger is not a promised fill price.</Warning>
+
+
+<TokenPanelDemo initialView="strategy" initialTab="counter" initialSide="sell" />
 
 ## Set up a Counter Sell
 
@@ -19,11 +27,13 @@ icon: "arrows-rotate"
 Each value has quick presets and a row you can tap to enter a custom value. A 75% size is relative to *each other trader's buy*; a 100% total is a limit across the whole strategy. These controls answer different questions.
 
 {/* Screenshot: counter_strategy_blank_p123_2026_11.png | Counter Strategy blank fields and P1–P3. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Counter Strategy opens with blank values for trigger, size, market-cap floor, and total sell limit.">
     <img src="/assets/guide-screenshots/counter_strategy_blank_p123_2026_11.png" alt="Blank Counter Strategy form with four required values, quick choices, expiry, and P1–P3." width={538} height={918} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Understand the total limit
 
@@ -36,19 +46,23 @@ Only one Counter Sell can run for a token. Its selected wallets are fixed; to ch
 Open the token's **Active Orders → Counter → View details**, or find it with `/orders`. The detail shows its status, settings, attempted trades, amount sold, and expiry. Use **Edit Counter** to change the four value controls; confirm the changes on the edit screen. **Cancel Counter** stops future attempts but does not undo sales already made. **Token panel** opens a new panel for that token; it does not change the order.
 
 {/* Screenshot: counter_sell_active_2026_10.png | Running Counter Sell details. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="A running Counter Sell shows its strategy and allocation already sold.">
     <img src="/assets/guide-screenshots/counter_sell_active_2026_10.png" alt="Counter Sell detail with Running status, attempted sales, allocation sold, expiry, Cancel, and Edit." width={502} height={566} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 After completion, Cove sends a result with the tokens sold and proceeds. Review the trade receipt and remaining position. An ended order's summary can remain accessible until you dismiss it; **Close** on a message only closes that message.
 
 {/* Screenshot: counter_sell_finished_2026_10.png | Counter Sell completion message. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Example Counter Sell completion message.">
     <img src="/assets/guide-screenshots/counter_sell_finished_2026_10.png" alt="Counter Sell done message with token amount sold, proceeds, and Close." width={436} height={190} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 For other exits, compare [Dev Sell](/features/dev-sell), [Trailing stop](/features/trailing-stop), and [DCA orders](/features/dca-orders). See [Manage orders](/features/managing-orders) for shared status and cancellation guidance.

@@ -4,7 +4,15 @@ description: "Check, edit, cancel, and troubleshoot orders in the correct profil
 icon: "list-check"
 ---
 
-Send `/orders` or open **Active orders** from the main menu. The list is scoped to the **active profile**.
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
+Send `/orders` or open **Active orders** from the main menu. The list is scoped to the **active profile**. If Perps is available, choose **On-chain** for token orders and strategies or **Perps** for Lighter entry and exit orders. The walkthrough below covers the On-chain tab; [Perps orders and exits](/features/perps-orders) covers the other tab.
+
+
+<TokenPanelDemo initialView="orders" seedOrders={true} />
 
 ## Find and inspect an order
 
@@ -16,17 +24,21 @@ Send `/orders` or open **Active orders** from the main menu. The list is scoped 
 A token's trading panel can also show its **Active Orders**.
 
 {/* Screenshot: orders_list_2026_10.png | /orders profile list with a token containing orders or plans. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="/orders profile list with a token containing orders or plans.">
     <img src="/assets/guide-screenshots/orders_list_2026_10.png" alt="/orders profile list with a token containing orders or plans." width={752} height={730} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 {/* Screenshot: orders_token_plans.png | Token order list with an active Time Interval plan and ordinary orders. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Token order list with an active Time Interval plan and ordinary orders.">
     <img src="/assets/guide-screenshots/orders_token_plans.png" alt="Token order list with an active Time Interval plan and ordinary orders." width={752} height={683} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Edit or cancel
 

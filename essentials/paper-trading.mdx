@@ -4,7 +4,14 @@ description: "Practice with virtual USDC and real market prices."
 icon: "flask"
 ---
 
+import { TokenPanelDemo } from "/snippets/token-demo.jsx";
+import { OrderBuilderDemo } from "/snippets/order-builder-demo.jsx";
+import { PriceAlertsDemo } from "/snippets/price-alerts-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 A Paper wallet starts with **\$10,000 in virtual USDC**. Use it to learn Cove's trading controls without spending real funds.
+
+<TokenPanelDemo initialView="contract" profileName="Paper" confirmInitially={true} initialHolding={0} />
 
 <Steps>
   <Step title="Open Paper">
@@ -19,11 +26,14 @@ A Paper wallet starts with **\$10,000 in virtual USDC**. Use it to learn Cove's 
 </Steps>
 
 {/* Screenshot: paper-hub.png | Paper trading mode with a virtual balance and paper-account controls. */}
+<Accordion title="Reference: Telegram screenshot">
 <div className="cove-guide-figure">
   <Frame caption="Paper trading mode with a virtual balance and paper-account controls.">
     <img src="/assets/guide-screenshots/paper-hub.png" alt="Paper trading mode with a virtual balance and paper-account controls." width={733} height={702} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
+
 
 ## Add funds or reset
 

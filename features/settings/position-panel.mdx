@@ -1,23 +1,37 @@
 ---
 title: "Position display and filters"
-description: "Configure sell links, confirmation, hidden positions, and sorting."
+description: "Configure sell links, supply display, 24h PnL, hidden positions, and sorting."
 icon: "chart-pie"
 ---
 
-Open `/positions` → **Panel settings** for sell-link preferences. Filters and sorting are also inside `/positions`.
+Open `/settings` → **Positions Panel**, or `/positions` → **Panel settings**. Filters and sorting are also inside `/positions`. These display controls belong to the active profile.
 
 ## Sell links and confirmation
 
 | Setting | Default | Effect |
 |---|---|---|
 | **Sell 100% Links** | Off | Add full-sell links to position rows |
-| **Sell confirmation** | On | Ask before selling through Positions links |
+| **Confirm sell links** | On | Ask before selling through Positions links |
+| **Show supply percent** | Check your saved state | Show a position's share of token supply |
+| **24h PnL display** | Check your saved state | Choose the headline format on Start and Positions |
 
-**Sell confirmation** is profile-specific and separate from the trading panel's **Sell confirm**. Keep it on if you want to review a position-list sell before sending.
+**Confirm sell links** is separate from the trading panel's **Sell confirm**. Keep it on if you want to review a position-list sell before sending.
 
-To change either, tap it and check the resulting on/off state. Reopen Positions to see the updated links.
+Tap a control and check the resulting state. Reopen Positions to see updated links or display values.
 
-{/* Screenshot: settings-position-panel.png | Position panel settings: Sell 100% Links и Sell confirmation. */}
+<Frame caption="Positions Panel settings: sell links, confirmation, supply share and the 24h PnL headline.">
+  <img src="/assets/guide-screenshots/settings-positions-panel-2026-12.png" alt="Positions Panel settings screen with sell links, confirmation, show supply percent and 24h PnL display." width={542} height={550} className="cove-guide-screenshot" />
+</Frame>
+
+## Choose the 24h PnL headline
+
+Open **24h PnL display** and choose **Off**, **% change**, **$ change**, or **% + $**. This changes the 24h figures on `/start` and `/positions` for both **On-chain** and **Perps** where available. It does not change your balance, lifetime PnL, or the calculations in a trade receipt. An unavailable figure appears as **—**, not a fabricated zero. [Perps balances and 24h PnL](/features/perps#where-to-see-the-balance) explains the separate Perps column.
+
+<Accordion title="See the four 24h PnL display options">
+  <Frame caption="Choose Off, percentage change, dollar change or both figures.">
+    <img src="/assets/guide-screenshots/settings-positions-pnl-choices-2026-12.png" alt="24h PnL display choices in Positions Panel settings: Off, percent change, dollar change, and percent plus dollars." width={535} height={643} className="cove-guide-screenshot" />
+  </Frame>
+</Accordion>
 
 ## Filter your positions
 

@@ -4,13 +4,20 @@ description: "Set confirmations, wallet visibility, trade buttons, charts, and t
 icon: "sliders"
 ---
 
+import { SettingsDemo } from "/snippets/settings-demo.jsx";
+import { DemoButton, DemoRow, DemoToggle, DemoFrame, DemoInput } from "/snippets/demo-ui.jsx";
+
 Open `/settings` → **Trade Panel**. You can also use **Customize Trade Panel** from an open token. The current Settings menu puts **Amounts**, **Presets**, **Autobuy**, **Monitor**, and **Auto orders** on the root, so you can reach each directly.
 
+<SettingsDemo initial="trade" />
+
+<Accordion title="Reference: Trade Panel settings">
 <div className="cove-guide-figure">
   <Frame caption="Trade Panel groups confirmations, panel behaviour, display, and links. Saved values may differ from this example.">
     <img src="/assets/guide-screenshots/settings-trade-panel-refresh-2026-11.png" alt="Trade Panel settings with Buy and Sell confirmation, Max buy, Always open on Buy, Show wallets, Capital Display, PnL, links, and chart controls." width={534} height={909} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 ## Confirmations and panel behaviour
 
@@ -21,7 +28,7 @@ Open `/settings` → **Trade Panel**. You can also use **Customize Trade Panel**
 | **Always open on Buy** | Opens token panels on Buy and stays there after buying. With it off, a held token may open on Sell. |
 | **Show wallets on panel** | Shows wallet rows on the panel instead of nesting them. **Accounts Shown** chooses which wallet rows appear; it does not change which wallets are selected to trade. |
 
-Use **Chart button** to choose **Defined**, **DexS**, or **Off**. **Extra links** controls individual destinations such as DexScreener, Defined, GMGN, Basedbot, X, Pump.fun, and FOMO. **Show Mini App button** controls the Manage Position shortcut.
+Use **Chart button** to choose **Defined**, **DexS**, or **Off**. **Extra links** controls the **Share token** card and individual destinations such as DexScreener, Defined, GMGN, Basedbot, X, Pump.fun, and FOMO. **Share token** is on by default and sends your own referral card when tapped. **Show Mini App button** controls the Manage Position shortcut.
 
 **Total PnL per token** can include earlier trades in the displayed PnL. **Capital Display** chooses the **Cost / Sold** lines or the summarized **Capital at Risk / Profit Taken** view. These affect the display, not the underlying trades. [PnL and history](/features/history) explains the measures.
 
@@ -29,11 +36,13 @@ Use **Chart button** to choose **Defined**, **DexS**, or **Off**. **Extra links*
 
 Open `/settings` → **Amounts**. This page holds the one-tap values for market buys and sells, Limit orders, and Sell links in the token text. It also opens **Limit trigger presets**.
 
+<Accordion title="Reference: Amounts menu">
 <div className="cove-guide-figure">
   <Frame caption="Amounts brings Market buttons, Limit-order buttons, trigger presets, and Sell link amounts into one menu.">
     <img src="/assets/guide-screenshots/settings-amounts-2026-11.png" alt="Amounts menu with Buy amounts, Sell amounts, Limit amounts, Limit trigger presets, and Sell link amounts." width={485} height={536} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 <Steps>
   <Step title="Edit market buttons">
@@ -57,11 +66,13 @@ Limit Buy and Sell each provide editable trigger and amount slots. Trigger prese
 
 Open `/settings` → **Monitor**. Turn it on to show a shortcut row with up to **six tokens** at the top of an ordinary market token panel. Choose **Recent** for tokens you recently opened or **Positions** for tokens you hold. The selection is saved even when Monitor is off.
 
+<Accordion title="Reference: Monitor settings">
 <div className="cove-guide-figure">
   <Frame caption="Monitor can show recently opened tokens or current positions. This example uses Positions.">
     <img src="/assets/guide-screenshots/settings-monitor-2026-11.png" alt="Monitor settings with on and off state and Recent and Positions token-list choices." width={501} height={384} className="cove-guide-screenshot" />
   </Frame>
 </div>
+</Accordion>
 
 In **Positions** mode, the row follows your `/positions` wallet, chain, hidden/dust, and sort choices. When more tokens are available, use its arrow to see another set. The row appears on the ordinary market Buying or Selling panel, not in Limit, DCA, Strategy, or sub-screens. If the position list cannot be read completely, Cove omits the Positions row. See the [token-panel example](/features/token-panel#monitor-shortcuts).
 
