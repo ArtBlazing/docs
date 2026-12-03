@@ -32,20 +32,26 @@ icon: "book-open"
 | **Disperse / Collect** | One wallet to many / many wallets to one |
 | **Dust** | A very small holding, often hidden by a filter |
 | **Entry price** | Average acquisition price used for an entry-based target |
+| **Funding (Perps)** | Hourly payment between long and short traders; its direction depends on the market's funding rate |
 | **Gas / sponsorship** | Network execution costs / costs Cove covers within limits |
+| **Isolated margin (Perps)** | Collateral assigned to one leveraged position; adding collateral uses the free Perps balance |
 | **Lifetime PnL** | Performance across the recorded trading cycles for a token |
 | **Limit buy** | A buy waiting for a capitalization or percentage trigger |
 | **Last used values** | Optional setting that reopens a complete Limit or Strategy form with the last values entered |
 | **Liquidity** | Funds in a market available to support trades |
 | **Manual bridge mode** | Other-chain stablecoins wait for approval |
 | **Market cap / Mcap / MC** | Capitalization value used for order and alert targets |
+| **Maker / taker (Perps)** | A maker order rests in the book; a taker order executes against available liquidity |
 | **Execution MC** | Market capitalization measured around a completed trade; shown as unavailable if Cove cannot measure it reliably |
 | **Max-buy cap** | A token-imposed purchase-size limit |
 | **Native / wrapped-native token** | A chain's native coin / its token representation |
+| **Order Size / notional (Perps)** | The executed value of a leveraged position; trading fees use this amount, not initial margin |
 | **Paper** | Simulated trading with virtual funds |
 | **Parked funds** | Other-chain stablecoins waiting for a bridge approval |
 | **Partial** | Only part of an action or data coverage is represented |
+| **Perp / perpetual future** | A leveraged long or short contract without a set expiry; Cove's Perps run on Lighter |
 | **PnL** | Profit and loss |
+| **Post-only (Perps)** | A limit order that can only rest as a maker order; it is cancelled if it would execute immediately |
 | **Account PnL report** | Realized PnL from eligible sells across selected real wallets in a rolling period |
 | **Pool tax / token tax** | A pool charge / token-level buy or sell charge |
 | **Price alert** | A notification at a capitalization target; it does not trade |
@@ -68,4 +74,4 @@ icon: "book-open"
 | **Wallet** | A Cove wallet entry with EVM and Solana addresses |
 | **Wick** | A brief move to a high or low before price moves back |
 
-Use [Orders](/features/orders-overview), [PnL](/features/history), and [Bridge](/funds/bridge) for worked explanations.
+Use [Orders](/features/orders-overview), [Perps](/features/perps), [PnL](/features/history), and [Bridge](/funds/bridge) for worked explanations.

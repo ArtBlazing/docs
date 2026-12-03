@@ -84,14 +84,6 @@
             ]
           },
           {
-            "group": "Perps",
-            "pages": [
-              "features/perps",
-              "features/perps-trading",
-              "features/perps-orders"
-            ]
-          },
-          {
             "group": "Alerts & tracking",
             "pages": [
               "features/trader-alerts",
@@ -121,7 +113,6 @@
               "features/settings/auto-buy",
               "features/settings/auto-tp-sl",
               "features/settings/position-panel",
-              "features/settings/perps",
               "features/settings/group-links",
               "features/settings/notifications",
               "features/settings/receive-transfers",
@@ -136,6 +127,26 @@
               "help/troubleshooting",
               "help/glossary",
               "features/support"
+            ]
+          }
+        ]
+      },
+      {
+        "tab": "Perps",
+        "groups": [
+          {
+            "group": "Start here",
+            "pages": [
+              "features/perps",
+              "features/perps-trading",
+              "features/perps-orders"
+            ]
+          },
+          {
+            "group": "Costs & preferences",
+            "pages": [
+              "features/perps-fees",
+              "features/settings/perps"
             ]
           }
         ]

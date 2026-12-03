@@ -1,0 +1,46 @@
+---
+title: "Perps fees and funding"
+description: "See maker and taker rates, how leverage affects the fee base, and which other costs are separate."
+icon: "receipt"
+---
+
+Cove Perps execute on **Lighter on Robinhood Chain**. Cove sets up the wallet on Lighter's **Plus** tier. A trading fee has two parts: Lighter's venue fee and Cove's fee. Both are charged on the **executed position size (notional)**, not on the margin you set aside.
+
+<Note>
+These are Perps rates. On-chain token buys and sells follow the separate [on-chain fee schedule](/essentials/fees-structure).
+</Note>
+
+## Trading fees per fill
+
+| How the order fills | Lighter fee | Cove fee | Total |
+|---|---:|---:|---:|
+| Market open or close; triggered take profit or stop loss | 1.5 bps (0.015%) | 5 bps (0.05%) | **6.5 bps (0.065%)** |
+| Post-only limit entry that rests and later fills | 1.5 bps (0.015%) | 2 bps (0.02%) | **3.5 bps (0.035%)** |
+
+**One basis point (1 bp) is 0.01%.** A fee is charged when an order fills. Opening and closing are separate fills, and a partial fill is charged only on the amount that executed. The closing fee uses the closing trade's executed value, which may differ from the opening value if the price moved.
+
+A **post-only** limit order must rest in Lighter's order book. If its price would make it trade immediately, Lighter cancels it rather than turning it into a taker order. It may never fill. A triggered **TP/SL** exit uses market-style execution and the taker rate; reaching the trigger does not guarantee the final execution price. See [Perps limit orders and exits](/features/perps-orders).
+
+[Lighter's Robinhood Chain fee schedule](https://docs.lighter.xyz/developers/robinhood-chain/overview.md) lists the Plus venue rate. Cove's fee is added to that rate for Cove orders.
+
+## Why leverage changes the dollar amount
+
+**Fee = executed position size × fee rate.** The **Margin** and **Order Size** input options change what you enter in the panel; neither changes the fee base. With leverage, a small margin can control a larger order.
+
+| Simplified example | Amount |
+|---|---:|
+| Initial margin | USD 100 |
+| Leverage | 10× |
+| Approximate position size | USD 1,000 |
+| Market fill fee: 6.5 bps of USD 1,000 | **USD 0.65** |
+| Post-only maker fill fee: 3.5 bps of USD 1,000 | **USD 0.35** |
+
+If that USD 1,000 position is both opened and closed with market orders at the same price, the simplified trading-fee total is **USD 1.30**: USD 0.65 on each fill. Real closing value, partial fills, spread, slippage and funding can change the result. See [Size, margin and isolated positions](/features/perps-trading#choose-size-margin-and-leverage).
+
+## Funding, liquidation and transfers
+
+- **Funding:** Lighter settles funding at each hour mark while a position is open. Depending on the market's funding rate and your side, you may **pay or receive** it. Funding is exchanged between long and short traders; it is separate from the trading fee. The current rate appears on the market card. See [Lighter's funding explanation](https://docs.lighter.xyz/trading/funding.md).
+- **Liquidation:** Lighter may charge a liquidation fee of **up to 1%** during liquidation, paid to its insurance fund. Cove adds no liquidation fee. The loss of position collateral and any liquidation fee are separate from ordinary maker/taker charges. See [Lighter's liquidation guide](https://docs.lighter.xyz/trading/liquidations-and-llp-insurance-fund.md).
+- **Transfers:** Cove charges no Perps trading fee for moving funds into or out of the Perps balance. Network, bridge or routing costs can still apply to the transfer; review its amount and confirmation before sending. See [Set up and fund Perps](/features/perps#move-money-into-and-out-of-perps).
+
+For the difference between **isolated margin**, **free Perps balance**, **Order Size** and **Margin** input, continue to [Trade and manage a perp](/features/perps-trading) or [Perps settings](/features/settings/perps).

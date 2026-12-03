@@ -27,9 +27,17 @@ Pick **Long** if you expect the market price to rise, or **Short** if you expect
 | **Size** | Position's USD notional | Collateral is determined from size and leverage |
 | **Margin** | Initial USD collateral | Position size is approximately margin × leverage |
 
-Change the per-profile mode under **Settings → Perps → Order input**. Its four [amount presets](/features/settings/perps#amount-presets) feed the Long/Short buttons on market and limit panels. Cove rounds the resulting order to the market's permitted size step.
+For example, at **10× leverage**, entering **USD 100 in Margin mode** requests a position of roughly **USD 1,000**. Entering **USD 1,000 in Size mode** instead requests that notional position and needs roughly **USD 100** in initial collateral. The actual quote can differ after market-size rounding, price changes and fees.
 
-The confirmation shows the actual position size, collateral, leverage and price conditions. A higher leverage reduces the initial collateral for the same size but makes liquidation closer. Cove uses **isolated margin** for these positions. If free Perps balance is short, use **Transfer to Perps**; opening does not silently bridge or borrow money.
+Change the per-profile input under **Settings → Perps → Order input**. Its four [amount presets](/features/settings/perps#amount-presets) feed the Long/Short buttons on market and limit panels. Cove rounds the resulting order to the market's permitted size step. Switching the input from Margin to Size changes how you *enter* an amount; it does not change the position's margin mode.
+
+The confirmation shows the actual position size, collateral, leverage and price conditions. A higher leverage reduces the initial collateral for the same size but makes liquidation closer. Trading fees use the **executed size**, not the collateral: see [Perps fees and funding](/features/perps-fees). If free Perps balance is short, use **Transfer to Perps**; opening does not silently bridge or borrow money.
+
+### What isolated margin means
+
+Cove opens Perps positions in **isolated margin mode**. Initial collateral is allocated to that position; the rest of the Perps balance remains free for other actions. Cross margin would share collateral across positions, but Cove does not offer a Cross / Isolated switch. **Add collateral** moves funds from the free Perps balance into the open position. Neither opening nor adding collateral pulls from your on-chain balance automatically.
+
+Isolation does not make leverage safe or guarantee a fixed loss. Price movement, trading fees and [hourly funding](/features/perps-fees#funding-liquidation-and-transfers) affect position equity. Watch the displayed liquidation price and free balance. **Order input: Margin / Size** is an amount-entry preference, not a Cross / Isolated switch.
 
 ## Open and follow a position
 
@@ -42,9 +50,9 @@ A market order can fill partly, fail to fill, or be refused when the free balanc
 
 ## Manage collateral and close
 
-The position card can offer **Add collateral** using free Perps balance. This changes the position's liquidation distance; it does not transfer on-chain USDC into Perps for you. The card also offers closing controls. Review whether you are closing a portion or the full position, the side, and the current quote. A **Close 100%** link may appear in the Perps positions list when you enable Sell 100% links; its confirmation behaviour follows the profile's position-panel setting.
+The position card can offer **Add collateral** using free Perps balance. This can move the liquidation price farther away; it does not transfer on-chain USDC into Perps for you. The card also offers closing controls. Review whether you are closing a portion or the full position, the side, and the current quote. A **Close 100%** link may appear in the Perps positions list when you enable Sell 100% links; its confirmation behaviour follows the profile's position-panel setting.
 
-After a close, check the receipt and remaining position. Realized proceeds stay in the Perps balance. Use [Transfer to on-chain](/features/perps#move-money-into-and-out-of-perps) separately when you want free funds back in on-chain USDC.
+After a close, check the receipt and remaining position. A market close pays the [taker trading fee](/features/perps-fees#trading-fees-per-fill) on the executed closing size. Realized proceeds stay in the Perps balance. Use [Transfer to on-chain](/features/perps#move-money-into-and-out-of-perps) separately when you want free funds back in on-chain USDC.
 
 ## PnL and alerts
 

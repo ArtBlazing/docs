@@ -10,7 +10,9 @@ Perps has its own **Entry limit orders** and **Exit limit orders**. Open a marke
 
 Open the market's **Limit** panel. Choose **Long** or **Short**, the target **price**, size or margin, and leverage. Review the side, target, amount and profile before placing the order. The required collateral must fit the profile's free Perps balance; a resting order can hold funds that are then unavailable for another action.
 
-The limit panel says how long the entry may remain open; the captured panel shows **up to 28 days**. An order only fills at its price or better when the market reaches it, and can remain unfilled or expire.
+Perps limit entries are **post-only**. They rest in Lighter's order book and can fill only as maker orders, at the limit price or better. If the chosen price would cross the book and execute immediately, Lighter cancels or rejects the order instead. For example, a buy limit of USD 100 would cross a best ask of USD 99, so it cannot be posted at that moment. Post-only controls the execution type; it does not guarantee a fill.
+
+The limit panel says how long the entry may remain open; the captured panel shows **up to 28 days**. An order can remain unfilled or expire. A filled post-only entry uses the [maker fee](/features/perps-fees#trading-fees-per-fill), calculated on its executed size rather than the margin entered.
 
 <Frame caption="Perps limit entry: pick side, target price, margin or size, and leverage before placing.">
   <img src="/assets/guide-screenshots/perps-limit-entry-2026-12.png" alt="BTC Perps limit entry panel with Long and Short, price presets, margin presets, leverage and final action." width={543} height={466} className="cove-guide-screenshot" />
@@ -22,7 +24,7 @@ An unfilled entry appears under **Entry limit orders**. The card offers **Edit**
 
 ## Set take profit and stop loss
 
-Open **TP/SL** from an active Perps position. Enter targets in price or percentage terms as the current panel permits, review the portion to exit and confirm. These are position-linked exit orders. A target's trigger uses Lighter's mark price, and a triggered order can still fill at a different execution price.
+Open **TP/SL** from an active Perps position. Enter targets in price or percentage terms as the current panel permits, review both prices and confirm. These are reduce-only exits linked to the remaining position, not new entries. A target's trigger uses Lighter's **mark price**. When triggered, the exit uses market-style execution and can fill at a different price; the [taker fee](/features/perps-fees#trading-fees-per-fill) applies to the amount filled. To close only part of a position manually, use its **Close 25% / 50% / 100%** controls instead.
 
 Percentage targets on this panel use the position's **average entry price**. The take-profit and stop-loss tabs can be combined in one setup; review both resulting prices before submitting.
 
@@ -35,7 +37,7 @@ Percentage targets on this panel use the position's **average entry price**. The
   </Frame>
 </Accordion>
 
-The market card lists the active legs under **Exit limit orders**, with **Edit** and **Cancel** on eligible rows. Cancelling one leg leaves the position open and does not imply the other leg was cancelled. When several TP or SL legs exist, use the TP/SL panel to manage the set. **Cancel all** names the count and asks for confirmation.
+The market card lists the active legs under **Exit limit orders**, with **Edit** and **Cancel** on eligible rows. This list label does not turn a triggered TP/SL into a post-only maker fill. Cancelling one leg leaves the position open and does not imply the other leg was cancelled. When several TP or SL legs exist, use the TP/SL panel to manage the set. **Cancel all** names the count and asks for confirmation.
 
 ## Check status and notifications
 

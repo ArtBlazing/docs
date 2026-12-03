@@ -8,6 +8,15 @@ Cove offers leveraged **long and short perpetual futures** on Lighter's Robinhoo
 
 <Warning>Leverage can liquidate a position and consume its collateral. A market moving against you can cause a rapid loss. Check the market, side, size, leverage and liquidation price before opening.</Warning>
 
+## In this section
+
+<CardGroup cols={2}>
+  <Card title="Trade and manage a position" icon="arrows-left-right" href="/features/perps-trading">Choose Long or Short, understand isolated margin, and close a position.</Card>
+  <Card title="Limit orders and TP/SL" icon="list-check" href="/features/perps-orders">Place a post-only entry, set exits, and manage active orders.</Card>
+  <Card title="Fees and funding" icon="receipt" href="/features/perps-fees">Compare maker and taker rates and calculate a fee from order size.</Card>
+  <Card title="Perps settings" icon="sliders" href="/features/settings/perps">Set amount presets, the input mode and liquidation alerts.</Card>
+</CardGroup>
+
 ## Find Perps
 
 Use `/perps`, the **Perps** button in `/start`, or a supported ticker search. A ticker that matches both an on-chain token and a perp opens a picker: choose the instrument you intend to trade. The Perps market list shows current prices and market information; selecting one opens its trading card. The card links to its chart, orders and settings.
@@ -24,7 +33,7 @@ Perps access has a rollout gate, and a profile can also have Perps turned off. I
 
 Each real profile uses **one designated Cove EVM wallet** for Perps. On the first **Transfer to Perps**, Cove asks you to choose that wallet when the profile has more than one. The selection is not made silently. A profile with no real wallet points you to **Wallets** first.
 
-The wallet owns its Lighter account. The profile's Perps balance is separate from the on-chain USDC balance; moving money between them is an explicit action. A funded or active perps wallet cannot simply be switched to another wallet. Review open positions, orders and balance before changing the designation or deleting the wallet.
+The wallet owns its Lighter account. Cove routes a USDC transfer into **USDG collateral on Lighter**; the resulting Perps balance is separate from the on-chain USDC balance. Moving money between them is an explicit action. A funded or active perps wallet cannot simply be switched to another wallet. Review open positions, orders and balance before changing the designation or deleting the wallet.
 
 ## Move money into and out of Perps
 
@@ -43,4 +52,4 @@ The on-chain USDC [Transfer form](/features/transfers) moves funds between your 
 
 The 24h PnL figure describes invested positions, not the change in your free USDC balance. **—** means Cove could not show a proven figure or the relevant window has no position exposure; it does not mean zero profit. You can choose **Off**, **% change**, **$ change**, or **% + $** under [Positions Panel settings](/features/settings/position-panel).
 
-Continue with [open and manage a position](/features/perps-trading), [Perps orders and exits](/features/perps-orders), or [Perps settings](/features/settings/perps).
+Opening or closing a position uses the Perps balance only. [Trading fees and funding](/features/perps-fees) follow the executed position size rather than the margin entered in the panel. [Trade and manage a perp](/features/perps-trading) explains the distinction.

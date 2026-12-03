@@ -11,7 +11,7 @@ Open `/settings` → **Perps**, or choose **Customize** on a Perps market card. 
 | **Perps · On/Off** | Show or hide Perps in this profile |
 | **Liquidation alerts** | Choose when Cove warns that a position is approaching liquidation |
 | **Amount presets** | Edit the four Long/Short quick amounts |
-| **Order input** | Choose **Size** or **Margin** for USD entry |
+| **Order input** | Choose whether USD buttons name **Order Size** (position notional) or **Margin** (initial collateral) |
 | **Perps wallet** | Inspect the designated wallet and reach its transfer controls |
 
 <Frame caption="The Perps settings for the active profile in Telegram.">
@@ -34,7 +34,11 @@ Open **Amount presets** and switch between **Margin** and **Order Size**. Edit a
   </Frame>
 </Accordion>
 
-The **Order input** setting decides which list the USD buttons use. With **Size**, a button names the position's USD notional; with **Margin**, it names the initial collateral and the panel also shows the resulting size. Changing leverage while in Margin mode keeps the margin amount and changes the size. Review the final quote after switching modes or editing a preset.
+The **Order input** setting decides which list the USD buttons use. With **Size**, a button names the position's USD notional; with **Margin**, it names the initial collateral and the panel also shows the resulting size. At 10× leverage, USD 100 in Margin mode means roughly USD 1,000 in Order Size. Changing leverage while in Margin mode keeps the entered margin and changes the resulting size. Review the final quote after switching modes or editing a preset.
+
+<Info>
+**Margin / Order Size is an input choice, not a margin-mode switch.** Cove opens Perps positions in **isolated margin** mode in either input setting. Trading fees are calculated on the [executed Order Size](/features/perps-fees), not on the Margin button amount.
+</Info>
 
 ## Perps wallet
 

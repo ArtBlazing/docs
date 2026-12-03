@@ -1,10 +1,12 @@
 ---
 title: Fees & Gas Sponsorship
-description: How Cove fees, minimums, and gas sponsorship work across every supported chain
+description: How fees, minimums, and gas sponsorship work for on-chain token swaps
 icon: receipt
 ---
 
 Cove handles cross-chain execution behind the scenes so you can focus on trading. Every chain has different gas costs, so Cove uses a transparent fee model designed to keep small trades possible, protect against failed transactions, and make cross-chain trading feel seamless.
+
+<Info>This page covers **on-chain token trades and transfers**. Leveraged futures on Lighter use a separate [Perps fee schedule](/features/perps-fees), charged on executed position size.</Info>
 
 For a shorter guide to reading a trade quote and final receipt, see [Cove trading fees: platform fee, gas and swap costs](https://www.cove.trade/learn/cove-trading-fees). The schedules and thresholds on this page remain the detailed reference.
 
@@ -158,7 +160,7 @@ Most trades are routed through multiple legs:
 Each leg of the swap pays a small **AMM pool fee** (typically 0.01%–1%) charged by the venue — Uniswap V2/V3/V4, DFlow, Jupiter, and others. These fees are **baked into the output amount** you receive and are paid directly to liquidity providers, **not** to Cove.
 
 <Info>
-**TL;DR** — Cove's percentage fee (shown on this page) is the only fee Cove collects. Any additional price impact you see comes from the DEX pools themselves and goes to liquidity providers who make your trade possible.
+**TL;DR** — For on-chain token swaps, Cove's percentage fee is separate from liquidity-pool fees built into the output amount. Perps use [their own trading fees](/features/perps-fees).
 </Info>
 
 ---
@@ -358,3 +360,4 @@ On-chain execution has real costs — gas can spike, small trades can be abused,
 | Solana rent deposit | ~\$0.36 one-time per new token account (withdrawals & transfers only) |
 | Over-cap gas | Eligible overage can use the saved per-trade budget (currently \$10 by default); otherwise a separate approval is requested |
 | Auto-bridge consolidation | No user fee, gas covered by Cove |
+| Perps trading | [Separate Lighter and Cove maker/taker rates](/features/perps-fees) on executed position size |
