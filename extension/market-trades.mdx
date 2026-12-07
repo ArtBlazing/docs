@@ -5,7 +5,34 @@ description: "Check the token, wallets, amount and slippage, then follow a buy o
 icon: "arrow-right-arrow-left"
 ---
 
-Open a token in **Trade** or click Cove's **Instant trade** launcher on a supported chart. The **Market** panel places an order at the available price. A preset can submit as soon as you click it.
+On a token, the green row buys with USDC and the red row sells part or all of your holding. Presets can submit immediately. Turn on the confirmations you want in [Guardrails](/extension/settings-and-security).
+
+## Place a buy
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Trade</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-trade.webp" width={784} height={166} alt="Trade, the first tab in the bottom bar of Cove, outlined in blue." /></div>
+    <p>Use the first tab in the bottom bar. You can also start inside a supported chart.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Paste the contract</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-search.webp" width={784} height={234} alt="The token address field outlined below the profile and Deposit buttons." /></div>
+    <p>Use the field below your profile. Match the token symbol, network and contract to the token you intended.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Select the wallet</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-wallets.webp" width={784} height={108} alt="The wallet icon and count outlined immediately to the right of Market." /></div>
+    <p>The icon next to Market shows the wallet count. Open it to check the selected wallets and their spendable USDC.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Choose the green buy preset</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-buy-row.webp" width={784} height={172} alt="The first green preset outlined in the Buy row. This example button spends 5 USDC." /></div>
+    <p>In this example the first preset buys $5. Check the unit and total in your own panel, then review if prompted.</p>
+  </li>
+</ol>
+
+<Accordion title="See the full Market panel">
 
 <div className="cove-ext-shot">
   <Frame caption="The wallet count is next to Market. The green row buys with USDC. The red row sells the selected share of a holding. All amounts here are examples.">
@@ -13,18 +40,26 @@ Open a token in **Trade** or click Cove's **Instant trade** launcher on a suppor
   </Frame>
 </div>
 
-## Place a buy
-
-1. **Check the token.** Match the symbol, contract address and network. If Cove finds the address on several networks, choose the intended network before selecting a wallet.
-2. **Pick the wallets.** Open the wallet icon beside **Market** and select the wallets you want to use. Check their spendable USDC and the combined spend if you selected more than one.
-3. **Choose how to confirm.** In a live profile, **More → Settings → Guardrails → Buy confirmation** gives you a review before each market buy. On the panel, check **Slippage** and the unit on the preset. A button marked **\$10** requests ten dollars. Presets shown in **%** use the percentage basis shown in that view.
-4. **Submit once.** Select the amount, or use the custom amount control when shown. Read any price-impact or wallet-size prompt. After confirmation, check **Positions** for the holding and **Positions → History** for the individual fill.
+</Accordion>
 
 The pencil edits the panel's presets. Set the values, then use the check mark or **Enter** to save them. **Esc** cancels the edit.
 
 ## Sell some or all of a holding
 
 Open the token again or choose it in **Positions**. Check the selected wallets. For a review before selling from **Market**, enable **Sell confirmation** in **Guardrails**. Quick controls on a position have their own confirmation settings.
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Find the token</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
+    <p>Click Positions, then open the holding you want to sell.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose the share to sell</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-sell-all.webp" width={784} height={162} alt="The 100 percent button outlined at the right of the red Sell row." /></div>
+    <p>In the red Sell row, select %. Use 100% for the whole selected holding. Open History after the sale.</p>
+  </li>
+</ol>
 
 | Sell control | What it requests |
 |---|---|
@@ -48,3 +83,5 @@ After submitting, open **Positions → History** and select the token and wallet
 **Bought · finalizing** or **Sold · proceeds arriving** means execution has been reported while the balance is updating. For **Trade status unknown**, use **Check again** if offered and look in **History** before placing another order.
 
 **Degen** uses 100% slippage, turns off liquidity protection and turns on automatic max-buy adjustment. **Slippage** is the price movement you permit between quote and fill. **Price impact** is the movement caused by the size of your own trade. [Trading guardrails](/extension/settings-and-security) · [Fees and gas sponsorship](/essentials/fees-structure)
+
+[Find a button on the Cove home screen](/extension/find-a-button)

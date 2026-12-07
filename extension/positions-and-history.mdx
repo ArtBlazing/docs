@@ -7,11 +7,30 @@ icon: "briefcase"
 
 Click **Positions** after a buy. Check the profile, selected wallets and chains. Click a token row to see its value, trade controls, and related orders or alerts.
 
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Positions</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
+    <p>Choose the second tab in the bottom bar.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open the token row</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-open-token.webp" width={784} height={230} alt="The DEMO row outlined in the open positions list." /></div>
+    <p>Click the token name and value to see the holding, its trade controls, and any related orders.</p>
+  </li>
+</ol>
+
+<Accordion title="See the full Positions screen">
+
 <div className="cove-ext-shot">
   <Frame caption="In this example, the open holding is worth $25. History is beside Positions. Filters and View hidden change which holdings you see.">
     <img src="/assets/extension/positions.webp" width={784} height={705} alt="Positions screen with an example holding, current worth and PnL, Filters, View hidden and the History tab." />
   </Frame>
 </div>
+
+</Accordion>
+
+<Accordion title="What Worth, PnL and average entry mean">
 
 | Figure | What it tells you |
 |---|---|
@@ -20,11 +39,26 @@ Click **Positions** after a buy. Check the profile, selected wallets and chains.
 | **PnL / PnL %** | Gain or loss for the displayed scope. **Realized** comes from completed sales. The open part depends on the estimated value of the remaining tokens. |
 | **Avg entry MC / Avg exit MC** | The market caps associated with entries and exits when available. They give you a comparison point on the chart. |
 
+</Accordion>
+
 Open **Position settings** from a position to change its quick presets and confirmations. These apply to position cards separately from the main **Trade** panel. A quick sell can submit immediately if its confirmation is off.
 
 ## Check a sale and daily PnL
 
 Open **Positions → History**. Search by token or contract, choose the wallets, then expand the token row for individual fills. Look at the side, time and amount. A fully sold holding can leave **Positions** while both the buy and sell stay in **History**.
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open History</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-history.webp" width={784} height={114} alt="History outlined beside Positions near the top of the extension." /></div>
+    <p>Click History beside Positions at the top of the page.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Expand the token</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-history-row.webp" width={784} height={282} alt="The closed DEMO history row outlined. Expanding it reveals the individual buy and sell." /></div>
+    <p>Click its summary row. You can see each buy and sell separately, including the time and amount.</p>
+  </li>
+</ol>
 
 <div className="cove-ext-shot">
   <Frame caption="The example wallet bought 30 DEMO and sold all 30. History labels the position Closed and shows a realized loss of $0.03. Expand a row to see its fills.">
@@ -42,3 +76,5 @@ When **PnL card** is available, preview the figures and wallet scope before copy
 2. Open **View hidden**. A manual hide or a filter for dust, low liquidity, suspicious tokens or native tokens can exclude a holding. Use **Unhide** for a manually hidden token or adjust the filter shown.
 3. Check **History** for a completed buy or sale. If the status still says **finalizing**, wait for the existing trade to update.
 4. If you sold everything and see a **to review** banner, read it. An open order can remain armed after an exit. [Review the Inbox](/extension/alerts-and-inbox#respond-to-an-inbox-item)
+
+[Find a button on the Cove home screen](/extension/find-a-button)

@@ -7,7 +7,34 @@ icon: "life-ring"
 
 If you already clicked **Buy**, **Sell** or **Send** and the outcome is unclear, open the existing record before trying again. Market fills are in **Positions → History**, waiting orders are in **Orders → Open**, and transfers are in **Transfers → History**.
 
+## Where to check first
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>A buy or sell is unclear</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-history.webp" width={784} height={114} alt="History outlined beside Positions near the top of the extension." /></div>
+    <p>Start in the bottom Positions tab, then choose History at the top. Expand the token for individual fills.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>A transfer is unclear</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-transfer-history.webp" width={784} height={118} alt="History outlined in the upper-right corner of the Transfer page." /></div>
+    <p>Start in the bottom Transfers tab, then choose History at the upper right for the receipt.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>A token is missing</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-filters.webp" width={784} height={136} alt="View hidden outlined to the right of Filters and Worth above the holdings list." /></div>
+    <p>In Positions, choose View hidden beside Filters. Check the active wallet and network too.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>An action needs a decision</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-inbox.webp" width={784} height={118} alt="The to review banner outlined directly below the extension header." /></div>
+    <p>Click the to review banner below your profile to open the pending item.</p>
+  </li>
+</ol>
+
 ## Install and sign in
+
+<Accordion title="Choose your installation or sign-in problem">
 
 | What you see | What to do |
 |---|---|
@@ -18,7 +45,11 @@ If you already clicked **Buy**, **Sell** or **Send** and the outcome is unclear,
 | An invite was used, cancelled or expired | Ask its sender for an unused invite. If Cove reports a temporary error, use **Check again** after the wait shown. For **Beta access removed**, contact support. |
 | **Update Cove** or **Sign-in is paused** | For an update, choose **Check for update** when shown, then reopen Cove. If sign-in is paused, wait for the service to resume. |
 
+</Accordion>
+
 ## Tokens, charts and holdings
+
+<Accordion title="Choose what is missing from your screen">
 
 | What you see | What to do |
 |---|---|
@@ -28,7 +59,11 @@ If you already clicked **Buy**, **Sell** or **Send** and the outcome is unclear,
 | A line is missing | Check the same token, wallets, chart type and active order. Some charts only support drawings or the Market panel. Look up the order under **Orders → Open**. |
 | A deposit or position is missing | Check live versus Paper, active profile, receiving wallet and network. Check the original transaction and any bridge. In **Positions**, check **Filters** and **View hidden**. [Fund a wallet](/extension/deposit) |
 
+</Accordion>
+
 ## Orders, transfers and notifications
+
+<Accordion title="Choose the status or notification you see">
 
 | What you see | What to do |
 |---|---|
@@ -39,4 +74,8 @@ If you already clicked **Buy**, **Sell** or **Send** and the outcome is unclear,
 | Orders remain after selling the entire holding | Open the **to review** banner and inspect the remaining orders. Choose whether to keep or cancel them. |
 | A notification is missing | Check that the alert is active and its target was reached. Then check **More → Settings → Notifications**, Chrome notification permission, and the quiet-while-open rule. |
 
+</Accordion>
+
 For a problem that persists, send the exact status, network and approximate time through [Support & feedback](/extension/rewards-and-support#contact-the-team).
+
+[Find a button on the Cove home screen](/extension/find-a-button)

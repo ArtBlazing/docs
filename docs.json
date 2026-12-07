@@ -148,6 +148,7 @@
             "group": "Get started",
             "pages": [
               "extension/quickstart",
+              "extension/find-a-button",
               "extension/install-and-connect"
             ]
           },

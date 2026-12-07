@@ -5,27 +5,45 @@ description: "Install Cove, sign in with Telegram, and open your first token bes
 icon: "puzzle-piece"
 ---
 
-Cove brings your Telegram trading account into Chrome. Open a token chart and you can see your wallets, orders and positions alongside it. You can try the steps below with an empty wallet.
+Install Cove on desktop Chrome, connect Telegram, and open one token. You can complete this first walkthrough with an empty wallet.
 
 <div className="cove-intro-links">
   <a className="cove-home-link cove-home-link-primary" href="https://chromewebstore.google.com/detail/cove/cikhnffplibbfijpipegoocaiocndjam">Get Cove for Chrome ↗</a>
   <a className="cove-home-link" href="/extension/install-and-connect">Installation help →</a>
 </div>
 
-<Steps>
-  <Step title="Add Cove to Chrome">
-    Open the Chrome Web Store link above on your computer. Click **Add to Chrome**, then **Add extension**. Open the puzzle-piece **Extensions** menu beside the address bar and pin **Cove**.
-  </Step>
-  <Step title="Sign in with the Cove bot">
-    Click the Cove icon, then **Sign in with Telegram**. Choose **Open Telegram**. In the bot's message, tap the number you see in Chrome. Return to Cove. If **Enter your access code** appears, use the code issued to your Telegram account or an unused invite. [Sign-in and access codes](/extension/install-and-connect#enter-an-access-code-if-asked)
-  </Step>
-  <Step title="Open a token">
-    Select **Trade** at the bottom. Paste a token's **contract address** into **Paste a token address to trade**. You can copy the contract from the token's page on a supported terminal. If Cove offers several networks, choose the network from that page.
-  </Step>
-  <Step title="Check what Cove found">
-    Compare the token symbol, network and contract with the original page. Click the wallet icon on the market panel to see which wallets are selected. You can stop here with the token open. Clicking a buy or sell preset can submit a trade immediately.
-  </Step>
-</Steps>
+## From installation to your first token
+
+In the store, choose **Add to Chrome → Add extension**. Open Chrome’s puzzle-piece **Extensions** menu, pin **Cove**, then click its icon. In the walkthroughs below, a blue outline marks the control to use.
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Sign in with Telegram</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-sign-in.webp" width={784} height={250} alt="The Sign in with Telegram button outlined on the welcome screen." /></div>
+    <p>This is the blue button near the bottom of Cove’s welcome screen.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open Telegram</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-telegram.webp" width={784} height={190} alt="Open Telegram outlined below the sign-in number on the approval screen." /></div>
+    <p>Remember the number Cove shows. Tap that number in the official bot, then return to Chrome.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Open Trade</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-trade.webp" width={784} height={166} alt="Trade, the first tab in the bottom bar of Cove, outlined in blue." /></div>
+    <p>Choose the first tab at the bottom of Cove.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Paste the token contract</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-search.webp" width={784} height={234} alt="The token address field outlined below the profile and Deposit buttons." /></div>
+    <p>Use the field just under your profile. Compare the token, chain and contract with the original token page.</p>
+  </li>
+</ol>
+
+If **Enter your access code** appears after Telegram, enter your personal code or an unused invite. [See the sign-in screens and code help](/extension/install-and-connect)
+
+**Looking for a button?** Use the [clickable map of Cove](/extension/find-a-button) to go straight to Deposit, Transfers, Orders or another guide.
+
+<Accordion title="See the full Trade screen">
 
 <div className="cove-ext-shot">
   <Frame caption="The profile and Deposit button are at the top. The five tabs are along the bottom. Screens throughout this guide use example wallets and trades.">
@@ -33,12 +51,36 @@ Cove brings your Telegram trading account into Chrome. Open a token chart and yo
   </Frame>
 </div>
 
+</Accordion>
+
 ## Make your first trade
 
-1. **Choose the account.** Click the profile name at the top. **Paper** uses simulated funds. For a live trade, choose your live profile, select **Deposit** and wait for spendable USDC in the wallet you will use. [Fund a wallet](/extension/deposit)
-2. **Review and buy.** For a live profile, open **More → Settings → Guardrails** and turn on **Buy confirmation**. Back in the token's **Market** panel, select one wallet and click the buy button for the amount you want to spend. Check the token, wallet, and USDC amount in the review, then confirm. [Buy and sell controls](/extension/market-trades)
-3. **Check the result.** After you confirm, open **Positions** for the holding or **Positions → History** for the fill. If Cove is still checking the trade, check its status there before submitting another.
-4. **To close the position**, open the same token, select the same wallet, and choose **Sell → % → 100%**. Review the sale if confirmation is enabled. In **Positions → History**, expand the token to check the buy, the sell, and the realized result. Review any remaining orders in the **Inbox**. [See a closed trade](/extension/positions-and-history#check-a-sale-and-daily-pnl)
+Choose **Paper** in the profile selector to practice. For a live trade, [fund the wallet](/extension/deposit), then enable **Buy confirmation** in [Guardrails](/extension/settings-and-security). The green presets can submit immediately when confirmation is off.
+
+<ol className="cove-walk" start={1}>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Choose one wallet</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-wallets.webp" width={784} height={108} alt="The wallet icon and count outlined immediately to the right of Market." /></div>
+    <p>On the token’s Market panel, open the wallet icon beside Market. Check the selected wallet.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose the buy amount</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-buy-row.webp" width={784} height={172} alt="The first green preset outlined in the Buy row. This example button spends 5 USDC." /></div>
+    <p>The green buttons spend USDC. Choose the amount you intend to use and check any review before confirming.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Find the holding</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
+    <p>Use Positions, the second tab on the bottom bar. Open the token to see what the wallet holds.</p>
+  </li>
+  <li className="cove-walk-step">
+    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Close the position if you want to exit</strong></div>
+    <div className="cove-walk-detail"><img src="/assets/extension/step-sell-all.webp" width={784} height={162} alt="The 100 percent button outlined at the right of the red Sell row." /></div>
+    <p>On the same wallet and token, use % and then 100% in the red Sell row. Check the fill in Positions → History.</p>
+  </li>
+</ol>
+
+[See the closed-trade example](/extension/positions-and-history#check-a-sale-and-daily-pnl) · [All buy and sell controls](/extension/market-trades)
 
 ## Keep Cove beside a chart
 
