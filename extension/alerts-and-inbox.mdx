@@ -1,0 +1,49 @@
+---
+title: "Set a price alert and use the Inbox"
+sidebarTitle: "Alerts and Inbox"
+description: "Watch a market-cap level, choose browser or Telegram delivery, and handle items that need a decision."
+icon: "bell"
+---
+
+**Orders → Alerts** holds notifications for levels you want to watch. **Inbox** holds actions that need your attention. To buy or sell automatically at a level, use a [limit order](/extension/orders-and-strategies).
+
+## Create a token alert
+
+1. Open a token in **Trade** and click its **Price alerts** bell. For a token you already follow, open its row in **Orders → Alerts**.
+2. Click **New alert**. Choose **MC** for a market-cap target, or **%** for a change from the reference shown. Use **Add step** to watch more than one level.
+3. Read the targets, then click **Create alert**. On the token's **Active** list, open the target to check, edit or remove it.
+4. In **Orders → Alerts**, check the counts under **By token**. When clearing alerts, read the token name and count before confirming.
+
+<div className="cove-ext-shot">
+  <Frame caption="Alerts shows your custom targets by token. Auto alerts has a separate switch and settings.">
+    <img src="/assets/extension/alerts.webp" width={784} height={842} alt="Alerts tab showing automatic alerts and an example token with one custom alert." />
+  </Frame>
+</div>
+
+## Get alerts after a buy
+
+Open **Auto alerts after buys** from the alerts view. Set the percentage changes to watch from entry, then save them. On an existing token, **Reset** sets a new reference at its **current market cap**. **Re-enable** also starts again from the current level. [Automatic alerts](/features/auto-alerts)
+
+## Choose where alerts arrive
+
+Open **More → Settings → Notifications** or the relevant **Alert settings**. Enable **Notify me in this browser** and allow notifications in Chrome. Check sound and the quiet-while-open rule. If Telegram delivery is set to **when away**, a notification Cove displays while you are actively using it can skip Telegram. When Cove is closed, in the background, or idle for the last minute, Telegram can deliver it. Order notifications have their own controls.
+
+## Respond to an Inbox item
+
+Click the **to review** banner below the extension header. Read the token, wallets and status before choosing an action.
+
+| Inbox item | What to do |
+|---|---|
+| Orders still armed after an exit | Review the remaining buys or sells. Choose **Keep them** or cancel the listed orders if you want to stop them. |
+| An order paused for price impact | Check the updated estimate. Cancel the waiting order or approve a new attempt at the available price. |
+| An order failed or expired | Open **Orders** to read the reason. Extend the order only when the item offers that action. |
+| Extra gas required | Read the additional USDC charge before selecting the option to pay and retry. |
+| A transfer awaiting approval | Check the matching request in Telegram or your authenticator. Return to the extension and choose **Finish** if shown. |
+
+<div className="cove-ext-shot">
+  <Frame caption="After a full sale, the Inbox lists two orders still open on this example token. Review them before choosing Keep them or Cancel.">
+    <img src="/assets/extension/inbox-after-exit.webp" width={784} height={533} alt="Cove Inbox showing the choices to keep two open orders or cancel them after selling the remaining position." />
+  </Frame>
+</div>
+
+If a request has expired or changed, reopen it to see its current state. Confirm the outcome in **Orders**, **Positions → History** or **Transfers → History** before submitting the same action again.

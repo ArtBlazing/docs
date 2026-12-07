@@ -142,6 +142,45 @@
         ]
       },
       {
+        "tab": "Extension",
+        "groups": [
+          {
+            "group": "Get started",
+            "pages": [
+              "extension/quickstart",
+              "extension/install-and-connect"
+            ]
+          },
+          {
+            "group": "Wallets & funds",
+            "pages": [
+              "extension/wallets-and-profiles",
+              "extension/deposit",
+              "extension/deposits-and-transfers"
+            ]
+          },
+          {
+            "group": "Trading in Chrome",
+            "pages": [
+              "extension/terminals-and-charts",
+              "extension/market-trades",
+              "extension/orders-and-strategies",
+              "extension/strategies",
+              "extension/positions-and-history",
+              "extension/alerts-and-inbox"
+            ]
+          },
+          {
+            "group": "Settings & help",
+            "pages": [
+              "extension/settings-and-security",
+              "extension/rewards-and-support",
+              "extension/troubleshooting"
+            ]
+          }
+        ]
+      },
+      {
         "tab": "Cove Buy",
         "groups": [
           {

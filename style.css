@@ -587,3 +587,27 @@ html.dark .chain-logo[src*="plasma"] {
   padding: 5px;
   margin-top: 6px;
 }
+
+/* Screens from the Cove Chrome extension are captured at twice their display width. */
+.cove-ext-shot, .cove-ext-wide {
+  width: 100%;
+  margin: 1.75rem auto;
+}
+.cove-ext-shot { max-width: 424px; }
+.cove-ext-wide { max-width: 880px; }
+.cove-ext-shot img, .cove-ext-wide img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 0.6rem;
+}
+.cove-ext-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: start;
+  gap: 0.75rem;
+}
+@media (max-width: 600px) {
+  .cove-ext-pair { grid-template-columns: minmax(0, 1fr); }
+}

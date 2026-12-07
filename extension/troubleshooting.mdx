@@ -1,0 +1,42 @@
+---
+title: "Troubleshoot the Cove extension"
+sidebarTitle: "Troubleshooting"
+description: "Find a missing sign-in, trading panel, deposit, holding or notification, and check a transaction with an uncertain result."
+icon: "life-ring"
+---
+
+If you already clicked **Buy**, **Sell** or **Send** and the outcome is unclear, open the existing record before trying again. Market fills are in **Positions → History**, waiting orders are in **Orders → Open**, and transfers are in **Transfers → History**.
+
+## Install and sign in
+
+| What you see | What to do |
+|---|---|
+| The Cove icon is missing | Open Chrome's puzzle-piece **Extensions** menu and pin Cove. In **Manage extensions**, check it is enabled in the Chrome profile you are using. [Official installation](/extension/install-and-connect) |
+| Telegram opens without a request | Check the official Cove bot and the Telegram account you intend to use. Press **Start** when offered. Use **Copy command** in the extension if available, then paste it in that bot chat. |
+| **Request expired** or **Sign-in cancelled** | Start a new request in Chrome and match the newest displayed number in the bot. A wrong number cancels that request. |
+| **Enter your access code** | Use the personal code issued to this Telegram account or a friend's unused invite. In the bot, `/betacodes` shows your issued codes. Check the signed-in account if the code belongs to someone else. |
+| An invite was used, cancelled or expired | Ask its sender for an unused invite. If Cove reports a temporary error, use **Check again** after the wait shown. For **Beta access removed**, contact support. |
+| **Update Cove** or **Sign-in is paused** | For an update, choose **Check for update** when shown, then reopen Cove. If sign-in is paused, wait for the service to resume. |
+
+## Tokens, charts and holdings
+
+| What you see | What to do |
+|---|---|
+| No **Instant trade** button | Open an individual token or pair. Check **More → Settings → Sites** and Chrome's site access for Cove, then reload the terminal. Look along the chart's bottom bar and beside its trading controls. You can paste the contract into **Trade**. |
+| The wrong token, or several networks | Compare the full contract and chain with the token page. Choose the intended network. If the site changed pairs, reopen the Cove panel and check its heading. |
+| **We couldn't find this token** | Check the contract on the intended chain. A new token may need time to acquire a tradable pool. **Search unavailable** calls for a retry once connectivity returns. |
+| A line is missing | Check the same token, wallets, chart type and active order. Some charts only support drawings or the Market panel. Look up the order under **Orders → Open**. |
+| A deposit or position is missing | Check live versus Paper, active profile, receiving wallet and network. Check the original transaction and any bridge. In **Positions**, check **Filters** and **View hidden**. [Fund a wallet](/extension/deposit) |
+
+## Orders, transfers and notifications
+
+| What you see | What to do |
+|---|---|
+| **Trade status unknown** or **Not confirmed yet** | Click **Check again** where offered. Check **Positions → History**, **Orders → Open** and the Inbox before placing another order. |
+| Some wallets succeeded | Review each wallet's result. Check which wallets filled, failed or had a smaller amount executed before retrying any of them. |
+| A sell completed but USDC is still moving | Check the fill in **History** and the selected wallet's spendable USDC. **Sold · proceeds arriving** means settlement is still updating. |
+| A transfer is pending after approval | Return to the same extension. Open the **to review** banner or pending transfer and choose **Finish** if offered. Check the receipt in **Transfers → History**. |
+| Orders remain after selling the entire holding | Open the **to review** banner and inspect the remaining orders. Choose whether to keep or cancel them. |
+| A notification is missing | Check that the alert is active and its target was reached. Then check **More → Settings → Notifications**, Chrome notification permission, and the quiet-while-open rule. |
+
+For a problem that persists, send the exact status, network and approximate time through [Support & feedback](/extension/rewards-and-support#contact-the-team).

@@ -1,0 +1,52 @@
+---
+title: "Get started with the Cove extension"
+sidebarTitle: "Quickstart"
+description: "Install Cove, sign in with Telegram, and open your first token beside its chart in Chrome."
+icon: "puzzle-piece"
+---
+
+Cove brings your Telegram trading account into Chrome. Open a token chart and you can see your wallets, orders and positions alongside it. You can try the steps below with an empty wallet.
+
+<div className="cove-intro-links">
+  <a className="cove-home-link cove-home-link-primary" href="https://chromewebstore.google.com/detail/cove/cikhnffplibbfijpipegoocaiocndjam">Get Cove for Chrome ↗</a>
+  <a className="cove-home-link" href="/extension/install-and-connect">Installation help →</a>
+</div>
+
+<Steps>
+  <Step title="Add Cove to Chrome">
+    Open the Chrome Web Store link above on your computer. Click **Add to Chrome**, then **Add extension**. Open the puzzle-piece **Extensions** menu beside the address bar and pin **Cove**.
+  </Step>
+  <Step title="Sign in with the Cove bot">
+    Click the Cove icon, then **Sign in with Telegram**. Choose **Open Telegram**. In the bot's message, tap the number you see in Chrome. Return to Cove. If **Enter your access code** appears, use the code issued to your Telegram account or an unused invite. [Sign-in and access codes](/extension/install-and-connect#enter-an-access-code-if-asked)
+  </Step>
+  <Step title="Open a token">
+    Select **Trade** at the bottom. Paste a token's **contract address** into **Paste a token address to trade**. You can copy the contract from the token's page on a supported terminal. If Cove offers several networks, choose the network from that page.
+  </Step>
+  <Step title="Check what Cove found">
+    Compare the token symbol, network and contract with the original page. Click the wallet icon on the market panel to see which wallets are selected. You can stop here with the token open. Clicking a buy or sell preset can submit a trade immediately.
+  </Step>
+</Steps>
+
+<div className="cove-ext-shot">
+  <Frame caption="The profile and Deposit button are at the top. The five tabs are along the bottom. Screens throughout this guide use example wallets and trades.">
+    <img src="/assets/extension/trade-home.webp" width={784} height={1480} alt="Cove Trade home with a profile selector, Deposit, token address search, terminal shortcuts and the five navigation tabs." />
+  </Frame>
+</div>
+
+## Make your first trade
+
+1. **Choose the account.** Click the profile name at the top. **Paper** uses simulated funds. For a live trade, choose your live profile, select **Deposit** and wait for spendable USDC in the wallet you will use. [Fund a wallet](/extension/deposit)
+2. **Review and buy.** For a live profile, open **More → Settings → Guardrails** and turn on **Buy confirmation**. Back in the token's **Market** panel, select one wallet and click the buy button for the amount you want to spend. Check the token, wallet, and USDC amount in the review, then confirm. [Buy and sell controls](/extension/market-trades)
+3. **Check the result.** After you confirm, open **Positions** for the holding or **Positions → History** for the fill. If Cove is still checking the trade, check its status there before submitting another.
+4. **To close the position**, open the same token, select the same wallet, and choose **Sell → % → 100%**. Review the sale if confirmation is enabled. In **Positions → History**, expand the token to check the buy, the sell, and the realized result. Review any remaining orders in the **Inbox**. [See a closed trade](/extension/positions-and-history#check-a-sale-or-a-days-pnl)
+
+## Keep Cove beside a chart
+
+The panel button at the top right opens Chrome's side panel. Leave it open, then visit a supported token page to load that token. To trade inside the chart page, look for the Cove icon or **Instant trade**. [Find Cove on your terminal](/extension/terminals-and-charts)
+
+<Columns cols={2}>
+  <Card title="Set a buy or sell target" icon="crosshairs" href="/extension/orders-and-strategies">Place a limit order and find it again in Orders.</Card>
+  <Card title="Set a price alert" icon="bell" href="/extension/alerts-and-inbox">Get a notification when the token reaches a level you choose.</Card>
+  <Card title="Send or move funds" icon="arrow-right-arrow-left" href="/extension/deposits-and-transfers">Send to an address or move assets between wallets.</Card>
+  <Card title="Something looks wrong" icon="life-ring" href="/extension/troubleshooting">Find a missing sign-in, balance, chart panel or trade.</Card>
+</Columns>

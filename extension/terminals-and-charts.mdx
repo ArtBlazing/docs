@@ -1,0 +1,44 @@
+---
+title: "Trade beside a token chart"
+sidebarTitle: "Terminals and charts"
+description: "Find the Cove launcher, move the trading panel, and read or change order and alert targets on compatible charts."
+icon: "chart-line"
+---
+
+Open a **token or trading pair** on your terminal. Look for the round Cove icon on the chart's bottom bar, near the TradingView badge, or beside the site's trading controls. In layouts with room, the launcher reads **Instant trade**. Click it to open Cove's **Market** panel for that token.
+
+<div className="cove-ext-wide">
+  <Frame caption="In this frame from Cove's release demo, the green Bought marker records a fill. The blue limit buy and the two exit lines show separate targets.">
+    <img src="/assets/extension/chart-panel.webp" width={1763} height={586} alt="Token chart with a Bought marker, a limit buy, take-profit and stop-loss targets, and Cove's floating Market panel." />
+  </Frame>
+</div>
+
+Drag the panel by its top handle to move it, or use its resize handle to make it wider. The wallet icon shows how many wallets are selected. **Market** opens a menu with **Limit** and **Strategies**. Closing the panel leaves existing orders active. Find them again under **Orders → Open**.
+
+## Check what your terminal supports
+
+Open **More → Settings → Sites** for the site switches. **Chart links** controls the shortcuts shown on token cards. Enabling a shortcut gives you a link to a chart. Enabling a site allows Cove to appear on its pages.
+
+| Terminal | What Cove can show on a compatible chart |
+|---|---|
+| GMGN, Dexscreener, Basedbot, Defined | Trade markers, chart drawings and native order lines. Eligible targets support dragging. |
+| Pump.fun, Fomo | Chart drawings and trade markers. Use Cove's forms to change saved targets. |
+| Axiom | The on-page trading panel. Read and manage targets in Cove's **Orders** tab. |
+
+The extension also recognizes **GeckoTerminal**, **Photon** (Solana), **Trojan** and **Terminal (Padre)** on supported routes. Version 0.0.3 shows seven switches on the **Sites** screen pictured below. On additional sites where Cove is available, GeckoTerminal supports chart drawings and native lines, Photon supports drawings, and Trojan and Padre use the trading panel. Support also depends on the network, the pair and the chart the site loads.
+
+<div className="cove-ext-shot">
+  <Frame caption="The switches under Cove on these sites control the on-page integration. Chart links below them controls your token-card shortcuts.">
+    <img src="/assets/extension/sites.webp" width={784} height={1250} alt="Sites and links settings showing the seven terminal switches and the separate Chart links section." />
+  </Frame>
+</div>
+
+## Read a line or move a target
+
+- **Bought / Sold** mark fills. Average entry and exit lines summarize earlier trades. An order or alert line marks a level Cove is watching.
+- **Draft target.** A draggable level in an unfinished form updates that draft. Check the resulting market cap, then place the order when ready.
+- **Saved order.** Drag an editable line, then review the old and new target in Cove's popup or side panel. Check the wallet and order type. Moving a buy across the current level can turn a dip buy into a breakout. Choose **Update target** to save it or **Keep current** to leave it in place.
+- **Saved manual alert.** Releasing a supported alert line at its new level can save it immediately. Check its target under **Orders → Alerts**. An alert sends a notification.
+- **Several wallets.** When matching orders are grouped, check how many will change. **Only [wallet]** applies the edit to that wallet. Review the wallet-level result if only some changes succeed.
+
+**Fast edits for this session** lets later eligible changes in the same tab save without a fresh confirmation. Use **Turn off** in the chart control to restore individual reviews. If a chart has no lines, check the wallet and token in [Orders](/extension/orders-and-strategies) or [Alerts](/extension/alerts-and-inbox). You can always open a token by pasting its contract in **Trade**.

@@ -1,0 +1,43 @@
+---
+title: "Set trade confirmations and secure your session"
+sidebarTitle: "Settings and security"
+description: "Choose when Cove asks before trading, configure presets and site access, and manage authentication and devices."
+icon: "shield-halved"
+---
+
+Open **More → Settings**. Many trading preferences belong to the active profile and are shared with the Cove bot. Browser notification permission belongs to this Chrome installation. In a Paper profile, Cove directs you to Telegram for trading and position settings.
+
+## Set a review before a trade
+
+1. Open **Guardrails**. Turn on **Buy confirmation** and **Sell confirmation** for market trades you want to review.
+2. Check **Slippage**, **Liquidity protection**, **High price-impact review** and **Auto-adjust max buy**. A price-impact review is a separate check on the quote.
+3. Choose **Save** where a sheet offers it. Return to the token and check the wallet and amount in the next confirmation. Position-card quick actions have their own confirmations under **Position settings**.
+
+<div className="cove-ext-shot">
+  <Frame caption="Guardrails, Auto orders, Multi-wallet and Presets are separate entries. Check the current profile before changing them.">
+    <img src="/assets/extension/settings.webp" width={784} height={758} alt="The Settings screen for the Main profile, with Guardrails, Auto orders, Multi-wallet and Presets under Trading." />
+  </Frame>
+</div>
+
+## Find a setting
+
+| In Settings | What you can change |
+|---|---|
+| **Guardrails** | Confirmations, slippage, scam warnings, liquidity protection, price-impact review, max-buy handling and the available extra gas budget. |
+| **Auto orders** | Exits attached to new **Market buys** or **Limit & DCA** buys. Check each group, its trigger and the share to sell. |
+| **Multi-wallet** | Split total or per-wallet spending, amount variance, delay between wallets and group-link options where shown. |
+| **Presets** | Saved buy amounts or percentages and sell percentages. Check the unit on the trading panel. Position-card presets are configured on the position screen. |
+| **Card figures / TP/SL percentages from / Hide from positions** | The figures on a position, the reference used for manual exit percentages, and the holdings that appear in the list. |
+| **Sites / Chart links** | Terminals where Cove appears and shortcuts shown on token cards. [Terminal guide](/extension/terminals-and-charts) |
+| **Notifications** | Browser permission, sound, alert delivery while Cove is open and order notifications. |
+| **Security / Language** | Authenticator, trading lock, session access and interface language. |
+
+**Degen mode** sets slippage to 100%, turns off liquidity protection and turns on max-buy adjustment. The confirmation shows which safeguards change. Turning Degen off restores the saved settings for those controls. If a change only partially saves or the value changed elsewhere, reopen the section and check the saved value.
+
+## Authenticator, trading lock and devices
+
+- **Two-factor authentication.** From **Security**, choose **Set up 2FA in Cove Wallets** when offered. Cove uses the same authenticator for the bot and extension. Without it, external sends and withdrawals can require approval in your private Cove bot chat.
+- **Trading lock.** Set an inactivity period. If trading locks, use **Unlock** and the current authenticator code. Changing the timeout or unlocking can apply across Cove trading interfaces.
+- **Devices.** Check the client, last use and **This device** label before signing out a session. **Sign out everywhere** also ends the current session, pending extension approvals and Cove Wallets sessions. Telegram stays signed in. If the screen reports an incomplete sign-out, follow the instruction shown in Cove Wallets.
+
+[Account security](/essentials/security) · [Fees and extra network costs](/essentials/fees-structure)

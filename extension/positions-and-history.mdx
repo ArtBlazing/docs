@@ -1,0 +1,44 @@
+---
+title: "Find a position and check a fill"
+sidebarTitle: "Positions, history and PnL"
+description: "Read a holding, find hidden positions, and verify buys and sells in your trading history."
+icon: "briefcase"
+---
+
+Click **Positions** after a buy. Check the profile, selected wallets and chains. Click a token row to see its value, trade controls, and related orders or alerts.
+
+<div className="cove-ext-shot">
+  <Frame caption="In this example, the open holding is worth $25. History is beside Positions. Filters and View hidden change which holdings you see.">
+    <img src="/assets/extension/positions.webp" width={784} height={705} alt="Positions screen with an example holding, current worth and PnL, Filters, View hidden and the History tab." />
+  </Frame>
+</div>
+
+| Figure | What it tells you |
+|---|---|
+| **Worth** | The estimated current value of the remaining tokens. A token with unavailable pricing can be excluded from a total. |
+| **Bought / Sold** | Money spent on buys and received from sells in the displayed scope. Both can exceed the current holding after several trades. |
+| **PnL / PnL %** | Gain or loss for the displayed scope. **Realized** comes from completed sales. The open part depends on the estimated value of the remaining tokens. |
+| **Avg entry MC / Avg exit MC** | The market caps associated with entries and exits when available. They give you a comparison point on the chart. |
+
+Open **Position settings** from a position to change its quick presets and confirmations. These apply to position cards separately from the main **Trade** panel. A quick sell can submit immediately if its confirmation is off.
+
+## Check a sale or a day's PnL
+
+Open **Positions → History**. Search by token or contract, choose the wallets, then expand the token row for individual fills. Look at the side, time and amount. A fully sold holding can leave **Positions** while both the buy and sell stay in **History**.
+
+<div className="cove-ext-shot">
+  <Frame caption="The example wallet bought 30 DEMO and sold all 30. History labels the position Closed and shows a realized loss of $0.03. Expand a row to see its fills.">
+    <img src="/assets/extension/closed-trade.webp" width={784} height={950} alt="Expanded History for a closed example position with one buy, one sell, fill times and realized PnL." />
+  </Frame>
+</div>
+
+The **PnL calendar** shows daily results for the wallets you select. Selecting a day narrows the list to tokens traded on that UTC date. Rows marked **Lifetime** can include other trading cycles. Expand the row for the individual trades on the day you want.
+
+When **PnL card** is available, preview the figures and wallet scope before copying or downloading it. [History and PnL reference](/features/history)
+
+## Find a missing holding
+
+1. Check the active profile in the header, then the chain and wallet selections in **Filters**.
+2. Open **View hidden**. A manual hide or a filter for dust, low liquidity, suspicious tokens or native tokens can exclude a holding. Use **Unhide** for a manually hidden token or adjust the filter shown.
+3. Check **History** for a completed buy or sale. If the status still says **finalizing**, wait for the existing trade to update.
+4. If you sold everything and see a **to review** banner, read it. An open order can remain armed after an exit. [Review the Inbox](/extension/alerts-and-inbox#respond-to-an-inbox-item)

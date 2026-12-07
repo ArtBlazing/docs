@@ -1,0 +1,39 @@
+---
+title: "Choose a profile and its trading wallets"
+sidebarTitle: "Wallets and profiles"
+description: "Switch between live and Paper profiles, choose wallets for an order, and find wallet actions."
+icon: "wallet"
+---
+
+Click the **profile name at the top of Cove** to open **Wallets & profiles**. A profile groups wallets, positions, orders and trading preferences. Within that profile, the **wallet icon on the market panel** selects which wallets participate in the next trade.
+
+<div className="cove-ext-shot">
+  <Frame caption="Wallets lists the wallets inside the active profile. Profiles switches the whole workspace. Main marks the primary wallet.">
+    <img src="/assets/extension/wallets.webp" width={784} height={930} alt="Wallets and profiles screen with Wallets and Profiles tabs, a Main wallet, USDC, holdings and wallet actions." />
+  </Frame>
+</div>
+
+## Switch or create a profile
+
+Open **Profiles** and select the profile you want. Return to **Trade** and check the name at the top. Trading preferences can differ between profiles. Alerts, rewards, referrals and support are shared across your Cove account.
+
+- **New profile** starts an empty group of wallets. Choose **Start fresh** or copy trading settings from an existing profile. Add or move wallets separately.
+- **Paper** uses simulated money. You can set up a practice wallet with `/paper` in the Cove bot. Paper trading and position settings are managed in Telegram. [Paper trading](/essentials/paper-trading)
+- **Archive** hides the profile. Its wallets keep their funds, positions and open orders. Restore it under **Archived profiles** to use those wallets again.
+
+## Choose a wallet action
+
+| Action | What to expect |
+|---|---|
+| **Create** | Adds a fresh Cove wallet to the selected profile. |
+| **Import** | Brings a supported wallet into Cove. Match the destination profile and the **SOL + EVM**, **SOL only** or **EVM only** choice. Enter private keys only in the designated wallet import flow. |
+| **Buy** | Opens the wallet marketplace where available. Review the wallet, price and payment wallets before confirming. [Wallet marketplace](/funds/wallet-marketplace) |
+| **Address on every chain** | Opens the wallet's receiving addresses. Check the exact network, especially when it has a dedicated smart-account address. |
+| **Move to profile** | Moves the wallet with its funds, positions and open orders. Choose a destination with a free wallet slot and review the effect on future orders. |
+| **Restore / Export keys** | Follow the handoff to Cove Wallets when offered. **Can't sign** means signing access needs to be restored before that wallet can trade. |
+
+## Check a multi-wallet trade
+
+The **Main** tag identifies the primary wallet. The number next to **Market** tells you how many wallets you selected for this order. Open it to see their names. Under **More → Settings → Multi-wallet**, check **Split total** or **Per wallet** before using a preset. [Worked spending example](/extension/market-trades#how-multiple-wallets-change-the-amount)
+
+The header can include the value of positions. For a buy, check the **USDC** available to the selected wallets. [Fund a wallet](/extension/deposit)

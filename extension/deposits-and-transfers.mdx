@@ -1,0 +1,34 @@
+---
+title: "Send, withdraw, disperse or collect funds"
+sidebarTitle: "Transfers and withdrawals"
+description: "Choose the transfer route, check the asset and destination, approve the send, and follow its receipt."
+icon: "arrow-right-arrow-left"
+---
+
+Open **Transfers** at the bottom of Cove to move assets you already hold. To bring money in from an exchange or another wallet, start with [Deposit](/extension/deposit).
+
+<div className="cove-ext-shot">
+  <Frame caption="Start with Send for one destination. Disperse splits one wallet's funds, and Collect brings several wallets' funds together. History opens past transfers.">
+    <img src="/assets/extension/transfers.webp" width={784} height={978} alt="Transfer screen with Send, Disperse, Collect, Private disperse, Private withdraw and History." />
+  </Frame>
+</div>
+
+| Choose | Where the funds go | What to check |
+|---|---|---|
+| **Send → My wallet** | Between your Cove wallets | USDC can move across your profiles. Other tokens stay within the same profile. |
+| **Send → Address** | To an external wallet or exchange | Full address, asset, receiving network, quoted fee and amount the recipient gets. |
+| **Send → Cove user**, when offered | USDC to another eligible Cove user | Enter their Telegram username, choose **Check** and verify the resolved recipient. |
+| **Disperse** | From one wallet to several of your wallets | Total to send, recipients and the amount allocated to each. |
+| **Collect** | From several of your wallets to one | Amount or percentage from each source and the destination wallet. |
+| **Private disperse / Private withdraw** | Through the separate exchange-routed flow offered in Cove | Supported asset and network, exchange route, parts, timing, fee and estimated proceeds. |
+
+## Review and approve a send
+
+1. Choose the source wallet, asset and destination. Enter the amount, then open **Review**.
+2. Compare the recipient with the original address or the Cove wallet you intend to use. Check the receiving network and **Recipient gets** figure before confirming.
+3. Complete the authenticator or Telegram approval if requested. For a Telegram approval, return to the same extension and choose **Finish** when offered.
+4. Open **Transfers → History** or a receipt under **Recent**. Check the status and the explorer link when available.
+
+**In progress** means the transfer is still settling. **Partly done** can mean some wallets have already sent funds. Check those legs individually before repeating any part. If Cove is still checking a previous send, use **Check status** on the existing transfer.
+
+For route-specific limits and fees, see [withdrawals](/funds/withdraw), [token transfers](/funds/token-transfers), [private disperse](/funds/private-disperse) and [private withdraw](/funds/private-withdraw).

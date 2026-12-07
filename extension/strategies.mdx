@@ -1,0 +1,40 @@
+---
+title: "Use DCA, trailing, Dev sell and Counter"
+sidebarTitle: "Trading strategies"
+description: "Choose a timed buy or sell, a trailing stop, a creator-sale trigger, or a strategy that sells into qualifying buys."
+icon: "sliders"
+---
+
+Open the token, select your wallets, then choose **Market → Strategies**. The tabs are **DCA time**, **Dev sell**, **Trailing** and **Counter**. The controls you can place depend on the token, your holdings and the strategies available for that wallet.
+
+## DCA time
+
+Use **DCA time** to split a buy or sell into equal pieces on a timer. Choose the side, total amount or percentage, number of orders, and interval. Add a minimum or maximum market cap if you want the strategy to trade only inside that range. Read the schedule and expiry before placing it.
+
+In the example below, one wallet spends a total of \$10 across five scheduled buys of \$2 each. Keep enough spendable USDC for later buys. A [price ladder](/extension/orders-and-strategies#spread-an-order-across-a-range) uses price levels for its triggers.
+
+<div className="cove-ext-shot">
+  <Frame caption="This example splits a total buy of $10 into five orders spaced 15 minutes apart.">
+    <img src="/assets/extension/dca-time.webp" width={784} height={610} alt="DCA time on the Buy side showing the total amount, number of orders, interval and optional market-cap range." />
+  </Frame>
+</div>
+
+## Trailing
+
+Choose **Trailing** on a token you hold. Enter the percentage drop from the highest level tracked after placement and the share of the position to sell. Review both values, then choose **Place trailing stop**.
+
+For example, a **10%** trail from a tracked peak of \$200,000 market cap puts the trigger at \$180,000. If the peak rises to \$250,000, it moves to \$225,000. The trigger starts a sell attempt. The execution price can differ from the trigger. [Trailing-stop reference](/features/trailing-stop)
+
+## Dev sell
+
+Choose **Dev sell** to watch the token creator's wallet. Set how much the creator must sell from the holding recorded when you place the strategy, then how much of **your** holding Cove should sell. **Any** watches for a qualifying creator sale of any size. If Cove cannot identify the creator or shows an existing strategy for a selected wallet, read the status before placing another. [Dev Sell reference](/features/dev-sell)
+
+## Counter
+
+Choose **Counter** to sell into qualifying buys by other traders. Set the **minimum buy**, the share of each qualifying buy to sell into, and the maximum share of your own position to sell in total. Set the market-cap floor if needed.
+
+For example, a qualifying \$100 buy with a **10%** response sizes your sale at about \$10 before execution effects. A **25%** position cap limits the cumulative share of your own position the strategy can sell. Review the wallet, floor and cap before starting it. [Counter Sell reference](/features/counter-sell)
+
+## Follow a running strategy
+
+Open **Orders → Open**, select the token and open the strategy to see its status, remaining size or progress. A cancellation stops future pieces and leaves completed sales or buys in **Positions → History**. If the result spans several wallets, check which ones completed before retrying. [Manage an order](/extension/orders-and-strategies#edit-or-cancel-an-open-order)

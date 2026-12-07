@@ -1,0 +1,39 @@
+---
+title: "Fund your trading wallet"
+sidebarTitle: "Deposit funds"
+description: "Choose the receiving wallet and network, find the correct address, and check when USDC is ready to trade."
+icon: "arrow-down-to-line"
+---
+
+Click **Deposit** at the top of Cove. Your trading balance is spendable USDC on Solana. You can also receive supported assets on other networks. Check the receiving wallet and network every time you copy an address.
+
+<Steps>
+  <Step title="Choose the receiving wallet">
+    Check the active profile in the header. In the deposit sheet, open **Deposit into** and select the wallet that should receive the funds. Cove starts with the main wallet each time you reopen the sheet. **Paper** uses simulated money. Switch to a live profile for a real receiving address.
+  </Step>
+  <Step title="Select the network before copying an address">
+    Choose the network your sending wallet or exchange will use, then copy the address displayed for that network or scan its QR code. If Cove shows a dedicated address for a network such as HyperEVM or Avalanche, open its network notice and use the address revealed there.
+  </Step>
+  <Step title="Send and check the result">
+    In the sending wallet, verify the asset, network and full destination. After the source transaction settles, return to **Deposit**. **I just deposited** checks for an update. Open the wallet you funded in **Trade** to see how much USDC you can spend.
+  </Step>
+</Steps>
+
+<div className="cove-ext-shot">
+  <Frame caption="Choose the receiving wallet in Deposit into, then select the network for your deposit.">
+    <img src="/assets/extension/deposit-wallet.webp" width={784} height={535} alt="The Deposit into wallet picker lists two example wallets, Main and Reserve, with Main currently selected." />
+  </Frame>
+</div>
+
+## Where the deposit appears
+
+| What you sent | Where to look |
+|---|---|
+| USDC on Solana | The selected wallet's spendable USDC balance after settlement. |
+| A supported stablecoin on another network | Follow the bridge into Solana USDC. The displayed automatic bridge minimum is \$25 on Ethereum and \$1 on other supported networks. The live route shows its current requirement. |
+| Funds in a wallet set to manual bridging | Open **Parked on other chains** or use `/bridge` in the Cove bot to review the available bridge. |
+| A token you want to keep or sell | Look in **Positions** for the receiving wallet and chain. Check **View hidden** if a filter hides small holdings. |
+
+A value at the top of a profile can include token positions. Check the **USDC** figure for the wallet you plan to use. For a missing deposit, compare the wallet, source transaction and network first. [Bridge and parked funds](/funds/bridge) · [Deposit troubleshooting](/extension/troubleshooting#tokens-charts-and-holdings)
+
+**Buy with card**, when available in Deposit, opens a separate purchase flow in Cove Wallets. To move funds you already have in Cove, open [Transfers](/extension/deposits-and-transfers).
