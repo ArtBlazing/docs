@@ -5,114 +5,50 @@ description: "Choose the transfer route, check the asset and destination, approv
 icon: "arrow-right-arrow-left"
 ---
 
-To send money already in Cove, start with the **fourth tab at the bottom**. This example moves **3 USDC from Main to Reserve**. Both wallets belong to the same example user.
+This walkthrough moves **3 USDC from Main to Reserve**, two wallets in the same Cove account. For an outside wallet, use [Send to an external address](#send-to-an-external-address).
 
 ## Find Transfers and choose a destination
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Transfers</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-transfers.webp" width={784} height={166} alt="Transfers, the fourth tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>From Trade, look along the bottom bar. Transfers is between Orders and More.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Click Send</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-send.webp" width={784} height={288} alt="The Send row outlined below the Transfer heading and History button." /></div>
-    <p>At the top of Transfer, choose the large Send row above Tools.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Choose My wallet</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-my-wallet.webp" width={784} height={204} alt="My wallet outlined beside Address at the top of Send." /></div>
-    <p>Use this tab to move funds between your Cove wallets. The adjacent Address tab is for an external destination.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Open From and To</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-from-to.webp" width={784} height={388} alt="The From and To rows outlined. The example sends USDC from Main to Reserve." /></div>
-    <p>Tap each row to open its picker. This example uses Main as the source and Reserve as the destination.</p>
-  </li>
-</ol>
+<Steps>
+<Step title="Open Transfers, then Send">
 
-<Accordion title="See both wallet pickers">
+Look at the bottom bar. **Transfers** is the fourth tab, between **Orders** and **More**. Click it, then choose the large **Send** row just under the **Transfer** heading. Both controls are outlined below.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Pick the source</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-pick-from.webp" width={784} height={336} alt="The Main wallet outlined in the Send from picker, above Reserve." /></div>
-    <p>In Send from, choose the wallet that holds the USDC. The example uses Main.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Pick the destination</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-pick-to.webp" width={784} height={360} alt="Reserve outlined in the Send to picker, with Main marked as the source." /></div>
-    <p>In Send to, choose Reserve. Main is labelled as the sending wallet.</p>
-  </li>
-</ol>
+<img className="cove-guide-shot" src="/assets/extension/guide-transfer-entry.webp" width={392} height={570} alt="The Transfers tab between Orders and More, and the Send row near the top of the Transfer screen." />
 
-</Accordion>
+</Step>
+<Step title="Choose the source and destination wallets">
+
+Keep **My wallet** selected. Check **Token** is **USDC**. Click **From → Choose a wallet** and select **Main**. Next click **To → Choose a wallet** and select **Reserve**. Both rows are empty when you first open the form.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-transfer-wallets.webp" width={392} height={277} alt="The untouched My wallet form. The From and To rows both say Choose a wallet." />
+
+</Step>
+</Steps>
 
 ## Enter an amount and review
 
-<ol className="cove-walk" start={5}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">5</span><strong>Enter 3 USDC</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-send-amount.webp" width={784} height={248} alt="The amount field showing 3 USDC outlined below the Amount and Percent tabs." /></div>
-    <p>Choose Amount and type the total to send. Percent sizes the transfer from the source balance.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">6</span><strong>Click Review</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-review.webp" width={784} height={216} alt="The Review button outlined below the network-fee note in the completed example." /></div>
-    <p>Review is at the bottom of the form. It opens a summary before anything is sent.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">7</span><strong>Read the summary</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-review-details.webp" width={784} height={456} alt="Review showing the amount, token, source, destination and network fee for a 3 USDC transfer." /></div>
-    <p>Check the token, network, From, To and fee. Here the route is 3 USDC on Solana, Main to Reserve.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">8</span><strong>Send when the details match</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-send-final.webp" width={784} height={248} alt="The final Send button outlined beside Back below the separate approval note." /></div>
-    <p>Send submits this transfer. Back lets you change it. Complete any Telegram or authenticator approval shown.</p>
-  </li>
-</ol>
+With **Main** and **Reserve** visible, select **Amount**, type **3**, then click **Review** below the fee. To size the transfer from the source balance instead, use **Percent**.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-transfer-amount.webp" width={392} height={418} alt="Main and Reserve have been chosen. The entered amount is 3 USDC, and Review appears below the fee." />
+
+The review should show **3 USDC**, **USDC · Solana**, **From Main** and **To Reserve**. Read the fee and any account-opening cost. **Back** takes you to the form. **Send** submits it. Complete any Telegram or authenticator approval Cove requests.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-transfer-review.webp" width={392} height={423} alt="The Review sheet for 3 USDC on Solana from Main to Reserve, including the network-fee lines, Back and Send." />
 
 ## Find the receipt
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Return to Transfers</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-transfers.webp" width={784} height={166} alt="Transfers, the fourth tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Choose the same fourth tab from any main screen.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open History</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-transfer-history.webp" width={784} height={118} alt="History outlined in the upper-right corner of the Transfer page." /></div>
-    <p>History is at the top right of Transfer. Open the receipt and check its status before trying again.</p>
-  </li>
-</ol>
+Return to the **Transfers** tab. Click **History** in the upper-right corner, beside the **Transfer** heading shown in the first screenshot. Open the receipt and check its status before trying the same transfer again.
 
 ## Send to an external address
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Switch to Address</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-address.webp" width={784} height={202} alt="The Address tab outlined next to My wallet for an external transfer." /></div>
-    <p>Start at Transfers → Send. Choose Address at the top of the form.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Set the receiving network and address</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-recipient.webp" width={784} height={266} alt="The receiving network controls and the To address field, with the destination entry outlined." /></div>
-    <p>Select the network your destination accepts. Paste the full address, enter the amount and check Recipient gets in Review.</p>
-  </li>
-</ol>
+From **Transfers → Send**, select **Address** beside **My wallet**. Choose the token, source wallet and receiving network, then paste the full destination into the address field. Enter the amount, click **Review** and check **Recipient gets** before sending.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-transfer-external.webp" width={392} height={348} alt="The external Send form with the Address tab, token, source wallet, receiving network and address field." />
 
 For a Telegram recipient, **Cove user**, when offered, accepts eligible USDC transfers. Enter their username and choose **Check** to verify who will receive it.
 
-<Accordion title="Disperse, Collect and private transfers">
-
-<div className="cove-ext-shot">
-  <Frame caption="Start with Send for one destination. Disperse splits one wallet's funds, and Collect brings several wallets' funds together. History opens past transfers.">
-    <img src="/assets/extension/transfers.webp" width={784} height={978} alt="Transfer screen with Send, Disperse, Collect, Private disperse, Private withdraw and History." />
-  </Frame>
-</div>
+### Other transfer tools
 
 | Tool | What it does |
 |---|---|
@@ -120,10 +56,4 @@ For a Telegram recipient, **Cove user**, when offered, accepts eligible USDC tra
 | **Collect** | Gathers funds from several wallets into one. Review each source and the destination. |
 | **Private disperse / Private withdraw** | Opens the separate exchange-routed flow. Review the supported asset, network, route, timing and estimated proceeds. |
 
-USDC can move across your Cove profiles. Other tokens stay within the same profile when using **My wallet**.
-
-</Accordion>
-
-To bring funds **into** Cove from another wallet or an exchange, use [Deposit](/extension/deposit). For other transfer types, see [withdrawals](/funds/withdraw), [tokens](/funds/token-transfers), [private disperse](/funds/private-disperse) and [private withdraw](/funds/private-withdraw).
-
-[Find a button on the Cove home screen](/extension/find-a-button)
+USDC can move across Cove profiles. Other tokens stay within one profile when using **My wallet**. For incoming funds from outside Cove, use [Deposit](/extension/deposit). For other routes, see [withdrawals](/funds/withdraw), [tokens](/funds/token-transfers), [private disperse](/funds/private-disperse) and [private withdraw](/funds/private-withdraw).

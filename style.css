@@ -588,97 +588,29 @@ html.dark .chain-logo[src*="plasma"] {
   margin-top: 6px;
 }
 
-/* Screens from the Cove Chrome extension are captured at twice their display width. */
-.cove-ext-shot, .cove-ext-wide {
-  width: 100%;
-  margin: 1.75rem auto;
-}
-.cove-ext-shot { max-width: 424px; }
-.cove-ext-wide { max-width: 880px; }
-.cove-ext-shot img, .cove-ext-wide img {
+/* Keep screenshots at the scale of the Chrome panel and let them shrink on narrow screens. */
+img.cove-guide-shot, img.cove-guide-wide {
   display: block;
-  width: 100%;
   height: auto;
-  margin: 0;
-  border-radius: 0.6rem;
+  max-width: 100%;
+  margin: 1rem 0 1.5rem;
+  border-radius: .65rem;
 }
-.cove-ext-pair {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  align-items: start;
-  gap: 0.75rem;
-}
-@media (max-width: 600px) {
-  .cove-ext-pair { grid-template-columns: minmax(0, 1fr); }
-}
-
-/* Click-by-click guides use close-ups of the released Chrome extension. */
-.cove-walk {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
-  align-items: start;
-  gap: .85rem;
-  list-style: none;
-  padding: 0 !important;
-  margin: 1.25rem 0 1.75rem !important;
-}
-.cove-walk .cove-walk-step {
-  min-width: 0;
-  height: 100%;
-  margin: 0 !important;
-  padding: .8rem !important;
-  border: 1px solid #d5e0ec;
-  border-radius: .9rem;
-  background: #f7fafd;
-  box-sizing: border-box;
-}
-.dark .cove-walk .cove-walk-step {
-  background: #101822;
-  border-color: #29394b;
-}
-.cove-walk .cove-walk-step::marker { content: ''; }
-.cove-walk-heading {
-  display: flex;
-  align-items: flex-start;
-  gap: .5rem;
-  margin: 0 0 .65rem;
-}
-.cove-walk-heading > span {
-  display: inline-flex;
-  flex: 0 0 1.4rem;
-  align-items: center;
-  justify-content: center;
-  height: 1.4rem;
-  border-radius: 50%;
-  color: #155383;
-  background: #d9eafb;
-  font: 700 .78rem/1 system-ui, sans-serif;
-}
-.dark .cove-walk-heading > span { color: #bde8ff; background: #153755; }
-.cove-walk-heading > strong { color: #172d44; font-size: .99rem; line-height: 1.4; }
-.dark .cove-walk-heading > strong { color: #e4effa; }
-.cove-walk-detail, .cove-walk-overview {
+.cove-nav-map {
+  position: relative;
+  width: 100%;
+  max-width: 26rem;
   overflow: hidden;
-  border-radius: .5rem;
+  border-radius: .65rem;
   background: #101114;
+  margin: 1rem 0 1.5rem;
 }
-.cove-walk-detail img, .cove-walk-overview img, .cove-nav-map img {
+.cove-nav-map img {
   display: block;
   width: 100%;
   height: auto;
   margin: 0 !important;
-  padding: 0 !important;
-  border: 0 !important;
 }
-.cove-walk .cove-walk-step > p {
-  color: #3b5064;
-  margin: .65rem 0 0 !important;
-  font-size: .94rem;
-  line-height: 1.5;
-}
-.dark .cove-walk .cove-walk-step > p { color: #bac9d9; }
-.cove-walk-overview, .cove-nav-map { max-width: 36rem; margin: 1rem 0 1.5rem; }
-.cove-nav-map { position: relative; overflow: hidden; border-radius: .75rem; background: #101114; }
 .cove-nav-targets {
   position: absolute;
   inset: 3% 5.1%;
@@ -688,23 +620,12 @@ html.dark .chain-logo[src*="plasma"] {
 }
 .cove-nav-targets a {
   display: block;
-  border-radius: .55rem;
   border: 2px solid transparent;
+  border-radius: .55rem;
   text-decoration: none !important;
 }
 .cove-nav-targets a:focus-visible, .cove-nav-targets a:hover {
   outline: 0;
   background: rgb(110 205 255 / .13);
   border-color: #7cddff;
-}
-.cove-nav-targets a > span {
-  position: absolute;
-  width: 1px;
-  height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
-@media (max-width: 640px) {
-  .cove-walk { grid-template-columns: minmax(0, 1fr); gap: .7rem; }
 }

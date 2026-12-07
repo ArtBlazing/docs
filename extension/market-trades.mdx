@@ -1,65 +1,27 @@
 ---
 title: "Buy and sell a token"
 sidebarTitle: "Buy and sell"
-description: "Check the token, wallets, amount and slippage, then follow a buy or sell from the Market panel to History."
+description: "Use the side panel or the floating chart panel to select trading wallets, enter a buy amount, sell a holding and verify the fill."
 icon: "arrow-right-arrow-left"
 ---
 
-On a token, the green row buys with USDC and the red row sells part or all of your holding. Presets can submit immediately. Turn on the confirmations you want in [Guardrails](/extension/settings-and-security).
+A buy spends USDC from the trading wallets you select. Open a token chart with Cove's side panel visible, or paste its contract in **Trade**. Check the chain and contract before choosing an amount. For a review before submitting, enable **Buy confirmation** or **Sell confirmation** in [Guardrails](/extension/settings-and-security#set-a-review-before-a-trade).
 
 ## Place a buy
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Trade</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-trade.webp" width={784} height={166} alt="Trade, the first tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Use the first tab in the bottom bar. You can also start inside a supported chart.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Paste the contract</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-search.webp" width={784} height={234} alt="The token address field outlined below the profile and Deposit buttons." /></div>
-    <p>Use the field below your profile. Match the token symbol, network and contract to the token you intended.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Select the wallet</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-wallets.webp" width={784} height={108} alt="The wallet icon and count outlined immediately to the right of Market." /></div>
-    <p>The icon next to Market shows the wallet count. Open it to check the selected wallets and their spendable USDC.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Choose the green buy preset</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-buy-row.webp" width={784} height={172} alt="The first green preset outlined in the Buy row. This example button spends 5 USDC." /></div>
-    <p>In this example the first preset buys $5. Check the unit and total in your own panel, then review if prompted.</p>
-  </li>
-</ol>
+In the **Chrome side panel or popup**, find **Market** under the token name. Click the **wallet icon with a count** in the same row and check the wallet or wallets that should pay.
 
-<Accordion title="See the full Market panel">
+Select **Buy**. For a custom amount, type it below the presets, then press the separate **Buy** button to its right. Here the amount is **3 USDC**, with **one** wallet selected. Preset buttons can submit immediately when confirmation is off.
 
-<div className="cove-ext-shot">
-  <Frame caption="The wallet count is next to Market. The green row buys with USDC. The red row sells the selected share of a holding. All amounts here are examples.">
-    <img src="/assets/extension/market-amounts.webp" width={784} height={515} alt="Market panel with one selected wallet, dollar buy presets, percentage sell presets, Initials, Slippage and Degen." />
-  </Frame>
-</div>
+<img className="cove-guide-shot" src="/assets/extension/guide-sidebar-buy.webp" width={392} height={343} alt="The side panel shows DEMO, the account selector, a custom amount of 3 USDC, and its Buy button." />
 
-</Accordion>
-
-The pencil edits the panel's presets. Set the values, then use the check mark or **Enter** to save them. **Esc** cancels the edit.
+In the **floating panel on a chart**, the green **Buy** presets and red **Sell** presets appear at the same time. Check the unit and wallet count before clicking a preset. The pencil lets you edit the presets. Save with the check mark or **Enter**, or cancel the edit with **Esc**.
 
 ## Sell some or all of a holding
 
-Open the token again or choose it in **Positions**. Check the selected wallets. For a review before selling from **Market**, enable **Sell confirmation** in **Guardrails**. Quick controls on a position have their own confirmation settings.
+Open the token for the wallet that holds it. In the **side panel or popup**, select **Sell** next to **Buy**. On the **floating chart panel**, use the red **Sell** row. Select **%** for a share of the holding. The **100%** button below requests a full exit for the wallets you selected.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Find the token</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Click Positions, then open the holding you want to sell.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose the share to sell</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-sell-all.webp" width={784} height={162} alt="The 100 percent button outlined at the right of the red Sell row." /></div>
-    <p>In the red Sell row, select %. Use 100% for the whole selected holding. Open History after the sale.</p>
-  </li>
-</ol>
+<img className="cove-guide-shot" src="/assets/extension/guide-chart-market.webp" width={392} height={264} alt="The floating Market panel with green buy presets above red sell presets. The 100 percent sell button is at the right." />
 
 | Sell control | What it requests |
 |---|---|
@@ -67,7 +29,7 @@ Open the token again or choose it in **Positions**. Check the selected wallets. 
 | **\$** | A dollar amount of the token, where the panel offers dollar sizing. Read the amount and wallet count. |
 | **Initials** | A sale sized to recover each wallet's remaining cost basis, up to what its holding can cover. |
 
-After submitting, open **Positions → History** and select the token and wallet to see the sell fill. A full sale can remove the holding from **Positions**. If an Inbox item says orders are still armed, open it and review them. [Positions and history](/extension/positions-and-history)
+After a sale, open **Positions → History** and expand the token to check the fill. A fully sold holding can leave **Positions**. If Cove reports that orders are still armed, open the Inbox item and review them. [Read a closed trade](/extension/positions-and-history#check-a-sale-and-daily-pnl)
 
 ## How multiple wallets change the amount
 
@@ -83,5 +45,3 @@ After submitting, open **Positions → History** and select the token and wallet
 **Bought · finalizing** or **Sold · proceeds arriving** means execution has been reported while the balance is updating. For **Trade status unknown**, use **Check again** if offered and look in **History** before placing another order.
 
 **Degen** uses 100% slippage, turns off liquidity protection and turns on automatic max-buy adjustment. **Slippage** is the price movement you permit between quote and fill. **Price impact** is the movement caused by the size of your own trade. [Trading guardrails](/extension/settings-and-security) · [Fees and gas sponsorship](/essentials/fees-structure)
-
-[Find a button on the Cove home screen](/extension/find-a-button)

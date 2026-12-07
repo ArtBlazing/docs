@@ -5,52 +5,33 @@ description: "Choose the receiving wallet and network, find the correct address,
 icon: "arrow-down-to-line"
 ---
 
-Use **Deposit** when funds are coming from another wallet or exchange. Open the live profile that should receive them. **Paper** holds simulated money.
+Use **Deposit** to receive funds from an outside wallet or exchange. Choose the live profile that should receive them. **Paper** uses simulated funds.
 
 ## Find the receiving address
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Click Deposit</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-deposit.webp" width={784} height={120} alt="The blue Deposit button outlined in the top-right area of Cove." /></div>
-    <p>It is at the top of Cove, just to the right of your profile name.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Check the receiving wallet</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-deposit-wallet.webp" width={784} height={258} alt="The row under the Deposit heading opens the receiving-wallet picker." /></div>
-    <p>Click the wallet row under Deposit to change it. Cove initially selects your main wallet each time.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Select the wallet you want</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-deposit-reserve.webp" width={784} height={292} alt="Reserve outlined below Main in the Deposit into wallet picker." /></div>
-    <p>In this example, clicking Reserve makes it the receiving wallet for this deposit.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Choose the network</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-deposit-network.webp" width={784} height={118} alt="Solana outlined beside EVM in the deposit network selector." /></div>
-    <p>Match the sending network to the network tab and instructions shown here. Open any dedicated-address notice before copying.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">5</span><strong>Copy the address from your extension</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-copy-address.webp" width={784} height={122} alt="The Copy Solana address button outlined below the deposit details." /></div>
-    <p>Click Copy for the selected network or scan your own QR code. Check the full destination again in the sending wallet.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">6</span><strong>Check the deposit</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-deposit-check.webp" width={784} height={124} alt="I just deposited outlined at the bottom of the deposit sheet." /></div>
-    <p>After sending from your wallet or exchange, return here and click I just deposited. Check spendable USDC in the receiving wallet.</p>
-  </li>
-</ol>
+<Steps>
+<Step title="Open Deposit">
 
-<Accordion title="See the full wallet picker">
+At the top of Cove, click the blue **Deposit** button beside your profile name.
 
-<div className="cove-ext-shot">
-  <Frame caption="Choose the receiving wallet in Deposit into, then select the network for your deposit.">
-    <img src="/assets/extension/deposit-wallet.webp" width={784} height={535} alt="The Deposit into wallet picker lists two example wallets, Main and Reserve, with Main currently selected." />
-  </Frame>
-</div>
+<img className="cove-guide-shot" src="/assets/extension/guide-deposit-entry.webp" width={392} height={146} alt="Deposit in the top header of the Trade screen, beside the active profile and above token search." />
 
-</Accordion>
+</Step>
+<Step title="Choose the receiving wallet and network">
+
+Read the wallet name at the top of the Deposit sheet. To change it, click that row and choose the receiving wallet. The example keeps **Main**. Choose **Solana** for a Solana deposit. For an EVM network, choose **EVM** and follow any network-specific address instructions before copying.
+
+</Step>
+<Step title="Copy the address and send from your wallet">
+
+Use **Copy Solana address** for the example below, or the copy control shown for your selected network. Use the address or QR shown in your own extension. In the sending wallet or exchange, confirm both the network and the full destination, then submit there.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-deposit-address.webp" width={392} height={654} alt="The Deposit sheet for Main with Solana selected, Copy Solana address and I just deposited. The example destination is covered." />
+
+</Step>
+</Steps>
+
+After sending, click **I just deposited** at the bottom of Cove. Check the receiving wallet's spendable **USDC** or its **Positions**, depending on what you sent.
 
 ## Where the deposit appears
 
@@ -64,5 +45,3 @@ Use **Deposit** when funds are coming from another wallet or exchange. Open the 
 A value at the top of a profile can include token positions. Check the **USDC** figure for the wallet you plan to use. For a missing deposit, compare the wallet, source transaction and network first. [Bridge and parked funds](/funds/bridge) · [Deposit troubleshooting](/extension/troubleshooting#tokens-charts-and-holdings)
 
 **Buy with card**, when available in Deposit, opens a separate purchase flow in Cove Wallets. To move funds you already have in Cove, open [Transfers](/extension/deposits-and-transfers).
-
-[Find a button on the Cove home screen](/extension/find-a-button)

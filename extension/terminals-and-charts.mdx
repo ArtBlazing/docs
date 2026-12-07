@@ -5,62 +5,31 @@ description: "Find the Cove launcher, move the trading panel, and read or change
 icon: "chart-line"
 ---
 
-Open a **token or trading pair** on your terminal. Look for the round Cove icon on the chart's bottom bar, near the TradingView badge, or beside the site's trading controls. In layouts with room, the launcher reads **Instant trade**. Click it to open Cove's **Market** panel for that token.
+Open an individual token or trading pair on a supported terminal. A watchlist or the terminal homepage usually has no single token for Cove to load.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open a token on your terminal</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-terminal-shortcut.webp" width={784} height={204} alt="GMGN outlined among the chart terminal shortcuts on Trade." /></div>
-    <p>For example, GMGN is available from the terminal shortcuts on Trade. Open a token or trading pair there.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Click the blue Cove icon on the chart</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-chart-launcher.webp" width={468} height={144} alt="The blue Cove launcher at rest as a round icon and expanded to read Instant trade when focused." /></div>
-    <p>Look near the chart toolbar or the terminal’s trading controls. Where space allows, hover or focus the round icon to reveal Instant trade.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Find Market on the floating panel</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-market-menu.webp" width={784} height={108} alt="The Market dropdown outlined at the upper left of the trading panel." /></div>
-    <p>The panel opens for the chart’s token. Click Market at the upper left to switch between a market trade, a limit or a strategy.</p>
-  </li>
-</ol>
+### Follow the chart in the side panel
 
-<div className="cove-ext-wide">
-  <Frame caption="In this frame from Cove's release demo, the green Bought marker records a fill. The blue limit buy and the two exit lines show separate targets.">
-    <img src="/assets/extension/chart-panel.webp" width={1763} height={586} alt="Token chart with a Bought marker, a limit buy, take-profit and stop-loss targets, and Cove's floating Market panel." />
-  </Frame>
-</div>
+Right-click the pinned Cove icon in Chrome and choose **Open side panel**. With **Trade** selected, open the desired token on the terminal in the active browser tab. The token card appears in Cove automatically. When you change pairs, check the symbol, chain and contract in Cove before trading. [See the detected token](/extension/quickstart#open-a-token)
 
-Drag the panel by its top handle to move it, or use its resize handle to make it wider. The wallet icon shows how many wallets are selected. **Market** opens a menu with **Limit** and **Strategies**. Closing the panel leaves existing orders active. Find them again under **Orders → Open**.
+### Open the floating panel inside the chart
+
+Look for the blue **Cove** icon along the chart's bottom toolbar near the TradingView badge, or beside the terminal's trading controls. Where space allows it expands to **Instant trade**. Click the launcher to open **Market** over that chart.
+
+<img className="cove-guide-shot" src="/assets/extension/step-chart-launcher.webp" width={234} height={72} alt="The floating launcher in its two appearances, a round Cove icon and the expanded Instant trade button." />
+
+Drag the panel by its top handle to move it. **Market** opens the menu for **Limit** or **Strategies**. Closing the floating panel leaves existing orders active. Find them in **Orders → Open**.
+
+<img className="cove-guide-wide" src="/assets/extension/chart-panel.webp" width={880} height={293} alt="Cove's release demo with a token chart on the left and the floating Market panel on the right. A Bought marker and three target lines appear on the chart." />
 
 ## Find the controls for your terminal
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open More</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-more.webp" width={784} height={166} alt="More, the last tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Use the last tab in the bottom bar.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose Settings</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-settings.webp" width={784} height={174} alt="The Settings row outlined on the More screen." /></div>
-    <p>Settings is the first menu row below your profile.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Open Sites</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-sites-setting.webp" width={784} height={212} alt="Sites outlined under Sites and alerts in Settings." /></div>
-    <p>Scroll down to Sites &amp; alerts. Open Sites to control where Cove appears.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Turn on the terminal</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-site-switch.webp" width={784} height={108} alt="The switch next to GMGN in the list of supported sites." /></div>
-    <p>Find your terminal and check the switch on its row. Then open a token or pair on that site.</p>
-  </li>
-</ol>
+Go to **More** (last tab at the bottom) **→ Settings**. Scroll to **Sites & alerts** and open **Sites**. Under **Cove on these sites**, enable the switch in your terminal's row. The example highlights **GMGN**. If the launcher is still missing, check Chrome's site access for Cove and reload the token page.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-sites.webp" width={392} height={420} alt="Sites and links with the terminal switch beside GMGN, within the full list of seven site switches." />
 
 ## Check what your terminal supports
 
-Open **More → Settings → Sites** for the site switches. **Chart links** controls the shortcuts shown on token cards. Enabling a shortcut gives you a link to a chart. Enabling a site allows Cove to appear on its pages.
+**Sites** controls the in-page Cove integration. **Chart links** chooses the terminal shortcuts on token cards.
 
 | Terminal | What Cove can show on a compatible chart |
 |---|---|
@@ -68,17 +37,7 @@ Open **More → Settings → Sites** for the site switches. **Chart links** cont
 | Pump.fun, Fomo | Chart drawings and trade markers. Use Cove's forms to change saved targets. |
 | Axiom | The on-page trading panel. Read and manage targets in Cove's **Orders** tab. |
 
-The extension also recognizes **GeckoTerminal**, **Photon** (Solana), **Trojan** and **Terminal (Padre)** on supported routes. Version 0.0.3 shows seven switches on the **Sites** screen pictured below. On additional sites where Cove is available, GeckoTerminal supports chart drawings and native lines, Photon supports drawings, and Trojan and Padre use the trading panel. Support also depends on the network, the pair and the chart the site loads.
-
-<Accordion title="See all seven terminal switches">
-
-<div className="cove-ext-shot">
-  <Frame caption="The switches under Cove on these sites control the on-page integration. Chart links below them controls your token-card shortcuts.">
-    <img src="/assets/extension/sites.webp" width={784} height={1250} alt="Sites and links settings showing the seven terminal switches and the separate Chart links section." />
-  </Frame>
-</div>
-
-</Accordion>
+The release also recognizes compatible token URLs on **GeckoTerminal**, **Photon** (Solana), **Trojan** and **Terminal (Padre)**. The site, network and type of chart determine which features appear. If a pair isn't picked up, paste its **token contract** into Trade.
 
 ## Read a line or move a target
 
@@ -88,6 +47,4 @@ The extension also recognizes **GeckoTerminal**, **Photon** (Solana), **Trojan**
 - **Saved manual alert.** Releasing a supported alert line at its new level can save it immediately. Check its target under **Orders → Alerts**. An alert sends a notification.
 - **Several wallets.** When matching orders are grouped, check how many will change. **Only [wallet]** applies the edit to that wallet. Review the wallet-level result if only some changes succeed.
 
-**Fast edits for this session** lets later eligible changes in the same tab save without a fresh confirmation. Use **Turn off** in the chart control to restore individual reviews. If a chart has no lines, check the wallet and token in [Orders](/extension/orders-and-strategies) or [Alerts](/extension/alerts-and-inbox). You can always open a token by pasting its contract in **Trade**.
-
-[Find a button on the Cove home screen](/extension/find-a-button)
+**Fast edits for this session** lets later eligible changes in the same tab save without a fresh confirmation. Use **Turn off** in the chart control to restore individual reviews. If a chart has no lines, check the wallet and token in [Orders](/extension/orders-and-strategies) or [Alerts](/extension/alerts-and-inbox).

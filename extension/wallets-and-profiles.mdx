@@ -5,42 +5,17 @@ description: "Switch between live and Paper profiles, choose wallets for an orde
 icon: "wallet"
 ---
 
-The profile at the top of Cove controls which set of wallets you see. Inside a token’s Market panel, the wallet icon controls which wallets take part in that trade.
+A **profile** is a set of wallets and trading preferences. The **wallet selection** on a token controls which of those wallets will take part in the next trade.
 
 ## Find your profile and your trade wallets
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Click the profile name</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-profile.webp" width={784} height={120} alt="The Main profile selector outlined next to Deposit, at the top of Cove." /></div>
-    <p>Start at the top of Cove. In the example the selector reads Main.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Switch between Wallets and Profiles</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-profiles-tab.webp" width={784} height={196} alt="The Profiles tab outlined next to Wallets under Wallets and profiles." /></div>
-    <p>Wallets lists the wallets in the current profile. Profiles lets you change the whole profile.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Choose wallets for a trade</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-wallets.webp" width={784} height={108} alt="The wallet icon and count outlined immediately to the right of Market." /></div>
-    <p>Open a token. The wallet icon beside Market opens the trade wallet list.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Check the selected rows</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-wallet-list.webp" width={678} height={212} alt="The Main wallet row outlined inside the wallet menu." /></div>
-    <p>A check mark means that wallet is included. The count on the Market panel updates when you change the selection.</p>
-  </li>
-</ol>
+Click the **profile name** at the top of Cove, immediately left of **Deposit**. In the example it's **Main**. This opens **Wallets & profiles**. **Wallets** shows the wallets in the current group. The adjacent **Profiles** tab lets you change groups.
 
-<Accordion title="See the full Wallets screen">
+<img className="cove-guide-shot" src="/assets/extension/guide-profile.webp" width={392} height={253} alt="Wallets and profiles with the profile selector, Wallets and Profiles tabs and the Create, Import and Buy wallet actions." />
 
-<div className="cove-ext-shot">
-  <Frame caption="Wallets lists the wallets inside the active profile. Profiles switches the whole workspace. Main marks the primary wallet.">
-    <img src="/assets/extension/wallets.webp" width={784} height={930} alt="Wallets and profiles screen with Wallets and Profiles tabs, a Main wallet, USDC, holdings and wallet actions." />
-  </Frame>
-</div>
+To see which wallets will place a trade, open a token in **Trade** or on a chart. Click the **wallet icon with a count** on the **Market** row. A check mark means that wallet is selected. This chart panel has one wallet, **Main**, checked.
 
-</Accordion>
+<img className="cove-guide-shot" src="/assets/extension/guide-wallet-choice.webp" width={392} height={167} alt="The Accounts menu under the wallet count on the chart panel. Main is checked." />
 
 ## Switch or create a profile
 
@@ -52,18 +27,7 @@ Open **Profiles** and select the profile you want. Return to **Trade** and check
 
 ## Choose a wallet action
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open the profile selector</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-profile.webp" width={784} height={120} alt="The Main profile selector outlined next to Deposit, at the top of Cove." /></div>
-    <p>Use the name at the top to open Wallets &amp; profiles.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose Create, Import or Buy</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-wallet-create.webp" width={784} height={208} alt="The Create action outlined in the active profile card beside Import and Buy." /></div>
-    <p>The actions are in the active profile card on Wallets. Create adds a new Cove wallet to that profile.</p>
-  </li>
-</ol>
+On the **Wallets** tab, **Create**, **Import** and **Buy** appear under the profile name. Open the actions on an individual wallet for its addresses and other wallet-specific options.
 
 | Action | What to expect |
 |---|---|
@@ -76,8 +40,4 @@ Open **Profiles** and select the profile you want. Return to **Trade** and check
 
 ## Check a multi-wallet trade
 
-The **Main** tag identifies the primary wallet. The number next to **Market** tells you how many wallets you selected for this order. Open it to see their names. Under **More → Settings → Multi-wallet**, check **Split total** or **Per wallet** before using a preset. [Worked spending example](/extension/market-trades#how-multiple-wallets-change-the-amount)
-
-The header can include the value of positions. For a buy, check the **USDC** available to the selected wallets. [Fund a wallet](/extension/deposit)
-
-[Find a button on the Cove home screen](/extension/find-a-button)
+The **Main** tag identifies the primary wallet. Under **More → Settings → Multi-wallet**, check **Split total** or **Per wallet** before using a preset. The header can include the value of positions. Check the **spendable USDC** in each selected wallet. [Worked spending example](/extension/market-trades#how-multiple-wallets-change-the-amount) · [Fund a wallet](/extension/deposit)

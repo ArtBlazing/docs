@@ -5,49 +5,21 @@ description: "Place a buy or sell at a target, spread an order across several le
 icon: "crosshairs"
 ---
 
-On the token's trading panel, open the **Market** menu and choose **Limit**. Use **Limit** for one target or **Ladder** for a range. A target tells Cove when to attempt the trade. A fill depends on the route, available liquidity, wallet balance and trade settings.
+Use a **limit order** to buy or sell when a token reaches a target. **Ladder** divides an order across several levels. Reaching a target starts an execution attempt. A fill depends on the route, liquidity, balance and trade settings.
 
 ## Reach the limit form
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open the Market menu</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-market-menu.webp" width={784} height={108} alt="The Market dropdown outlined at the upper left of the trading panel." /></div>
-    <p>Start on the token. Click Market at the upper left of its trading panel.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose Limit</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-limit-choice.webp" width={522} height={320} alt="Limit outlined in the open Market menu, between Market and Strategies." /></div>
-    <p>This opens the form for a target price or a ladder across a range.</p>
-  </li>
-</ol>
+Open a token in **Trade** or open the [floating panel on its chart](/extension/terminals-and-charts). Click **Market**, then **Limit** in the menu. The picture shows that menu on the floating chart panel.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-limit-menu.webp" width={392} height={264} alt="The open Market menu on a token chart shows Market, Limit and Strategies. Limit is outlined." />
 
 ## Place a limit buy
 
-Choose **Buy**, select the wallets and enter **Spend** in USDC. A negative percentage buys a dip. A positive percentage buys a breakout. The example uses a current market cap of \$125,000.
+Select **Limit** and **Buy**, then check the selected wallets. Enter the **Spend** in USDC and set either a market cap or a percentage from the current level. A negative percentage buys a dip. A positive percentage buys a breakout.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Set the target</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-limit-input.webp" width={784} height={136} alt="Market cap and percent from current outlined on the limit buy form." /></div>
-    <p>Use the market-cap field or % from current. In this example, −10% sets a target of $112,500.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Click Place buy order</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-place-limit.webp" width={784} height={172} alt="Place buy order outlined at the bottom of the limit form." /></div>
-    <p>Check Spend, wallets and expiry first. Then look for the waiting order under Orders.</p>
-  </li>
-</ol>
+The pictured order spends **10 USDC** at **112,500** market cap, **10% below** the example reference of 125,000. Check the expiry below the button, then choose **Place buy order**. The waiting order appears in **Orders → Open**.
 
-<Accordion title="See the full limit-buy form">
-
-<div className="cove-ext-shot">
-  <Frame caption="A dip buy waiting at a market cap of 112,500. The Spend field sets the order size.">
-    <img src="/assets/extension/limit-buy.webp" width={784} height={651} alt="Cove limit-buy form with the Buy tab selected, a spend field, a market cap of 112,500 and a minus 10 percent target." />
-  </Frame>
-</div>
-
-</Accordion>
+<img className="cove-guide-shot" src="/assets/extension/guide-limit-form.webp" width={392} height={324} alt="A complete limit buy with 10 USDC spend and a target 10 percent below a 125,000 dollar reference." />
 
 ## Set a take-profit or stop-loss
 
@@ -61,33 +33,12 @@ Choose **Limit → Ladder**, choose **Buy** or **Sell**, then enter the two mark
 
 ## Edit or cancel an open order
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Orders</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-orders.webp" width={784} height={166} alt="Orders, the middle tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Use the middle tab in the bottom bar. Stay on Open.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open the order row</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-order-row.webp" width={784} height={294} alt="The open take-profit outlined underneath the token name in Orders." /></div>
-    <p>Click the specific target under the token to see its details and available actions.</p>
-  </li>
-</ol>
+Click **Orders**, the middle tab at the bottom of Cove. Stay on **Open**, then choose the target inside its token group. The example highlights a sell of **25%** at a market cap of **150,000**.
 
-<Accordion title="See the full Orders screen">
+<img className="cove-guide-shot" src="/assets/extension/guide-ordered.webp" width={392} height={378} alt="Orders, with the Open tab, a token group for DEMO and its selectable take-profit target." />
 
-<div className="cove-ext-shot">
-  <Frame caption="In Orders, the example token has one open take-profit. Its row shows the target, wallet and percentage to sell.">
-    <img src="/assets/extension/orders.webp" width={784} height={849} alt="Open orders for the example token DEMO showing a take-profit at 150,000 market cap that sells 25 percent." />
-  </Frame>
-</div>
-
-</Accordion>
-
-Use **Filters** to narrow by chain, wallet, side or type. Open the order for its details. **Edit** appears where changes are supported. Changing the wallet, token or expiry through the edit form requires cancelling the waiting order and placing a new one.
+Use **Filters** to narrow by chain, wallet, side or type. **Edit** appears where changes are supported. Changing the wallet, token or expiry through the edit form requires cancelling the waiting order and placing a new one.
 
 Read the count on a token-level **Cancel** or **Cancel all**. It can include orders hidden by a filter. Cancelling stops future execution. Completed fills stay in **History**. If the order has already started executing, check its result before replacing it.
 
 To attach exits to new buys automatically, open **More → Settings → Auto orders**. **Market buys** and **Limit & DCA** have separate settings. Check the trigger, sell size, and whether that size is measured from the entry quantity or the amount remaining. [Automatic exit settings](/features/settings/auto-tp-sl)
-
-[Find a button on the Cove home screen](/extension/find-a-button)

@@ -1,94 +1,55 @@
 ---
 title: "Get started with the Cove extension"
 sidebarTitle: "Quickstart"
-description: "Install Cove, sign in with Telegram, and open your first token beside its chart in Chrome."
+description: "Open Cove directly in the side panel, sign in with Telegram, and load a token from the active chart or its contract address."
 icon: "puzzle-piece"
 ---
 
-Install Cove on desktop Chrome, connect Telegram, and open one token. You can complete this first walkthrough with an empty wallet.
-
-<div className="cove-intro-links">
-  <a className="cove-home-link cove-home-link-primary" href="https://chromewebstore.google.com/detail/cove/cikhnffplibbfijpipegoocaiocndjam">Get Cove for Chrome ↗</a>
-  <a className="cove-home-link" href="/extension/install-and-connect">Installation help →</a>
-</div>
+Open a token in Cove alongside its chart in desktop Chrome. An empty wallet is enough to follow along. **Already see your profile name and Deposit?** [Skip to opening a token](#open-a-token).
 
 ## From installation to your first token
 
-In the store, choose **Add to Chrome → Add extension**. Open Chrome’s puzzle-piece **Extensions** menu, pin **Cove**, then click its icon. In the walkthroughs below, a blue outline marks the control to use.
+<Steps>
+<Step title="Open Cove in Chrome">
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Sign in with Telegram</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-sign-in.webp" width={784} height={250} alt="The Sign in with Telegram button outlined on the welcome screen." /></div>
-    <p>This is the blue button near the bottom of Cove’s welcome screen.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open Telegram</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-telegram.webp" width={784} height={190} alt="Open Telegram outlined below the sign-in number on the approval screen." /></div>
-    <p>Remember the number Cove shows. Tap that number in the official bot, then return to Chrome.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Open Trade</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-trade.webp" width={784} height={166} alt="Trade, the first tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Choose the first tab at the bottom of Cove.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Paste the token contract</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-search.webp" width={784} height={234} alt="The token address field outlined below the profile and Deposit buttons." /></div>
-    <p>Use the field just under your profile. Compare the token, chain and contract with the original token page.</p>
-  </li>
-</ol>
+[Get Cove from the Chrome Web Store](https://chromewebstore.google.com/detail/cove/cikhnffplibbfijpipegoocaiocndjam) and choose **Add to Chrome → Add extension**. Beside the address bar, open the puzzle-piece **Extensions** menu and pin **Cove**.
 
-If **Enter your access code** appears after Telegram, enter your personal code or an unused invite. [See the sign-in screens and code help](/extension/install-and-connect)
+To start in the **side panel**, right-click the pinned Cove icon and choose **Open side panel**. It stays beside the active tab, including during sign-in. A regular click opens Cove in its current view. [Already in the popup? See its side-panel button](/extension/install-and-connect#choose-where-cove-opens).
 
-**Looking for a button?** Use the [clickable map of Cove](/extension/find-a-button) to go straight to Deposit, Transfers, Orders or another guide.
+</Step>
+<Step title="Start sign-in in Cove">
 
-<Accordion title="See the full Trade screen">
+On **Welcome to Cove**, click the blue **Sign in with Telegram** button below the network icons. Chrome will show a number for this sign-in.
 
-<div className="cove-ext-shot">
-  <Frame caption="The profile and Deposit button are at the top. The five tabs are along the bottom. Screens throughout this guide use example wallets and trades.">
-    <img src="/assets/extension/trade-home.webp" width={784} height={1480} alt="Cove Trade home with a profile selector, Deposit, token address search, terminal shortcuts and the five navigation tabs." />
-  </Frame>
-</div>
+<img className="cove-guide-shot" src="/assets/extension/guide-welcome.webp" width={392} height={506} alt="Welcome to Cove, with the sign-in button below the network icons and introduction." />
 
-</Accordion>
+</Step>
+<Step title="Match the number in Telegram">
+
+On **Approve in Telegram**, read the number and click **Open Telegram**. In the private **@cove_trading_bot** chat, tap the matching number out of the three choices. The example below shows **42**. Use the number on your own screen.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-approve.webp" width={392} height={486} alt="Approve in Telegram shows the example number 42, Waiting for approval, and the Open Telegram button." />
+
+</Step>
+<Step title="Return to Cove">
+
+Switch back to Chrome. If the popup closed while you were in Telegram, click the pinned Cove icon again. If **Enter your access code** appears, enter your personal code or an unused invite, choose **Enter Cove**, then **Continue** when offered. Once the profile and bottom tabs appear, you can open a token. [Help with sign-in or a code](/extension/install-and-connect)
+
+</Step>
+</Steps>
+
+## Open a token
+
+In Cove, stay on **Trade**. If another tab is selected, **Trade** is the first tab at the bottom. Leave the side panel open, then open an individual token or pair on a supported terminal such as **GMGN** or **Dexscreener**. Cove reads the active tab and loads the token. You'll see its symbol and the **Market** controls. This example uses **DEMO** on Base.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-token-detected.webp" width={392} height={207} alt="Trade after opening an example GMGN token page. Cove has filled the contract and loaded the DEMO token card with its chain badge." />
+
+**Have a contract address instead?** Paste it into **Paste a token address to trade** at the top of Trade. If Cove offers multiple networks, choose the one used by the token. Compare the contract and chain with the token you intended. [Supported terminals and site switches](/extension/terminals-and-charts)
 
 ## Make your first trade
 
-Choose **Paper** in the profile selector to practice. For a live trade, [fund the wallet](/extension/deposit), then enable **Buy confirmation** in [Guardrails](/extension/settings-and-security). The green presets can submit immediately when confirmation is off.
-
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Choose one wallet</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-wallets.webp" width={784} height={108} alt="The wallet icon and count outlined immediately to the right of Market." /></div>
-    <p>On the token’s Market panel, open the wallet icon beside Market. Check the selected wallet.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose the buy amount</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-buy-row.webp" width={784} height={172} alt="The first green preset outlined in the Buy row. This example button spends 5 USDC." /></div>
-    <p>The green buttons spend USDC. Choose the amount you intend to use and check any review before confirming.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Find the holding</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Use Positions, the second tab on the bottom bar. Open the token to see what the wallet holds.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>Close the position if you want to exit</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-sell-all.webp" width={784} height={162} alt="The 100 percent button outlined at the right of the red Sell row." /></div>
-    <p>On the same wallet and token, use % and then 100% in the red Sell row. Check the fill in Positions → History.</p>
-  </li>
-</ol>
-
-[See the closed-trade example](/extension/positions-and-history#check-a-sale-and-daily-pnl) · [All buy and sell controls](/extension/market-trades)
+A token card is enough to finish setup. To practice, select a **Paper** profile if you have one. For a live buy, [fund your trading wallet](/extension/deposit), then [choose a wallet and buy amount](/extension/market-trades#place-a-buy).
 
 ## Keep Cove beside a chart
 
-The panel button at the top right opens Chrome's side panel. Leave it open, then visit a supported token page to load that token. To trade inside the chart page, look for the Cove icon or **Instant trade**. [Find Cove on your terminal](/extension/terminals-and-charts)
-
-<Columns cols={2}>
-  <Card title="Set a buy or sell target" icon="crosshairs" href="/extension/orders-and-strategies">Place a limit order and find it again in Orders.</Card>
-  <Card title="Set a price alert" icon="bell" href="/extension/alerts-and-inbox">Get a notification when the token reaches a level you choose.</Card>
-  <Card title="Send or move funds" icon="arrow-right-arrow-left" href="/extension/deposits-and-transfers">Send to an address or move assets between wallets.</Card>
-  <Card title="Something looks wrong" icon="life-ring" href="/extension/troubleshooting">Find a missing sign-in, balance, chart panel or trade.</Card>
-</Columns>
+If you're already using the signed-in popup, click the **Open as side panel** icon immediately to the right of **Deposit**. [See the icon](/extension/install-and-connect#choose-where-cove-opens). To trade inside the chart itself, open the [Cove launcher on that terminal](/extension/terminals-and-charts).

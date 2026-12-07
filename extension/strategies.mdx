@@ -5,48 +5,17 @@ description: "Choose a timed buy or sell, a trailing stop, a creator-sale trigge
 icon: "sliders"
 ---
 
-Open the token, select your wallets, then choose **Market → Strategies**. The tabs are **DCA time**, **Dev sell**, **Trailing** and **Counter**. The controls you can place depend on the token, your holdings and the strategies available for that wallet.
+Use **Strategies** for a timed series, a trailing exit, or a sale triggered by another wallet's activity. The available controls depend on the token, holdings and selected wallets.
 
 ## Open a strategy on a token
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Click Market</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-market-menu.webp" width={784} height={108} alt="The Market dropdown outlined at the upper left of the trading panel." /></div>
-    <p>The mode menu is in the upper-left corner of the token panel.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Choose Strategies</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-strategy-choice.webp" width={522} height={320} alt="Strategies outlined as the third item in the trading-mode menu." /></div>
-    <p>Use the third item in the menu.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Choose the strategy tab</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-strategy-dca.webp" width={784} height={108} alt="DCA time outlined beside Dev sell, Trailing and Counter." /></div>
-    <p>For a timer choose DCA time. Dev sell, Trailing and Counter are on the same row.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">4</span><strong>For DCA, set the count and interval</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-dca-interval.webp" width={784} height={146} alt="Order count and interval outlined with the timer presets underneath." /></div>
-    <p>This example runs five orders, 15 minutes apart. The Total field sets the budget for all five.</p>
-  </li>
-</ol>
+Open a token in **Trade** or on its supported chart. Click **Market → Strategies** and select **DCA time**, **Dev sell**, **Trailing** or **Counter**. The tabs are immediately below the trading panel header. [See where Strategies sits in the Market menu](/extension/orders-and-strategies#reach-the-limit-form)
 
 ## DCA time
 
-Use **DCA time** to split a buy or sell into equal pieces on a timer. Choose the side, total amount or percentage, number of orders, and interval. Add a minimum or maximum market cap if you want the strategy to trade only inside that range. Read the schedule and expiry before placing it.
+Choose **Buy** or **Sell**, the number of orders, the interval and a total spend or sell percentage. Optional minimum and maximum market caps restrict when the strategy trades. In the example, five buys share **10 USDC** with **15 minutes** between scheduled orders. Check the size and expiry before placing the series.
 
-In the example below, one wallet spends a total of \$10 across five scheduled buys of \$2 each. Keep enough spendable USDC for later buys. A [price ladder](/extension/orders-and-strategies#spread-an-order-across-a-range) uses price levels for its triggers.
-
-<Accordion title="See the full DCA form">
-
-<div className="cove-ext-shot">
-  <Frame caption="This example splits a total buy of $10 into five orders spaced 15 minutes apart.">
-    <img src="/assets/extension/dca-time.webp" width={784} height={610} alt="DCA time on the Buy side showing the total amount, number of orders, interval and optional market-cap range." />
-  </Frame>
-</div>
-
-</Accordion>
+<img className="cove-guide-shot" src="/assets/extension/guide-strategy.webp" width={392} height={455} alt="The Strategies panel with DCA time selected, five orders, the interval, total spend and the placement button." />
 
 ## Trailing
 
@@ -67,5 +36,3 @@ For example, a qualifying \$100 buy with a **10%** response sizes your sale at a
 ## Follow a running strategy
 
 Open **Orders → Open**, select the token and open the strategy to see its status, remaining size or progress. A cancellation stops future pieces and leaves completed sales or buys in **Positions → History**. If the result spans several wallets, check which ones completed before retrying. [Manage an order](/extension/orders-and-strategies#edit-or-cancel-an-open-order)
-
-[Find a button on the Cove home screen](/extension/find-a-button)

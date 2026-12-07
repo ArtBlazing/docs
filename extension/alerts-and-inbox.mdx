@@ -5,57 +5,21 @@ description: "Watch a market-cap level, choose browser or Telegram delivery, and
 icon: "bell"
 ---
 
-**Orders → Alerts** holds notifications for levels you want to watch. **Inbox** holds actions that need your attention. To buy or sell automatically at a level, use a [limit order](/extension/orders-and-strategies).
+An **alert** sends a notification when a level is reached. The **Inbox** collects decisions about existing activity, such as orders left open after a sale. For an automatic buy or sell at a level, use a [limit order](/extension/orders-and-strategies).
 
 ## Create a token alert
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open the bell on the token</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-alerts-bell.webp" width={320} height={110} alt="The price-alert bell outlined between the settings and pencil icons on the token panel." /></div>
-    <p>The Price alerts bell is near the top right of Market, beside the pencil.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Set the target under New alert</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-alert-target.webp" width={784} height={208} alt="The market-cap field outlined under New alert, next to the MC and percent choices." /></div>
-    <p>Enter a market cap in MC, or use % to watch a change from the reference. Add step adds another level.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Click Create alert</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-alert-submit.webp" width={784} height={122} alt="Create alert outlined at the bottom of the target form." /></div>
-    <p>Read the target first. After creation, look in the token’s Active list.</p>
-  </li>
-</ol>
+Open the token and click the **bell** in the **Market** header, beside the pencil. On the token's alerts screen, find **New alert**. Choose **MC** for a market-cap target or **%** for a change from the reference. **Add step** adds another level.
+
+The example already has a target at **150,000**. The new one is **160,000**. Click **Create alert** to add it, then check the token's **Active** list.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-alert-level.webp" width={392} height={413} alt="The DEMO alerts screen with an existing alert and a new 160,000 market cap target above Create alert." />
 
 ## Find an alert again
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Start in Orders</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-orders.webp" width={784} height={166} alt="Orders, the middle tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Choose the middle tab in the bottom navigation.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Switch to Alerts</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-alerts-tab.webp" width={784} height={178} alt="Alerts outlined beside Open in the Orders tab." /></div>
-    <p>The Alerts tab is at the top, beside Open.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">3</span><strong>Choose the token</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-alert-token.webp" width={784} height={198} alt="The example token row outlined under By token on the Alerts screen." /></div>
-    <p>In By token, open the row to review, edit or remove a target.</p>
-  </li>
-</ol>
+Choose **Orders**, the middle tab at the bottom. Switch from **Open** to **Alerts** at the top, then click the token in **By token**. Open the existing level to edit or remove it.
 
-<Accordion title="See the complete Alerts screen">
-
-<div className="cove-ext-shot">
-  <Frame caption="Alerts shows your custom targets by token. Auto alerts has a separate switch and settings.">
-    <img src="/assets/extension/alerts.webp" width={784} height={842} alt="Alerts tab showing automatic alerts and an example token with one custom alert." />
-  </Frame>
-</div>
-
-</Accordion>
+<img className="cove-guide-shot" src="/assets/extension/guide-alert-list.webp" width={392} height={329} alt="The Alerts tab under Orders. The DEMO entry in By token opens its targets." />
 
 ## Get alerts after a buy
 
@@ -67,18 +31,9 @@ Open **More → Settings → Notifications** or the relevant **Alert settings**.
 
 ## Respond to an Inbox item
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open the review banner</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-inbox.webp" width={784} height={118} alt="The to review banner outlined directly below the extension header." /></div>
-    <p>A pending item adds a banner just below the header. Click it to open the Inbox.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Check any orders mentioned</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-orders.webp" width={784} height={166} alt="Orders, the middle tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Use Orders to examine the token and its remaining targets before deciding whether to keep or cancel them.</p>
-  </li>
-</ol>
+Click the **to review** banner below the profile name. In the example, a completed sale left two orders active. The Inbox names the token and lets you **Keep them** or **Cancel these 2 orders**. Check the token and order count before choosing.
+
+<img className="cove-guide-shot" src="/assets/extension/guide-inbox-item.webp" width={392} height={214} alt="The review banner under the header and an Inbox item with the choices to keep or cancel remaining orders." />
 
 | Inbox item | What to do |
 |---|---|
@@ -88,12 +43,4 @@ Open **More → Settings → Notifications** or the relevant **Alert settings**.
 | Extra gas required | Read the additional USDC charge before selecting the option to pay and retry. |
 | A transfer awaiting approval | Check the matching request in Telegram or your authenticator. Return to the extension and choose **Finish** if shown. |
 
-<div className="cove-ext-shot">
-  <Frame caption="After a full sale, the Inbox lists two orders still open on this example token. Review them before choosing Keep them or Cancel.">
-    <img src="/assets/extension/inbox-after-exit.webp" width={784} height={533} alt="Cove Inbox showing the choices to keep two open orders or cancel them after selling the remaining position." />
-  </Frame>
-</div>
-
-If a request has expired or changed, reopen it to see its current state. Confirm the outcome in **Orders**, **Positions → History** or **Transfers → History** before submitting the same action again.
-
-[Find a button on the Cove home screen](/extension/find-a-button)
+If an item expired or changed, reopen it to read the current state. Confirm the outcome in **Orders**, **Positions → History** or **Transfers → History** before submitting the same action again.

@@ -148,8 +148,7 @@
             "group": "Get started",
             "pages": [
               "extension/quickstart",
-              "extension/find-a-button",
-              "extension/install-and-connect"
+              "extension/find-a-button"
             ]
           },
           {
@@ -174,6 +173,7 @@
           {
             "group": "Settings & help",
             "pages": [
+              "extension/install-and-connect",
               "extension/settings-and-security",
               "extension/rewards-and-support",
               "extension/troubleshooting"

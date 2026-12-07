@@ -5,30 +5,9 @@ description: "Read a holding, find hidden positions, and verify buys and sells i
 icon: "briefcase"
 ---
 
-Click **Positions** after a buy. Check the profile, selected wallets and chains. Click a token row to see its value, trade controls, and related orders or alerts.
+After a buy, choose **Positions**, the second tab at the bottom. In the holding list, click the token row for its value, trade controls and related orders. The example shows **DEMO** in one wallet. **History** is the neighboring tab at the top.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open Positions</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-nav-positions.webp" width={784} height={166} alt="Positions, the second tab in the bottom bar of Cove, outlined in blue." /></div>
-    <p>Choose the second tab in the bottom bar.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Open the token row</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-open-token.webp" width={784} height={230} alt="The DEMO row outlined in the open positions list." /></div>
-    <p>Click the token name and value to see the holding, its trade controls, and any related orders.</p>
-  </li>
-</ol>
-
-<Accordion title="See the full Positions screen">
-
-<div className="cove-ext-shot">
-  <Frame caption="In this example, the open holding is worth $25. History is beside Positions. Filters and View hidden change which holdings you see.">
-    <img src="/assets/extension/positions.webp" width={784} height={705} alt="Positions screen with an example holding, current worth and PnL, Filters, View hidden and the History tab." />
-  </Frame>
-</div>
-
-</Accordion>
+<img className="cove-guide-shot" src="/assets/extension/guide-positions.webp" width={392} height={351} alt="Positions with History beside it, wallet filters, View hidden and the DEMO holding." />
 
 <Accordion title="What Worth, PnL and average entry mean">
 
@@ -41,30 +20,13 @@ Click **Positions** after a buy. Check the profile, selected wallets and chains.
 
 </Accordion>
 
-Open **Position settings** from a position to change its quick presets and confirmations. These apply to position cards separately from the main **Trade** panel. A quick sell can submit immediately if its confirmation is off.
+Use **Position settings** from a position to change its quick presets and confirmations. Quick sells on a position card have their own confirmation setting.
 
 ## Check a sale and daily PnL
 
-Open **Positions → History**. Search by token or contract, choose the wallets, then expand the token row for individual fills. Look at the side, time and amount. A fully sold holding can leave **Positions** while both the buy and sell stay in **History**.
+Open **History** beside **Positions**, search for the token or contract, and expand its row. In this example the wallet bought **30 DEMO**, sold all **30**, and the row reads **Closed** with a realized loss of **$0.03**. The individual **SELL** and **BUY** lines show each fill. Small dollar amounts may round on those lines.
 
-<ol className="cove-walk" start={1}>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">1</span><strong>Open History</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-history.webp" width={784} height={114} alt="History outlined beside Positions near the top of the extension." /></div>
-    <p>Click History beside Positions at the top of the page.</p>
-  </li>
-  <li className="cove-walk-step">
-    <div className="cove-walk-heading"><span aria-hidden="true">2</span><strong>Expand the token</strong></div>
-    <div className="cove-walk-detail"><img src="/assets/extension/step-history-row.webp" width={784} height={282} alt="The closed DEMO history row outlined. Expanding it reveals the individual buy and sell." /></div>
-    <p>Click its summary row. You can see each buy and sell separately, including the time and amount.</p>
-  </li>
-</ol>
-
-<div className="cove-ext-shot">
-  <Frame caption="The example wallet bought 30 DEMO and sold all 30. History labels the position Closed and shows a realized loss of $0.03. Expand a row to see its fills.">
-    <img src="/assets/extension/closed-trade.webp" width={784} height={950} alt="Expanded History for a closed example position with one buy, one sell, fill times and realized PnL." />
-  </Frame>
-</div>
+<img className="cove-guide-shot" src="/assets/extension/guide-closed.webp" width={392} height={476} alt="Transaction history expanded for DEMO. It shows Closed, realized loss of 0.03 dollars, and separate sell and buy fills." />
 
 The **PnL calendar** shows daily results for the wallets you select. Selecting a day narrows the list to tokens traded on that UTC date. Rows marked **Lifetime** can include other trading cycles. Expand the row for the individual trades on the day you want.
 
@@ -76,5 +38,3 @@ When **PnL card** is available, preview the figures and wallet scope before copy
 2. Open **View hidden**. A manual hide or a filter for dust, low liquidity, suspicious tokens or native tokens can exclude a holding. Use **Unhide** for a manually hidden token or adjust the filter shown.
 3. Check **History** for a completed buy or sale. If the status still says **finalizing**, wait for the existing trade to update.
 4. If you sold everything and see a **to review** banner, read it. An open order can remain armed after an exit. [Review the Inbox](/extension/alerts-and-inbox#respond-to-an-inbox-item)
-
-[Find a button on the Cove home screen](/extension/find-a-button)
