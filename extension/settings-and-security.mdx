@@ -1,6 +1,6 @@
 ---
 title: "Set trade confirmations and secure your session"
-sidebarTitle: "Settings and security"
+sidebarTitle: "Settings"
 description: "Choose when Cove asks before trading, configure presets and site access, and manage authentication and devices."
 icon: "shield-halved"
 ---
@@ -34,8 +34,8 @@ Scroll down to **Confirmations**. The two switches are on the right, opposite **
 
 ## Authenticator, trading lock and devices
 
-- **Two-factor authentication.** From **Security**, choose **Set up 2FA in Cove Wallets** when offered. Cove uses the same authenticator for the bot and extension. Without it, external sends and withdrawals can require approval in your private Cove bot chat.
+- **Two-factor authentication.** In **Account → Security**, choose **Set up 2FA in Cove Wallets** when offered. The same authenticator works for the bot and extension. Without 2FA, external sends ask for approval in your private Cove bot chat by default. Check **Confirm withdrawals in Telegram** on this screen. [How external approval works](/extension/security#when-you-send-funds-out)
 - **Trading lock.** Set an inactivity period. If trading locks, use **Unlock** and the current authenticator code. Changing the timeout or unlocking can apply across Cove trading interfaces.
-- **Devices.** Check the client, last use and **This device** label before signing out a session. **Sign out everywhere** also ends the current session, pending extension approvals and Cove Wallets sessions. Telegram stays signed in. If the screen reports an incomplete sign-out, follow the instruction shown in Cove Wallets.
+- **Devices.** Check the browser, last use and **This device** label. **Sign out** ends one session. **Sign out everywhere** signs out the listed devices and Cove Wallets, and cancels pending extension sign-ins. Your Telegram login and agent tokens stay active. If Cove reports an incomplete sign-out, follow the instruction in Cove Wallets. [Find Devices in the extension](/extension/security#review-or-end-a-session)
 
 [Account security](/essentials/security) · [Fees and extra network costs](/essentials/fees-structure)

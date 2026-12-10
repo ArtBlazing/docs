@@ -629,3 +629,39 @@ img.cove-guide-shot, img.cove-guide-wide {
   background: rgb(110 205 255 / .13);
   border-color: #7cddff;
 }
+
+.cove-security-diagram {
+  display: block;
+  margin: 1rem 0 1.75rem;
+}
+.cove-security-diagram img,
+.cove-security-screens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 0;
+  border-radius: 12px;
+}
+.cove-security-screens {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: .75rem 1.25rem;
+  margin: 1rem 0 1.5rem;
+}
+.cove-security-screen {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  align-items: start;
+}
+.cove-security-screen img {
+  max-width: 24.5rem;
+}
+.cove-security-screen p {
+  margin: 0;
+  color: inherit;
+  font-size: .93rem;
+  font-style: normal;
+  line-height: 1.55;
+  text-align: start;
+}

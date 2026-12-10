@@ -1,0 +1,78 @@
+---
+title: "How the Cove extension protects your wallet"
+sidebarTitle: "Security"
+description: "A copied sign-in token cannot place a trade. Sending funds to an outside wallet has a separate approval, on by default."
+icon: "shield-halved"
+---
+
+**Your wallet’s private key stays out of the extension.** Your browser uses a separate *device key* to prove a request came from your extension. Cove checks the request and verifies that each wallet you spend from belongs to you. Cove’s signing service then authorizes Privy to sign the blockchain transaction. Cove’s app servers hold no wallet signing key.
+
+## Why Cove refuses a copied token
+
+A sign-in token identifies your session. Every trade, transfer or settings change also needs a **fresh signature** from your device key, made for that exact request. Cove rejects a token on its own and a signature that has already been used.
+
+<picture className="cove-security-diagram">
+  <source media="(max-width: 640px)" srcSet="/assets/extension/security-device-proof-mobile.webp" width={1008} height={684} />
+  <img src="/assets/extension/security-device-proof.webp" width={1545} height={831} alt="Cove accepts the browser’s sign-in token with a valid one-time device signature. A copy of the token on its own is refused." noZoom />
+</picture>
+
+## Approve a new browser
+
+1. In the extension, choose **Sign in with Telegram**. Read the two-digit number and select **Open Telegram**.
+2. In your private **@cove_trading_bot** chat, tap the matching number out of three choices. A wrong choice cancels that sign-in. Only approve a request you started in your own browser.
+3. Return to the extension. Your session is now tied to the device key in the extension’s own storage. Websites can’t read it, and the key can’t be exported through the extension.
+
+[See the sign-in screens](/extension/quickstart#from-installation-to-your-first-token)
+
+<Accordion title="How long does a sign-in last?">
+  A sign-in token lasts **15 minutes**. Your browser needs its device key to renew it. A renewal attempt with the wrong key ends the session. The session also ends after **30 days without use** or **90 days in total**, whichever comes first.
+</Accordion>
+
+## When you click Buy or Sell
+
+Cove’s on-page panel runs in an isolated area on supported trading sites. The site can’t read or change the panel, access your sign-in token or press **Buy** or **Sell** for you. Cove requires a real click and rejects it if the page hides, covers or moves the panel to trick you. The extension does not request browsing-history access.
+
+Cove also checks each request’s format and limits how many requests a user can make. If there’s a security incident, Cove can pause the extension across all devices. [Choose which trading sites can show Cove](/extension/terminals-and-charts)
+
+## When you send funds out
+
+An external send has a second check **on by default**, even when the browser is already signed in.
+
+- **With two-factor authentication (2FA)**, review the amount and destination, then enter the current code from your authenticator.
+- **Without 2FA**, Cove sends the approval to your private Telegram chat. Review the details there and tap **Approve**. This protection depends on **Confirm withdrawals in Telegram** staying on.
+
+On the **Security** screen, **Two-factor authentication** shows whether you have an authenticator linked. To add one, choose **Set up 2FA in Cove Wallets**. [Set up 2FA step by step](/features/settings/security#set-up-2fa)
+
+## Review or end a session
+
+<div className="cove-security-screens">
+  <div className="cove-security-screen">
+    <p>Open <strong>More → Settings</strong>. Scroll to <strong>Account</strong> and choose <strong>Security</strong>, just above Language.</p>
+    <img src="/assets/extension/security-settings-entry.webp" width={784} height={580} alt="Lower part of Settings with the Security row outlined under Account and More selected in the bottom bar." />
+  </div>
+  <div className="cove-security-screen">
+    <p>Scroll to <strong>Devices</strong>. Check the browser and last use, then choose its <strong>Sign out</strong> button.</p>
+    <img src="/assets/extension/security-devices.webp" width={784} height={440} alt="Example Devices list showing Chrome on Windows, This device, its individual Sign out button and Sign out everywhere below." />
+  </div>
+</div>
+
+<Note>
+  A copy of your **whole browser profile** can carry the device key with it. If you think someone copied yours, open Cove on a trusted device and choose **Sign out everywhere**. This signs out the listed devices, including your current session, ends Cove Wallets sessions and cancels pending sign-ins. Your Telegram login and agent tokens stay active. [Contact Cove support](/features/support)
+</Note>
+
+## How your connection is encrypted
+
+Current Chrome, Brave and Edge use TLS 1.3 with **hybrid post-quantum key exchange** to connect to Cove. It combines X25519 with ML-KEM-768 to protect against someone recording traffic today and trying to decrypt it later with a quantum computer. The protection applies to the connection. Wallet signatures on Solana, Ethereum and other networks still follow each blockchain’s own cryptography.
+
+<Accordion title="Follow the connection from your browser to Privy">
+
+  - **Browser to Cove.** Cove redirects HTTP to HTTPS, tells browsers to keep using HTTPS for one year, and refuses TLS 1.0 and 1.1.
+  - **Cove’s edge to its app servers.** The connection is encrypted and the server certificate is checked. The app servers accept traffic only through Cove’s edge.
+  - **App servers to the signing service.** Both sides present a certificate. They use TLS 1.3 with post-quantum key exchange.
+  - **Signing service to Privy.** This connection also uses TLS 1.3 with post-quantum key exchange.
+
+  Cove checked these connections on **December 9, 2026**. In the two-day sample reported then, **99.7% of requests to Cove’s app API** used post-quantum key exchange. Clients without support still used encrypted TLS.
+
+  [Chrome’s hybrid key exchange](https://security.googleblog.com/2024/09/a-new-path-for-kyber-on-web.html) · [Privy’s controls for wallet signing](https://docs.privy.io/security/wallet-infrastructure/policy-and-controls)
+
+</Accordion>
