@@ -12,6 +12,10 @@ and fund wallets — all as MCP tools your agent calls directly.
 
 For a first connection and read-only workflow, see [Connect an AI trading agent to Cove with MCP](https://www.cove.trade/learn/ai-agent-trading-with-cove-mcp). This page is the detailed reference for tool arguments and permissions.
 
+<Card title="Perps with MCP" icon="chart-line" href="/builders/perps-mcp">
+  Run a read-only market check, find your Perps wallet and preview a trade on Lighter.
+</Card>
+
 You choose how much of your account an agent reaches:
 
 - A **Global token** reaches **every real wallet in every profile** you own, including
@@ -63,10 +67,10 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - [Recovering from an uncertain result](#recovering-from-an-uncertain-result)
 - [Trade timing across wallets](#trade-timing-across-wallets)
 - [Gas-surplus offers](#gas-surplus-offers)
-- [Notifications & webhooks](#notifications--webhooks)
+- [Notifications & webhooks](#notifications-&-webhooks)
 - [Tool reference](#tool-reference)
 - [Perps tools](#perps-tools)
-- [Errors & availability](#errors--availability)
+- [Errors & availability](#errors-&-availability)
 - [Need help?](#need-help)
 
 ---
@@ -87,7 +91,7 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - **Move funds** *(needs Money-out)* — withdraw to an external wallet, send USDC to
   another Cove user, move tokens between your own wallets, bring USDC home from other
   chains, buy aged wallets from the marketplace, and privately fund your own wallets.
-- **Trade Perps when enabled** — read Lighter markets and balances, explicitly transfer into or out of the Perps balance, open and manage leveraged positions, and place or cancel Perps limit orders. Perps tools are hidden when the rollout gate is off and unavailable in Paper mode.
+- **[Trade Perps](/builders/perps-mcp)** — check Lighter markets, transfer funds, manage positions and place or cancel limit entries. Check `get_capabilities` for account access. Perps requires a real profile.
 
 Read-only tokens can see and research, but can never trade, change anything, or move
 money.
@@ -140,7 +144,7 @@ money.
 
 | | |
 |---|---|
-| **Endpoint** | `POST https://cove.trade/api/mcp` — always use the **MCP URL shown in `/agent`** |
+| **Endpoint** | `POST https://production.cove.trade/api/mcp` — copy the **MCP URL shown in `/agent`** |
 | **Auth header** | `Authorization: Bearer <your-token>` (or an OAuth access token — see below) |
 | **Protocol** | Model Context Protocol over Streamable HTTP (JSON-RPC 2.0) |
 | **Server name** | `cove-trading` |
@@ -153,11 +157,11 @@ available tools automatically. Example config:
 {
   "mcpServers": {
     "cove-trading": {
-      "url": "https://cove.trade/api/mcp",
+      "url": "https://production.cove.trade/api/mcp",
       "headers": { "Authorization": "Bearer <your-read-write-token>" }
     },
     "cove-read": {
-      "url": "https://cove.trade/api/mcp",
+      "url": "https://production.cove.trade/api/mcp",
       "headers": { "Authorization": "Bearer <your-read-token>" }
     }
   }
@@ -371,7 +375,7 @@ the Global tab, it isn't available on your account yet.
     </Step>
 
     <Step title="4. Name the connector and paste your MCP server URL">
-      Enter a recognizable name (for example, Cove Trading). Paste your copied MCP URL (`https://cove.trade/api/mcp`) into the **Server URL** input box, then click **Add Connector**.
+      Enter a recognizable name (for example, Cove Trading). Paste the **MCP URL** from `/agent` into **Server URL**, then click **Add Connector**. The screenshot shows a staging example. Use your own URL for a live account.
 
       <Frame caption="Enter your custom connector name and paste your copied Cove MCP URL.">
         <img src="/assets/mcp-guide/4.jpg" alt="Custom Connector setup form with Name and Server URL fields." />
@@ -631,7 +635,7 @@ built for agents:
 - **No keys ever leave Cove.** No tool exports private keys or creates new credentials.
 - **You're always told.** Agent trades, holds, refusals, and money movements send a
   Telegram message to your linked account — see
-  [Notifications](#notifications--webhooks).
+  [Notifications](#notifications-&-webhooks).
 
 ---
 
@@ -772,7 +776,7 @@ the execution price or a fill.
 
 ## Confirming large agent trades
 
-The profile's [Large Buy/Sell confirm](/features/settings/guardrails#large-buysell-confirmation)
+The profile's [Large Buy/Sell confirm](/features/settings/guardrails#large-buy/sell-confirmation)
 threshold also applies to `buy_token`, `sell_token`, and `batch_order`. When the known
 USD **total** exceeds the lowest enabled threshold among the target wallets' profiles,
 the tool returns `large_trade_confirmation_required` with the side, total, and
@@ -899,20 +903,20 @@ call. Check `get_settings` for the stored and effective profile values.
 
 ### Perps tools
 
-These tools appear only when Lighter Perps is enabled for your account and the deployment. Perps uses one designated EVM wallet per profile and a **separate Perps USDC balance**. Opening, closing, TP/SL and collateral changes do not silently transfer on-chain funds. Read [Perps setup and funding](/features/perps) before allowing an agent to trade.
+Start with [Perps with MCP](/builders/perps-mcp) for ready-to-copy prompts and JSON examples. `tools/list` shows which tools the server offers. Check `features.perps.canRead` and `features.perps.eligibleWriteTools` in `get_capabilities` for your connection. Each real profile has one designated Perps wallet and a separate balance on Lighter.
 
 | Tool | Purpose |
 |---|---|
 | `perps_list_markets`, `perps_get_market` | Find live markets and inspect a market |
 | `perps_get_account`, `perps_get_wallet` | Read the Perps balance, positions, and designated wallet |
-| `perps_quote` | Preview a market action without sending an order |
+| `perps_quote` | Preview a market entry and check whether the size fits |
 | `perps_transfer`, `perps_get_transfer`, `perps_bring_home` | Move funds explicitly to/from Perps and inspect or continue a parked return |
 | `perps_open_position`, `perps_close_position` | Open or close a position |
 | `perps_set_tpsl`, `perps_add_collateral` | Manage an exit or add collateral from free Perps balance |
 | `perps_set_wallet` | Change the designated wallet only when the old wallet is empty and inactive |
-| `perps_list_orders`, `perps_place_limit_order`, `perps_cancel_order` | Inspect, place, or cancel Perps limit orders |
+| `perps_list_orders`, `perps_place_limit_order`, `perps_cancel_order` | Manage resting limit entries. Read attached TP/SL in `perps_get_account` |
 
-Write tools require a read-write token with trade permission for the designated wallet. Opens count against spending limits by **position notional**; adding collateral counts by the added USD amount. A high-leverage or large-collateral open can require a second, quote-bound confirmation. Each write needs a fresh idempotency key and should be reconciled with the relevant read tool before retrying an uncertain result. See the live tool schema for the exact fields and current availability.
+Writes require a read-write token and trade permission on the relevant wallet. Market and limit entries count against spending limits by **position notional**. Adding collateral counts by the added USD amount. Use one `idempotencyKey` per intended action. Keep that key for confirmation and any identical retry. [Check the result](/builders/perps-mcp#verify-the-result) before acting again.
 
 ### Automate (limit orders)
 

@@ -1,0 +1,285 @@
+---
+title: "Perps with MCP"
+description: "Connect an AI agent to Cove, check a Lighter market and preview a position before you trade."
+icon: "chart-line"
+---
+
+Already connected to Cove? Paste this into your agent. You can check market access **without funding a wallet**.
+
+```text
+Use Cove MCP in read-only mode. Call get_capabilities.
+Show features.perps.canRead and access.executionKind.
+If Perps is missing or canRead isn't true, report that and stop.
+Call perps_get_market for BTC. Show the mark price, funding rate,
+minimum order size and leverage cap. Do not trade or move funds.
+```
+
+A response with `ok: true` and a `market` object confirms you can read that market. If BTC is unavailable, ask for `perps_list_markets` and pick a symbol from the result.
+
+<CardGroup cols={2}>
+  <Card title="First connection" icon="plug" href="#connect-to-cove">
+    Set up a read-only token or sign in with Telegram.
+  </Card>
+  <Card title="Already connected" icon="calculator" href="#preview-a-position">
+    Compare requested size, collateral and liquidation price.
+  </Card>
+</CardGroup>
+
+## Connect to Cove
+
+<Steps>
+  <Step title="Choose a real profile">
+    Open [Cove in Telegram](https://t.me/cove_trading_bot), choose the profile in `/profiles` and type `/agent`. If agent access is off, [request access](/builders/mcp-tools#requesting-access). Perps is unavailable in Paper mode.
+  </Step>
+  <Step title="Add the server to your MCP client">
+    <Tabs>
+      <Tab title="Read-only token" icon="eye">
+        In **Profile agent token**, open **Manage Wallets**, select the wallets you want the agent to read and save. Use the **read** token from the pair. Keep the read-write token private.
+
+        Copy the MCP URL from `/agent`. For clients that accept JSON, replace the placeholder in your local configuration. Keep tokens out of chat and shared files.
+
+        ```json
+        {
+          "mcpServers": {
+            "cove-read": {
+              "url": "https://production.cove.trade/api/mcp",
+              "headers": {
+                "Authorization": "Bearer <YOUR_READ_TOKEN>"
+              }
+            }
+          }
+        }
+        ```
+      </Tab>
+      <Tab title="Sign in with Telegram" icon="telegram">
+        **OAuth grants Global read-write access**, including future real wallets. Choose the read token if you only need market data or quotes.
+
+        In `/agent` → **Global agent token**, create the pair if needed. Enable **Connect AI apps** and tap **Copy URL**. Add the URL as a remote MCP connector in your app. Follow the sign-in link and compare the app, callback host and verification code before approving in Telegram.
+
+        [View the illustrated setup](/builders/mcp-tools#connecting-ai-apps-with-oauth)
+      </Tab>
+    </Tabs>
+  </Step>
+  <Step title="Run the market check above">
+    Ask for `get_capabilities` and `list_accounts`. The client discovers tools through `tools/list`. Your access depends on the token, profile and wallet.
+  </Step>
+</Steps>
+
+<Accordion title="Using an MCP client in code?" icon="code">
+  After MCP initialization, send one JSON-RPC request per HTTP call. This example only reads BTC market data.
+
+  ```json
+  {
+    "jsonrpc": "2.0",
+    "id": 1,
+    "method": "tools/call",
+    "params": {
+      "name": "perps_get_market",
+      "arguments": { "market": "BTC" }
+    }
+  }
+  ```
+
+  Check [connection details](/builders/mcp-tools#connection-details) for the transport and authorization header. A 401 means you should check your credentials. For a 404, copy the exact URL from `/agent` again.
+</Accordion>
+
+## Check your access
+
+| What you see | What to do |
+| --- | --- |
+| No `features.perps` | Check the MCP URL in `/agent` and refresh the tool list. This server isn't advertising Perps. |
+| `canRead: false` or `perps_disabled` | Check for a real profile and ask Cove about Perps access. Existing accounts may still have access to exits. |
+| `canRead: true` and an empty `eligibleWriteTools` | You can inspect markets and request quotes. This is expected with a read token. |
+| Your action appears in `eligibleWriteTools` | Match the intended wallet in `access.wallets` and check its `canTrade` flag before submitting. |
+
+<Tip>
+  Hiding Perps in Telegram settings leaves MCP permissions unchanged. Manage the agent's access in `/agent`.
+</Tip>
+
+## Find your Perps wallet
+
+Each real profile uses one designated EVM wallet. The on-chain USDC balance and the Perps balance on Lighter are separate. Ask your agent to check both the profile and the wallet before requesting a quote.
+
+```text
+Use only read tools. Call get_capabilities and list_accounts.
+Show the profiles and wallets this token can access.
+If there is more than one profile, ask me to choose.
+Call perps_get_wallet for that profileId. Stop if no wallet is designated
+or inTokenScope is false. Use its accountId for perps_get_account with
+forceRefresh true. Show availableUsd, positions and inFlightTransfers.
+```
+
+<AccordionGroup>
+  <Accordion title="Which ID goes where?" icon="fingerprint">
+    Pass `profileId` to `perps_get_wallet`. A Global token defaults to your default profile when you omit it. A Profile token stays in its own profile.
+
+    Use the returned **`accountId`** for quotes, positions and orders. Keep `perpAccountId`, `lighterAccountIndex` and the wallet address out of that field.
+  </Accordion>
+  <Accordion title="No wallet, no access or no available funds?" icon="wallet">
+    - **`status: "none"`** means you still need to choose a wallet. Start with [Transfer to Perps](/features/perps#move-money-into-and-out-of-perps) in Telegram and review the terms.
+    - **`inTokenScope: false`** means the designated wallet is outside this token's selection. Review **Manage Wallets** in `/agent`.
+    - **`not_onboarded`** means setup is incomplete. Check for an existing transfer before starting another.
+    - **`availableUsd`** is free collateral. Check open positions, resting orders and `marginHeldBackUsd` if less is available than you expected.
+  </Accordion>
+</AccordionGroup>
+
+## Preview a position
+
+`perps_quote` calculates a possible market entry without placing an order. This example asks for **\$100 of BTC exposure at 2×**, or roughly **\$50 of isolated margin** before fees and execution adjustments.
+
+<Tabs>
+  <Tab title="Copy prompt" icon="comment">
+    ```text
+    Preview only. Use perps_quote for a BTC long with $100 notional
+    at 2x on my designated Cove wallet. Ask if the profile is unclear.
+    Compare requested and quoted notional, required margin, estimated
+    entry and liquidation prices, free balance and any shortfall.
+    Flag sizedToFit or insufficient. Stop after the quote.
+    ```
+  </Tab>
+  <Tab title="Tool arguments" icon="code">
+    Pass this object to `perps_quote` after replacing the wallet ID.
+
+    ```json
+    {
+      "accountId": "<COVE_WALLET_ID>",
+      "market": "BTC",
+      "side": "long",
+      "size": { "usd": 100 },
+      "leverage": 2
+    }
+    ```
+
+    Use either `size.usd` for position value or `size.base` for units of the underlying asset. Telegram's **Margin** input setting never changes these MCP units.
+  </Tab>
+</Tabs>
+
+Read the fields inside `quote` together.
+
+| Field | How to read it |
+| --- | --- |
+| `notionalUsd` and `sizeBase` | The size Cove quoted in dollars and base units. |
+| `collateralUsd` | Estimated margin for the quoted size. |
+| `sizedToFit` | Cove reduced the size to fit the free balance after allowing for slippage and fees. Compare `requestedNotionalUsd` inside this object with `quote.notionalUsd`. |
+| `insufficient` and `shortfallUsd` | If even the minimum order won't fit, check the funding gap. |
+
+A quote reserves no funds or price. A live market entry can also shrink to fit. Check the actual fill before sizing another order.
+
+## Trade and manage positions
+
+<Warning>
+  **These actions use real funds.** A market order can execute on the first call. Leverage can liquidate your position. Review the wallet, side, size, leverage, estimated liquidation price and [fees](/features/perps-fees) before authorizing a trade.
+</Warning>
+
+Use a read-write token with `canTrade` on the selected wallet. Set [spending limits](/builders/mcp-tools#spending-limits) in `/agent`. Entries count by position value, so a \$100 entry at 2× can exceed a \$50 limit. For a market order, Cove checks the maximum executable notional, including room for price movement.
+
+Generate a unique `idempotencyKey` for each new action. Use 8–64 letters, digits, underscores or hyphens. Save the key with the exact request so you can check the result after a timeout.
+
+### Fund the wallet
+
+Use `perps_transfer` with `accountId`, `direction`, `amountUsd` and your key. Trade permission is enough for these same-wallet transfers. You can leave **Money-out** off.
+
+<Tabs>
+  <Tab title="Into Perps">
+    Set `direction` to `to_perps` and use a positive USD amount. Cove routes on-chain USDC into USDG collateral on Lighter.
+
+    For a first deposit, choose the wallet yourself and review eligibility in [Telegram](/features/perps#move-money-into-and-out-of-perps). If onboarding through MCP, use `designatePerpsWallet: true` to select the first wallet and `complianceAttested: true` only after you have personally confirmed eligibility.
+  </Tab>
+  <Tab title="Back on-chain">
+    Set `direction` to `to_onchain` and specify a positive amount up to `availableUsd`, or `"all"` for all free funds. Closing a position leaves proceeds in Perps until you request this transfer.
+
+    If the transfer reaches `return_parked`, use `perps_bring_home` with that `transferId` and a new key for the bridge retry. This continues the existing return.
+  </Tab>
+  <Tab title="Switch wallets">
+    `perps_set_wallet` takes the new `accountId`, your `profileId` and a new key. The current wallet must have less than $1 in Perps and no positions, resting orders or transfers in progress.
+  </Tab>
+</Tabs>
+
+Track the transfer with `perps_get_transfer` using its `transferId` or original `idempotencyKey`. Wait for settlement and refresh the balance before placing an order.
+
+### Choose an entry
+
+<Tabs>
+  <Tab title="Market">
+    Use `perps_open_position` with the quote inputs and a new key. It can open or increase an isolated position. Optional `tp` and `sl` are trigger prices. The order fills immediately to the extent possible and cancels any remainder.
+
+    To review the request first, give your agent this instruction.
+
+    ```text
+    Draft a perps_open_position request from my last quote.
+    Do not call it. Show the wallet, existing position, side,
+    size, leverage, slippage and planned exits. Flag any change
+    from the quote and wait for my decision.
+    ```
+  </Tab>
+  <Tab title="Limit">
+    Use `perps_place_limit_order` with the quote inputs, `limitPrice` and a new key. The entry is post-only and can rest for up to 28 days. Keep a long below the best ask or a short above the best bid. If you see `limit_price_crosses_book`, review the current book and choose a new price.
+
+    Check `perps_list_orders` for resting entries. To cancel one, call `perps_cancel_order` with `accountId`, its Cove `orderId` and a new key. If you have a Lighter `orderIndex`, pair it with `market` instead of `orderId`. Check the position for fills that happened before cancellation.
+  </Tab>
+</Tabs>
+
+<Accordion title="When does Cove ask for a second confirmation?" icon="shield-halved">
+  At **20× or higher**, or when collateral exceeds the wallet's large-trade threshold, a market or limit entry can return `high_leverage_confirmation_required`.
+
+  1. Leave `confirmHighLeverage` out of the first call.
+  2. Review the returned collateral, size and liquidation estimate with the user.
+  3. After approval, repeat the same request with the **same key**. Add `confirmHighLeverage: true` and the returned `confirmationId`.
+
+  If the ID is stale or the prompt expires, review the new figures and get fresh approval.
+</Accordion>
+
+### Manage an open position
+
+Start with `perps_get_account` and `forceRefresh: true`. Each action below takes `accountId`, `market` and a new key.
+
+<AccordionGroup>
+  <Accordion title="Set, change or remove take profit and stop loss" icon="bullseye">
+    Use `perps_set_tpsl`. To change only the stop, send `slPrice` and omit `tpPrice`. Pass `expectedSide` and `expectedSizeBase` from the position you just read so Cove can refuse a change if the position has moved.
+
+    | Input for either leg | Result |
+    | --- | --- |
+    | Positive trigger price | Set or replace that exit |
+    | Omitted field | Keep the current exit |
+    | Explicit `null` | Remove that exit |
+
+    Supply at least one leg. For a long, put TP above the mark and SL between liquidation and the mark. Reverse the directions for a short. The mark triggers the exit and the fill price can differ. Check the position's `activeOrders` for [attached exits](/features/perps-orders#set-take-profit-and-stop-loss).
+  </Accordion>
+  <Accordion title="Add margin" icon="plus">
+    `perps_add_collateral` moves `amountUsd` from free Perps funds into the isolated position. This counts against spending limits by the added amount. Refresh the position to see its updated liquidation price.
+  </Accordion>
+  <Accordion title="Close part or all of a position" icon="arrow-right-from-bracket">
+    Use `perps_close_position` with `percent: 25` for one quarter or `percent: 100` for the whole position. This sends a reduce-only market order. Check the remaining size, exits and free balance afterward.
+  </Accordion>
+</AccordionGroup>
+
+## Verify the result
+
+**`ok: true` alone does not prove a fill.** Read `status`, then compare the receipt with the current position and orders.
+
+```text
+Read only. Use the same Cove accountId as my last request.
+Refresh perps_get_account with forceRefresh true. Compare the
+position size and activeOrders with the previous snapshot.
+List resting entries separately with perps_list_orders.
+Report any unresolved outcome. Never resubmit the request.
+```
+
+| Result | Next step |
+| --- | --- |
+| `opened` or `filled` | Check the actual size, average entry and attached exits. |
+| `open` on a limit entry | Check the resting order. A later fill can change the position. |
+| `no_fill` | The market entry didn't fill. For `noFillReason: "insufficient_margin"`, review size and free collateral. Widening slippage can increase the margin needed. |
+| `outcomeUnknown: true` or `idempotency_in_progress` | Pause. Check the account, resting orders or transfer status. Avoid creating a second request with a fresh key. |
+| `idempotency_conflict` | Compare the parameters with the saved request. An identical retry uses the original key and the original arguments. |
+
+If the outcome stays unclear, contact Cove support with the order or transfer ID and time. Keep your token private.
+
+<CardGroup cols={2}>
+  <Card title="All 16 Perps tools" icon="list-check" href="/builders/mcp-tools#perps-tools">
+    Find a tool by the action you want to take.
+  </Card>
+  <Card title="Fees and funding" icon="receipt" href="/features/perps-fees">
+    See how position size affects trading costs.
+  </Card>
+</CardGroup>

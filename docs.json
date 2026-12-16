@@ -196,7 +196,7 @@
         "groups": [
           {
             "group": "Integrations",
-            "pages": ["builders/deep-links", "builders/mcp-tools"]
+            "pages": ["builders/deep-links", "builders/mcp-tools", "builders/perps-mcp"]
           },
           {
             "group": "Brand",
