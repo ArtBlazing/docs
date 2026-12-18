@@ -1,0 +1,76 @@
+---
+title: "Options strategies and strikes"
+sidebarTitle: "Strategies and strikes"
+description: "Compare the 14 strategies by what you pay or receive, where they profit and where the loss stops growing."
+icon: "layer-group"
+---
+
+Choose a view in `/options`, then tap the **strategy name ▾** to change the combination. Expand **How Long Call works** or the matching explanation under the card for a quick comparison. The menu shows strategies available to your account.
+
+## How to read the rows
+
+Each **leg** is one option you buy or sell. The **strike** is the price where its payout starts. At expiry, a call pays the amount above its strike and a put pays the amount below it, multiplied by size. Selling a leg puts you on the paying side of that calculation.
+
+A **debit** means you pay to open. A **credit** means you receive a premium and lock cash to cover potential losses. For either, the **breakeven** is where the combined result, including that payment or credit, reaches zero.
+
+<div className="cove-guide-figure">
+  <Frame caption="Long Butterfly on BTC. Read the selected prices from top to bottom.">
+    <img src="/assets/guide-screenshots/options-legs.png" alt="Buy the $40,000 call, sell twice as many $45,000 calls and buy the $50,000 call." width={475} height={225} className="cove-guide-screenshot" />
+  </Frame>
+</div>
+
+Here **Sell call ×2** means two middle calls for every call bought on each side. All four contracts have the same expiry. At \$45,000 the lower call pays \$5,000 per BTC and the other legs pay zero. At \$50,000 the lower call pays \$10,000, which the two sold calls absorb. You still have to account for the opening debit.
+
+<Tip>Use the [interactive chart](/features/options#try-a-payoff-chart) to compare the shapes. The examples below describe the result **at expiry**. A live close uses a fresh quote.</Tip>
+
+## Bullish
+
+| Strategy | Opening | What happens as the price rises |
+|---|---|---|
+| **Long Call** | Pay for a call | Profit starts above the strike plus the cost per unit. Upside has no cap. At or below the strike you lose the payment. |
+| **Bull Call Spread** | Buy a call and sell a higher call | The sold call offsets part of the cost. The payout grows from the lower strike to the upper strike, then stops. |
+| **Bull Put Spread** | Sell a put and buy a lower put | Keep the credit at or above the higher strike. Below breakeven you lose money, with the largest loss at or below the lower strike. |
+
+## Bearish
+
+| Strategy | Opening | What happens as the price falls |
+|---|---|---|
+| **Long Put** | Pay for a put | Profit starts below the strike minus the cost per unit. The largest payout occurs at zero. At or above the strike you lose the payment. |
+| **Bear Put Spread** | Buy a put and sell a lower put | The payout grows from the higher strike down to the lower one, then stops. |
+| **Bear Call Spread** | Sell a call and buy a higher call | Keep the credit at or below the lower strike. Above breakeven you lose money, with the largest loss at or above the higher strike. |
+
+## Volatile
+
+The price needs to **finish** far enough from the middle. An intraday spike followed by a return to the starting price can still leave a loss.
+
+| Strategy | Opening | Where it works |
+|---|---|---|
+| **Long Straddle** | Buy a put and call at the same strike | A move in either direction must cover both premiums. The largest loss is at the shared strike. |
+| **Long Strangle** | Buy a lower put and a higher call | A finish outside the two breakevens earns a profit. Between the strikes both options expire worthless. |
+| **Reverse Iron Condor** | Buy the inner put and call, sell the outer put and call | The outer legs reduce the debit and cap each side's payout. A finish between the inner strikes loses the debit. |
+| **Short Butterfly** | Sell the outer calls and buy two middle calls | With evenly spaced strikes you keep the credit beyond either outer strike. The largest loss is at the middle strike. |
+
+## Neutral
+
+| Strategy | Opening | Where it works |
+|---|---|---|
+| **Long Butterfly** | Buy the outer calls and sell two middle calls | The payout peaks at the middle strike. With evenly spaced strikes, a finish beyond either outer strike loses the debit. |
+| **Iron Condor** | Sell an inner put and call, buy the outer put and call | Keep the full credit between the inner strikes. Outside the breakevens you lose money until the outer strikes cap the loss. |
+| **Iron Butterfly** | Sell a put and call at one strike and buy protection on both sides | Keep the full credit at the middle strike. The further the finish from that strike, the less you keep, down to the loss cap on each side. |
+
+Check the distance between strikes after a custom edit. Unequal distances can give the two sides different outcomes. A **Long Butterfly** with a wider upper side can lock extra cash and lose more than its opening debit. Read **Max loss** again after every change.
+
+## Yield
+
+**Sell Puts** sells a cash-secured put. You set aside enough cash for a fall to zero. At or above the strike you keep the credit. Below the strike, the difference comes out of that credit first and then out of your funds.
+
+For example, sell a put on 1 ETH at a \$2,400 strike for a \$60 net credit. The position locks \$2,400, including the credit. Breakeven is \$2,340.
+
+| ETH settlement | Net result |
+|---|---:|
+| \$2,400 or higher | +\$60 |
+| \$2,340 | \$0 |
+| \$2,000 | −\$340 |
+| \$0 | −\$2,340 |
+
+Derive settles in USDC. You receive no ETH from this trade. See [how cash is locked](/features/options-balance#free-and-locked-funds) or [build a trade in Telegram](/features/options-trading).

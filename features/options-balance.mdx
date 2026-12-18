@@ -1,0 +1,85 @@
+---
+title: "Options balance and fees"
+sidebarTitle: "Balance and fees"
+description: "Move USDC to and from Options, check locked cash, understand fees and change your profile's presets."
+icon: "wallet"
+---
+
+Options use a separate USDC balance on **Derive**. Each real [profile](/essentials/profiles) trades options from one designated Cove wallet. A transfer moves funds between that wallet's on-chain balance and its Options balance. Closing a position leaves the proceeds in Options.
+
+## Add USDC
+
+1. Open `/options` and tap **Transfer** next to the balance or **Add funds to start**. You can also use `/transfer` → **To Options balance**.
+2. If the profile has several eligible wallets and none is designated, choose the wallet to use. Check its **On-chain** amount. **Top up** lets you move funds from another wallet first.
+3. Check that the title reads **Transfer to Options**. Pick a percentage or enter a value with **x%** or **$x**. **100%** uses the wallet's spendable balance when the transfer runs. The amount credited can be lower after transfer costs.
+4. On your first deposit, review [Derive's eligibility requirements and terms](https://www.derive.xyz/terms-of-use#eligibility). Only proceed if eligible. **Confirm and add** sets up Options for that wallet and starts the transfer. Later deposits use **Transfer** with the amount and destination.
+5. Wait for the message confirming that USDC is in your Options balance. Cove routes the wallet's Solana USDC through Ethereum to Derive. The estimate is **about 2 minutes**.
+
+Use the form's **Smallest deposit**. The minimum starts at \$10 and can rise with the venue minimum. Cove caps a single deposit at \$100,000. Use the transfer flow so the funds reach the right account.
+
+## Free and locked funds
+
+On the transfer screen, the **Options** total includes the current value of your positions. **Free** is the part available for new trades or withdrawals. **Locked** cash backs an open position. A credit received at entry can be part of the lock.
+
+<Tabs>
+  <Tab title="Pay to open">
+    A **Long Call** costs \$100 including entry costs. Your free balance falls by \$100. If the call expires worthless, that payment is the full loss.
+  </Tab>
+  <Tab title="Get paid to open">
+    A **Bull Put Spread** pays you \$70 and locks \$200. The lock includes the \$70 credit plus \$130 from your balance. Your free balance falls by **\$130**, the maximum loss at expiry. If both puts expire worthless, you keep the \$70.
+  </Tab>
+  <Tab title="Sell Puts">
+    For **Sell Puts**, the amount sizes the secured cash. With \$2,400 locked and a \$60 credit, **\$2,340** comes from your balance. You risk that much if the asset settles at zero. See the [worked example](/features/options-strategies#yield).
+  </Tab>
+</Tabs>
+
+## Return USDC to your wallet
+
+1. Open **Transfer** on the Options balance line. The direction button shows the current mode. If it says **To Options**, tap it to switch. Verify the title **Transfer to on-chain**.
+2. Enter the amount. **100%** means all **free** funds. Locked cash stays in Options until the position closes or settles.
+3. Check the wallet and tap **Transfer** with the amount **to on-chain**. Derive pays the same wallet on Ethereum. Cove then moves the proceeds to its Solana USDC balance. Allow **about 20 minutes** and check the final receipt. Venue and bridge costs can reduce the amount received.
+
+The usual withdrawal minimum is **\$10**. When withdrawing all free funds would empty the account, the minimum drops to **\$1**. A pending transfer or locked cash can keep the higher minimum in place.
+
+<AccordionGroup>
+  <Accordion title="My transfer is taking longer than the estimate">
+    Check the original status message and tap **Refresh** if available. Wait for a final result before starting another transfer.
+  </Accordion>
+  <Accordion title="The receipt says the funds are on Ethereum">
+    If **Move to on-chain balance** appears, use it to complete the return from your wallet. A payout too small to bridge stays at the wallet's Ethereum address. If part already moved, the receipt tells you how much reached each destination.
+  </Accordion>
+  <Accordion title="A transfer failed but my balance changed">
+    For a deposit, check the wallet's on-chain balance. For a withdrawal, check the Options balance. If the source balance fell, contact [Support](/features/support) with the receipt before trying again.
+  </Accordion>
+</AccordionGroup>
+
+## Trading fees
+
+Each filled open, add or close can include a Derive trading fee and a Cove fee. The quote allows for fees and price changes. **Spent**, **Received** and **Paid to close** on the fill receipt already include trading costs. Avoid subtracting fees a second time.
+
+Cove calculates its fee for each trade using the **lowest** of these amounts.
+
+| Limit | Calculation |
+|---|---|
+| Notional | 0.05% × index price × total absolute size of all legs |
+| Premium | 12.5% × the absolute estimated net premium for the trade |
+| Per trade | 1,000 USDC |
+
+For example, a two-leg spread on 1 ETH per leg at a \$2,500 index has \$5,000 of notional. With an estimated net premium of \$65, the limits are \$2.50, \$8.125 and \$1,000. The Cove fee is **\$2.50**. Derive applies its own [request-for-quote fees](https://docs.derive.xyz/integrators/trading/trading-fees), including discounts for some combinations of legs.
+
+Eligible [cashback and referral rewards](/features/referrals) use the Cove fee charged. Options notional does not advance your volume tier.
+
+## Wallet and amount settings
+
+Open `/settings` → **Options**, or tap **Customize** on the trading panel.
+
+| Control | What it changes |
+|---|---|
+| **Amount presets → Pay** | Four quick amounts for debit strategies. Defaults are \$50, \$100, \$250 and \$500. |
+| **Amount presets → Get paid** | Four risk amounts for credit strategies. Defaults are \$500, \$1,000, \$2,500 and \$5,000. These set risk or secured cash for Sell Puts. |
+| **Options wallet** | Choose the profile's wallet. Picking a wallet here moves no money. |
+| **Options trading** | Turn Options on or off for this profile. |
+
+Tap a preset and enter a whole dollar amount from \$1 to \$99,000. Use **Reset** to restore defaults. Each trade still has its own minimum and maximum.
+
+Before switching wallets or turning Options off, close open positions, wait for orders and transfers to finish, and withdraw the available balance. Cove checks again for activity and any balance of \$1 or more. If the check fails, keep the current wallet and refresh after pending activity clears.

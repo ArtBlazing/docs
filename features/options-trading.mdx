@@ -1,0 +1,84 @@
+---
+title: "Preview and open an option"
+sidebarTitle: "Preview and open"
+description: "Read a BTC Long Call, set the expiry, strikes and size, then check the fill receipt."
+icon: "sliders"
+---
+
+Send `/options` → **BTC** → **Bullish**. Choose **Long Call** from the strategy dropdown. Changing the date, strike or amount updates the preview. Stop before **Open** if you only want to explore.
+
+## Read the payoff card
+
+<div className="cove-guide-figure">
+  <Frame caption="Example from Telegram. The blue marker places the current BTC price on the expiry curve. The white circle marks breakeven.">
+    <img src="/assets/guide-screenshots/options-payoff.png" alt="BTC Long Call expiring 25 December at 08:00 UTC. Maximum loss $100, breakeven $46,641 and no profit cap." width={475} height={309} className="cove-guide-screenshot" />
+  </Frame>
+</div>
+
+In this example BTC is at \$44,754. The call has a **\$45,000 strike**. If BTC settles at that strike or lower, the call pays nothing and you lose the full \$100. At \$46,000 you get a payout but still lose money. You need **\$46,641** to break even. Above that price the trade earns a profit.
+
+The horizontal axis shows the **settlement price**. The vertical axis shows **net profit or loss at expiry**. A blue dot below zero tells you what would happen if the asset finished at today's price. For an estimate of selling today, check [Worth](/features/options-positions#read-the-position) instead.
+
+<Accordion title="What do the two different multipliers mean?">
+  **~13× leverage** estimates how sensitive the option's value is to a small move in BTC right now. That sensitivity changes with price and time. Cove funds the defined risk up front, so there is no leverage slider or liquidation price to set.
+
+  A multiple next to **Max profit** on a capped debit trade describes the total return including the money you paid. If you pay \$100 and the maximum profit is \$150, the most you get back is \$250, or **2.5×**.
+</Accordion>
+
+## Set up the trade
+
+<div className="cove-guide-figure">
+  <Frame caption="The selected buttons show 25 Dec, a $45k call and a $100 budget. Your available dates, strikes and amounts will differ.">
+    <img src="/assets/guide-screenshots/options-trade.png" alt="Long Call dropdown and Refresh above expiry presets, Buy call strikes and In USD amount buttons." width={475} height={374} className="cove-guide-screenshot" />
+  </Frame>
+</div>
+
+<Steps>
+  <Step title="Check the strategy">
+    Tap the name next to **Refresh** to compare [strategies for this view](/features/options-strategies). Use **Back** to change the asset or view. Switching strategies clears manual strikes.
+  </Step>
+  <Step title="Choose an expiry">
+    Pick a date or tap **Custom** under **Expiry** and send `30d`, `30` or `25 Dec`. Cove picks the nearest listed date, preferring the earlier one in a tie. A new preview needs at least 12 hours left. Check the date and UTC time after the change.
+  </Step>
+  <Step title="Check every strike">
+    Tap a price under **Buy call**, **Sell put** or the matching leg. **Custom** selects the nearest valid listed strike. Manual picks carry over when you change the date, so check that every leg still has a quote. **Reset strikes** returns to automatic selection.
+  </Step>
+  <Step title="Choose how to size the trade">
+    Tap **In USD** to switch to **In BTC** or **In ETH**. Choose a preset or enter a custom value. Check the numbers on the card and the action button together.
+  </Step>
+</Steps>
+
+| Input | What stays fixed |
+|---|---|
+| **In USD** → `$x` | A budget. Cove rounds down to a tradable size. The final size can change within the displayed amount. |
+| **In BTC** or **In ETH** → `x BTC` or `x ETH` | The contract size. A size of 0.1 BTC gives exposure to options on 0.1 BTC. If the required amount exceeds the displayed ceiling, the trade fails. |
+| **Max** | The available Options balance sets the budget. Cove leaves a small reserve and checks funds again at execution. The amount shown is the ceiling. |
+
+For a credit strategy, the USD amount generally sets the loss budget. For **Sell Puts** it sizes the cash you lock. Read the separate lines for **what you receive**, **what stays locked** and **Max loss**. See [free and locked funds](/features/options-balance#free-and-locked-funds).
+
+## Open and verify
+
+<Warning>**Open**, **Add** and the red **Close** button with a percentage submit real orders. Cove asks for an extra confirmation when an opening trade or add exceeds your profile's large-trade limit or when it cannot read that limit.</Warning>
+
+1. Check the active profile, strategy, expiry, all strikes, size, maximum loss and breakeven. Tap **Refresh** if the preview has been open for a while.
+2. If the button reads **Transfer to Options** or names a shortfall, it opens the [transfer form](/features/options-balance#add-usdc). After funding, return to the panel and review the new price.
+3. When ready, tap **Open** with the strategy, size and amount. If prompted, review the new total and choose **Confirm** with the strategy name or **Cancel**.
+4. Look for **Opened**. The receipt shows **Spent** or **Received**, the position size and the underlying price when available. Choose **View position** or open `/positions` → **Options**. An identical strategy with the same strikes and expiry can join an existing position.
+
+Cove builds the preview from market prices. When you submit, it asks Derive for an executable quote for all legs together. The preview price can change. If a selected strike disappears, Cove refuses the trade without substituting another strike.
+
+<AccordionGroup>
+  <Accordion title="Why does the button say Select an amount or Select a size?">
+    Your input is outside the current limits. The card can show an example at the nearest limit. Enter a value inside the range and check that the action button updates.
+  </Accordion>
+  <Accordion title="What if there is no quote or the price moved?">
+    A definite **No fill** means the trade did not execute. Check the new price. If a leg has no quote, choose another available strike, reset the strikes or try another date.
+  </Accordion>
+  <Accordion title="What if Cove is still confirming?">
+    Wait for the message to update. For an unknown outcome, use **Try again** on that same message if offered. Otherwise check the Options balance and `/positions` before starting a new trade.
+  </Accordion>
+</AccordionGroup>
+
+## Share a preview
+
+**Share** prepares a strategy card with your referral link. The recipient opens a preview and chooses their own amount at current prices. The link never places an order. To share the result of an actual trade, use [Generate PnL](/features/options-positions#share-a-result).

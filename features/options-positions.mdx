@@ -1,0 +1,104 @@
+---
+title: "Manage options positions"
+sidebarTitle: "Positions and TP/SL"
+description: "Read live PnL, close part of a trade, set automatic exits and follow a position through expiry."
+icon: "chart-line"
+---
+
+Open `/positions` → **Options** in the profile you used to trade. Tap a position's title or **View position** on its receipt. To see just the positions with active take-profit or stop-loss orders, open `/orders` → **Options**.
+
+## Read the position
+
+Use **Asset** to filter by BTC or ETH. Choose **All** to clear the filter. **Sort** lets you compare PnL percentages, worth or time left. Choose **Ends soonest** to check which positions are near the trading cutoff.
+
+| On screen | How to read it |
+|---|---|
+| **Paid** and **Worth** | The cost of the part you still hold and its current estimated value. |
+| **Received** and **To close now you pay** | The credit for the part you still hold and the estimated cost to buy it back. PnL already accounts for that cost. |
+| **PnL** | The estimated result if you closed the rest at current market marks, including gains or losses on earlier partial closes. The percentage uses the total money put at risk, including adds. |
+| **Options balance** | Free USDC. Locked cash stays unavailable while it backs a trade. |
+| **Positions value** | Combined value across the active filter. Positions that cost money to close reduce this total. |
+| **24h PnL** | When shown, realized results from closes and settlements over the last 24 hours. |
+
+**No price right now** or **—** means a figure is unavailable. Tap **Refresh**. A mark estimates what the position is worth. The quote you receive when closing can differ. Time left and expected volatility affect the value before expiry, so a call can lose value even when the asset rises.
+
+## Close or add
+
+<Warning>The plain **Close** in the footer dismisses the Telegram panel. The red **Close 50%** or **Close 100%** button submits a trade. Read the percentage before tapping.</Warning>
+
+<Tabs>
+  <Tab title="Close part or all">
+    1. Check that the mode reads **Closing**. If it reads **Adding**, tap it to switch.
+    2. Choose **25%**, **50%**, **75%**, **100%** or **x%**. To exit completely, select **100%**. If **$x** appears, Cove converts the dollar value into a share of the position. Check the resulting percentage.
+    3. Tap the red **Close** button with the intended percentage. Cove requests a quote for that share of every leg together. An amount marked **~** is an estimate.
+    4. Check **Closed**, **Received** or **Paid to close**, and **Still open**. A partial close returns you to the remaining position. A full close returns you to the Options list.
+  </Tab>
+  <Tab title="Add to a position">
+    1. Tap **Closing** to switch to **Adding** when available.
+    2. Choose a dollar preset, **Max** or **$x**. The new trade uses the same asset, expiry, strikes and leg ratios.
+    3. Check how much more you can lose, then tap **Add** with the amount. Review any large-trade confirmation.
+    4. Check **Added** for this fill and **Position now** for the combined size. Review your TP/SL levels again.
+  </Tab>
+</Tabs>
+
+A close receipt reports PnL for **the part just closed**. For example, you paid \$100 and closed half for \$70. The receipt shows a \$20 gain on that half. If the rest is now worth \$40, your total PnL is **+\$10**. The remaining half is down \$10 against its \$50 cost.
+
+## Set take profit and stop loss
+
+**TP/SL tracks the option position itself.** Entering \$120 refers to the position's value or close cost. BTC or ETH reaching a particular price does not trigger the exit.
+
+1. In the position, tap **TP/SL**. Choose **Take profit** or **Stop loss**.
+2. Select a percentage preset or tap **custom**. Include the percent sign for `+40%` or `-30%`. A bare `120` means `$120`.
+3. Set the other side if needed. Review the button naming the changes and tap it to save. To cancel one side later, select **Off** on that tab and confirm removal.
+4. Check `/orders` → **Options**. One position can have one TP and one SL. Tap its row to edit them.
+
+<Tabs>
+  <Tab title="Paid to open">
+    **Example** · You paid \$100. A dollar trigger watches **Worth**.
+
+    | Setting | When Cove tries to close |
+    |---|---|
+    | Take profit `$140` | Worth rises to \$140 or more |
+    | Stop loss `$70` | Worth falls to \$70 or less |
+  </Tab>
+  <Tab title="Received a credit">
+    **Example** · You received \$80. A dollar trigger watches **what it costs to close**. A lower cost is better.
+
+    | Setting | When Cove tries to close |
+    |---|---|
+    | Take profit `$30` | Closing costs \$30 or less |
+    | Stop loss `$110` | Closing costs \$110 or more |
+  </Tab>
+  <Tab title="PnL percentage">
+    A percentage works the same way for both types of trade. **+40%** fires at a PnL of +40% or higher. **−30%** fires at −30% or lower. Use a dollar level if the position has no PnL percentage.
+  </Tab>
+</Tabs>
+
+Each exit targets **the entire remaining position**. A full close clears the other exit. Adding or closing part keeps the saved levels, so review them after any size change. A fixed dollar threshold can mean something very different for half the original size.
+
+<AccordionGroup>
+  <Accordion title="Why was my level rejected?">
+    Check for a level already crossed or beyond the strategy's possible gain or loss. The take profit must give a better outcome than the stop loss. For a credit trade that means a lower cost to close.
+  </Accordion>
+  <Accordion title="What if a trigger fires but the position stays open?">
+    A trigger starts a close attempt. Cove needs current marks and an acceptable quote for every leg. It retries unsuccessful attempts within a limit of 10 automated close attempts per Options account per UTC day, including retries. A fill and the final price are never guaranteed.
+
+    If a notice offers **Close now**, it opens the manual closing panel with 100% selected. Check the position and quote before submitting. A **No fill** on a close leaves the position open.
+  </Accordion>
+</AccordionGroup>
+
+## What happens at expiry
+
+For BTC and ETH, the times below are **UTC on the expiry date**.
+
+| Time | What happens |
+|---|---|
+| **07:30** | Derive starts measuring the average price used for settlement. |
+| **07:45** | Cove stops trading this expiry. You can no longer close manually or rely on TP/SL to exit. |
+| **08:00** | Derive uses the time-weighted average of its spot index over the preceding 30 minutes. The last price on a chart can differ. |
+
+[Derive settles in USDC](https://docs.derive.xyz/settlement). No exercise step or delivery of BTC or ETH is required. After settlement, Cove releases locked cash and credits any proceeds to the [Options balance](/features/options-balance#return-usdc-to-your-wallet). The final message includes earlier partial closes in the total result. If the remaining options expire worthless, that part pays zero.
+
+## Share a result
+
+Choose **Generate PnL** on the position, a close receipt or the settlement message. Review the full or percentage-only card before sharing. The [Share link on a trade preview](/features/options-trading#share-a-preview) opens a strategy instead.
