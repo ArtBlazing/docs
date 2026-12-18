@@ -187,7 +187,7 @@ export const TransferFlowDemo = () => {
   };
 
   const chooseRoute = (best = false) => {
-    const routes = ["Bybit", "Binance", "KuCoin", "Gate.io"];
+    const routes = ["Bybit", "KuCoin", "Gate.io"];
     const next = best ? "Husher" : routes[(routes.indexOf(form.route) + 1) % routes.length];
     setForm((current) => ({ ...current, route: next }));
     setHint(best ? "Best rate selected: Husher. The real bot fetches a fresh live quote." : `Randomized example route: ${next}.`);

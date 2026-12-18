@@ -99,8 +99,7 @@
               "features/options-trading",
               "features/options-positions",
               "features/options-balance",
-              "features/options-strategies",
-              "features/options-binance"
+              "features/options-strategies"
             ]
           },
           {

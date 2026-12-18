@@ -41,25 +41,23 @@ If [2FA](/features/settings/security) is on, confirm an external withdrawal with
 
 ## Save and reuse a destination
 
-After choosing a chain in `/withdraw`, tap **Wallet to**. The address book lists saved destinations for that chain with **Use**, **Rename**, and **Delete**. Tap **Add new** and send a public destination address to save it; cove then asks for a name. Pasting an address directly into the withdrawal flow uses it once without adding it to the book.
+Choose the network in `/withdraw`, then tap **Wallet to** to open the address book for that network.
 
-<div className="cove-guide-figure">
-  <Frame caption="The Solana address book offers Use, Rename, Delete, and Add new. The saved address is hidden here.">
-    <img src="/assets/guide-screenshots/withdraw_address_book_2026_11.png" alt="Withdraw address book with a hidden saved address and management actions." width={495} height={265} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+<Tabs>
+  <Tab title="Save an address">
+    1. Tap **Add new** and send the recipient's public address for the selected network.
+    2. When Cove asks for a name, enter a label you'll recognize, such as **My Solana wallet**.
+    3. Check the saved address against the one you copied from the receiving wallet.
+  </Tab>
+  <Tab title="Use a saved address">
+    1. Find the label, for example **My Solana wallet**, and tap **Use**.
+    2. Check that the label appears in **Wallet to**. Verify the full address, network and asset before entering the amount.
 
-<div className="cove-guide-figure">
-  <Frame caption="Use fills Wallet to with the saved label; the destination address is hidden in this example.">
-    <img src="/assets/guide-screenshots/withdraw_saved_destination_2026_11.png" alt="Withdraw form with Solana selected and a saved destination in Wallet to, with the address hidden." width={520} height={615} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+    To change a label or remove an entry, open **Wallet to** again and tap **Rename** or **Delete**.
+  </Tab>
+</Tabs>
 
-<div className="cove-guide-figure">
-  <Frame caption="Add new asks for a Solana address before it is saved; the existing destination is hidden.">
-    <img src="/assets/guide-screenshots/withdraw_address_add_2026_11.png" alt="Add new address prompt in the Solana withdraw address book." width={495} height={315} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+For a one-time withdrawal, paste the address directly into the withdrawal form. Cove won't save it in the address book.
 
 You can save up to **10 addresses per login** across all profiles and networks combined. An EVM address is shared among EVM withdrawal chains; a Solana address appears only on Solana. Names are unique within their EVM or Solana group. Choosing a different chain clears the selected destination, so select it again and check the asset and network. Deleting an EVM entry removes it from every EVM chain after confirmation.
 

@@ -18,14 +18,9 @@ Private Withdraw routes a payment through exchanges, with optional splits and de
     Under **Where does it go?**, enter the address and select its network. Where offered, select the asset the recipient will receive. Check the address, network, and asset carefully.
   </Step>
   <Step title="Set the total and splits">
-    Choose **1–5 splits**, the total amount, and any **Randomize**, **Spread**, or **Over** options. Review each exchange, minimum, and delay.
+    On **Amounts**, choose **1–5 splits** and enter **Total to withdraw**. Check **Via** for the exchange and **After** for the delay on each split. If you use **Randomize all**, **Spread** or **Over**, check each row again. Each split must meet its exchange minimum.
 
-    {/* Screenshot: private-withdraw-amounts.png | Step 3: configure the withdrawal total, splits, exchanges, and delays before final review. */}
-    <div className="cove-guide-figure">
-      <Frame caption="Step 3: configure the withdrawal total, splits, exchanges, and delays before final review.">
-        <img src="/assets/guide-screenshots/private-withdraw-amounts.png" alt="Step 3: configure the withdrawal total, splits, exchanges, and delays before final review." width={683} height={1341} className="cove-guide-screenshot" />
-      </Frame>
-    </div>
+    For example, with one split of **6.98 USDC** and an **Exchange fee** of **1.02 USDC**, **They receive** shows **5.96 USDC** for a USDC destination. Your quote may differ. Check the amount the recipient will get, then tap **Continue**.
   </Step>
   <Step title="Review and send">
     Check destination, network, receive asset, **You send** in Solana USDC, **They receive** in the selected asset, **Exchange fee**, and final estimated delivery. Use **Withdraw** with the displayed payment amount to submit.
@@ -45,7 +40,7 @@ The documented destination networks are **Solana, Base, Ethereum, BNB Chain, and
 | BNB Chain | USDC, BNB, USDT |
 | Arbitrum | USDC, ETH, USDT |
 
-The live panel may offer fewer choices depending on feature availability. Changing the receive asset requires a fresh quote. Non-USDC receive amounts are shown in their own units; do not read a SOL, ETH, or BNB amount as dollars. The earlier screenshot below shows the default USDC route.
+The live panel may offer fewer choices depending on feature availability. Changing the receive asset requires a fresh quote. Read the amount in the selected asset. A SOL, ETH or BNB amount is in tokens.
 
 Cove does not add an app fee for Private Withdraw. Exchange fees and route minimums are shown before confirmation and vary by network and provider. Check the final quote for the amount you will receive.
 
