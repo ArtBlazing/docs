@@ -1,7 +1,7 @@
 ---
 title: "Your first option in Cove"
 sidebarTitle: "Start here"
-description: "Buy an ETH call with sample funds and see how much you could lose."
+description: "Practice opening and closing BTC and ETH options with sample USDC."
 icon: "graduation-cap"
 ---
 
@@ -10,22 +10,33 @@ import { OptionsPayoff } from "/snippets/options-payoff.jsx";
 
 ## Try your first trade
 
-Follow the highlighted buttons. **This lesson never sends an order.** For real screenshots, follow [a 5 USDC trade in the Cove bot](/features/options-trading) from the first tap to the receipt.
+Choose **BTC** or **ETH**, then try any direction. To replay [the trade in our screenshots](/features/options-trading), choose **Try the \$5 call**. Choose **Practice closing** to start with that call already open.
+
+**This practice bot runs on this page.** It uses sample funds and never sends an order.
 
 <OptionsLesson />
 
+<Accordion title="What can I practice?">
+  - **Build a trade.** Try **ETH → Bullish**. Change the date and strike. Compare a \$5 budget with a specific ETH size. If there is too little free USDC, transfer sample funds or pick a smaller amount.
+  - **Read a sale.** Choose **Practice closing → 100% → Refresh**. Compare the estimate on the red button with **Received** on the receipt. Try a partial sale next and find **Still open**.
+  - **Handle a failed order.** Use **Practice a no-fill order** or **Practice a no-fill close**. Check your balance and positions to see what happened.
+  - **Set an exit.** Open **TP/SL**, save a level, then change the practice price. You can also use **What if I hold to expiry?** to try settlement prices.
+
+  The \$5 example uses figures from the guide. Other quotes and fills are simulated. The exercise tracks one position at a time, with simplified price steps, fees and fills. Live orders can fail. **Restart** resets only this exercise.
+</Accordion>
+
 ## Why a rise can still lose money
 
-The example uses a call on **1 ETH**. The **strike** is \$2,500. That's where the payout starts. The **premium** is the \$100 you paid. You need to recover it before you make a profit.
+The call in the guide covered **0.15 ETH** and cost **\$4.50**. Its **strike** was **\$1,500**. We sold it early. Imagine we had kept it until expiry instead.
 
-| ETH at expiry | You receive | After the \$100 cost |
+| ETH at expiry | Payout for 0.15 ETH | After the \$4.50 cost |
 |---|---:|---:|
-| \$2,450 | \$0 | **−\$100** |
-| \$2,550 | \$50 | **−\$50** |
-| \$2,600 | \$100 | **\$0** |
-| \$2,700 | \$200 | **+\$100** |
+| \$1,500 | \$0 | **−\$4.50** |
+| \$1,520 | \$3.00 | **−\$1.50** |
+| \$1,530 | \$4.50 | **\$0** |
+| \$1,600 | \$15.00 | **+\$10.50** |
 
-The **breakeven** is \$2,600. For a call on 1 ETH, add the \$100 cost to the \$2,500 strike. If ETH only reaches \$2,550, the call pays \$50 and you are still \$50 short.
+At **\$1,520**, ETH is \$20 above the strike. Multiply \$20 by 0.15 to get a \$3 payout. You still need \$1.50 to recover the premium. At **\$1,530**, the payout covers the full cost. That is your **breakeven** using the rounded receipt figures.
 
 <Note>**Expiry** is when the option ends. Before then, you can try to sell it at a live quote. At expiry, Derive settles in USDC using an average price. [See the exact cutoff and settlement window](/features/options-positions#what-happens-at-expiry).</Note>
 
@@ -36,7 +47,7 @@ Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **ETH → Bulli
 <Warning>**Open** in Telegram can place a real trade with one tap. The practice example above runs only on this page. Cove Options use real USDC on Derive and are unavailable in Paper mode.</Warning>
 
 <CardGroup cols={2}>
-  <Card title="Follow the live buttons" icon="list-ol" href="/features/options-trading">From the first deposit to the fill receipt, step by step.</Card>
+  <Card title="Follow the live buttons" icon="list-ol" href="/features/options-trading">Open, sell and verify both receipts in Telegram.</Card>
   <Card title="Manage the trade" icon="chart-line" href="/features/options-positions">Close part or all, set TP/SL or wait for settlement.</Card>
 </CardGroup>
 
@@ -46,7 +57,7 @@ Move the slider to change the price at expiry. Tap a **breakeven** to see a zero
 
 <OptionsPayoff />
 
-The horizontal axis is ETH's settlement price. The vertical axis is profit or loss after the opening cost or credit. The chart shows part of the price range. **Max loss** includes outcomes beyond the edge of the chart. All 14 examples use fixed prices and one strategy unit on 1 ETH.
+The horizontal axis is ETH's settlement price. The vertical axis is profit or loss after the opening cost or credit. The chart shows part of the price range. **Max loss** includes outcomes beyond the edge of the chart. This separate chart uses fixed prices and a larger example of 1 ETH for all 14 strategies.
 
 ## Choose a view in Telegram
 

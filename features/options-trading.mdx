@@ -1,14 +1,16 @@
 ---
-title: "How to open an option in the Cove bot"
-sidebarTitle: "Open an option"
-description: "See how a 5 USDC budget turned into a call on 0.15 ETH for 4.50 USDC."
+title: "How to open and close an option in Cove"
+sidebarTitle: "Open and close an option"
+description: "Follow a 5 USDC budget through the order, fill, sale and final receipt in Telegram."
 icon: "list-ol"
 ---
 
 import { OptionsScreen } from "/snippets/options-screen.jsx";
 import { OptionsTicket } from "/snippets/options-ticket.jsx";
 
-We used real funds in Cove Staging. [Practice without spending money](/features/options#try-your-first-trade) or follow along below. **Tap any screenshot to zoom in.** Yellow marks show where to tap. Blue marks show what to check.
+We used real USDC in Cove Staging to buy a call on **0.15 ETH for \$4.50** and sell it for **\$4.68**. [Practice with sample funds](/features/options#try-your-first-trade) or [jump to the sale](#9-sell-early-or-wait-for-expiry).
+
+**Tap any screenshot to zoom in.** Yellow marks show where to tap. Blue marks show what to check.
 
 ## 1. Open Options in Telegram
 
@@ -148,20 +150,76 @@ On the position card, compare **Paid** with **Worth**. At the moment shown below
 
 ## 9. Sell early or wait for expiry
 
+We sold the entire call before 25 Dec. Follow the first tab to see the sale. The second tab lets you test what would have happened if we had kept it.
+
 <Tabs>
   <Tab title="Sell before expiry">
-    Check that the mode says **Closing**. If it says **Adding**, tap it once. Select **100%** for the whole position or a smaller percentage for part of it.
+    ### Find the right contract
+
+    Already looking at the position? Go straight to **Closing**. If you came back later, send `/positions` and choose **Options**. Check the profile, tap **Refresh**, then tap the blue **ETH** on the row for **Long Call \$1,500 · 25 Dec**.
+
+    <OptionsScreen name="exit-list" />
+
+    ### Choose how much to sell
+
+    Look at the button to the left of **Refresh**. Leave it on **Closing**. If it says **Adding**, tap it once to switch.
+
+    Here **50%** was selected. The red button estimated proceeds for half at **\$2.13**. For a full exit, tap **100%** in the row above it. This only changes the size.
+
+    <OptionsScreen name="close-size" />
+
+    ### Refresh the estimate
+
+    Check that **100%** is highlighted. Our first estimate for the whole call was **\$4.29**. We came back a few minutes later and tapped **Refresh** to get a new price.
+
+    <OptionsScreen name="close-refresh" />
+
+    ### Submit once
+
+    After the refresh, **Worth** was **\$5.69**. The red button read **Close 100% · ~\$5.68**. The **~** marks an estimate. Your actual proceeds can be lower.
+
+    <Warning>**Close 100%** in red submits the sale. Tap it once only if you want to exit. The plain **Close** at bottom right hides the panel and leaves the trade open.</Warning>
 
     <OptionsScreen name="closing" />
 
-    - **100%** selects the size. Here the estimated proceeds were **\$3.75**.
-    - The red **Close 100%** submits a real sale. Wait for **Closed** and check **Received**. We stopped at the preview.
-    - The plain **Close** at the bottom only hides the panel. Your position stays open.
+    While **Executing transaction…** is on screen, wait for the next message. **Closing 100%** tells you what you requested. You still need the receipt.
 
-    To plan an automatic exit, see [how to set take profit or stop loss](/features/options-positions#set-take-profit-and-stop-loss).
+    <OptionsScreen name="executing" />
+
+    ### Check what you received
+
+    Look for the green check and **Closed 100%**. Match the strategy, strike and date, then read **Closed**, **Received** and **PnL**.
+
+    <OptionsScreen name="closed" />
+
+    | On this receipt | What it means |
+    |---|---|
+    | **Closed** · 0.15 ETH at \$31.20 per contract | We sold the entire size from the opening receipt. |
+    | **Received** · \$4.68 | The sale returned 0.15 × \$31.20 to the Options balance. |
+    | **PnL** · +4.1% (+\$0.18) | We received \$4.68 after spending \$4.50. The bot calculates the percentage before rounding the displayed amounts. |
+
+    **Why did we get \$4.68 when the button showed \$5.68?** Cove estimates the proceeds from the current market value of your selected share and rounds down to cents. That explains why **Worth** showed \$5.69 while the button showed \$5.68. When you tap the button, Cove requests a price for the actual sale. Here the fill returned **\$4.68**. Use **Received** for your result. The difference between the estimate and the fill does not tell you the fee.
+
+    <Accordion title="How could we make money with ETH below the strike?">
+      The **\$1,530** breakeven applies at expiry. We sold earlier, while the call still had time left. Even with ETH at **\$1,461**, a buyer paid more for that time and upside than we originally paid for the call. If ETH had settled at \$1,461, the call would have paid zero.
+    </Accordion>
+
+    ### Verify the position is gone
+
+    After the full sale, Cove showed **Options positions on Main** below the receipt. With **Asset: All**, it said **No open options positions**. If you have other trades, check that this specific row is gone. You can reopen `/positions` → **Options** and tap **Refresh**.
+
+    <OptionsScreen name="empty" />
+
+    The USDC stays in your [Options balance](/features/options-balance#return-usdc-to-your-wallet). There is no further payout on the size you sold.
+
+    <Accordion title="I still see the position or there is no receipt">
+      After a partial sale, look for **Still open** on the receipt. Check the remaining size. **No fill** means the sale did not execute. If the status is still unclear, refresh your positions and check your balance before trying again. [Contact support](/features/support) if the records disagree.
+    </Accordion>
+
+    [Practice closing a position](/features/options#try-your-first-trade) or [set up take profit and stop loss](/features/options-positions#set-take-profit-and-stop-loss).
   </Tab>
   <Tab title="Hold to expiry">
-    This trade settles automatically in USDC. Cove stops trading this expiry at **07:45 UTC**. At **08:00 UTC**, [Derive uses the time-weighted average price over the previous 30 minutes](https://docs.derive.xyz/settlement). Any payout goes to your Options balance.
+    If you keep a call through expiry, it settles automatically in USDC. Cove stops trading this expiry at **07:45 UTC**. At **08:00 UTC**, [Derive uses the time-weighted average price over the previous 30 minutes](https://docs.derive.xyz/settlement). Any payout goes to your Options balance.
 
     With the rounded numbers on the receipt, a finish at **\$1,520** pays **\$3**. That is \$20 above the strike times 0.15 ETH. After the \$4.50 cost, you still lose **\$1.50**. Try another price below.
 

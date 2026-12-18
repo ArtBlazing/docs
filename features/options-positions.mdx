@@ -38,12 +38,20 @@ Use **Asset** to filter by BTC or ETH. Choose **All** to clear the filter. **Sor
 
 <Tabs>
   <Tab title="Close part or all">
+    1. Check that the mode reads **Closing**. If it reads **Adding**, tap it to switch. Our example opened with **50%** selected. Choose **100%** for a full exit.
+
+    <OptionsScreen name="close-size" />
+
+    2. For a smaller sale, select **25%**, **50%**, **75%** or **x%**. When **\$x** is available, a dollar value converts into a percentage. Cove rounds a partial close down to fit the contract size steps. If it falls below the minimum, enter a larger share.
+    3. Tap **Refresh** and read the red button. In this example **Close 100% · ~\$5.68** showed an estimate for the whole call. Tapping once requests a price for all legs together.
+
     <OptionsScreen name="closing" />
 
-    1. Check that the mode reads **Closing**. If it reads **Adding**, tap it to switch.
-    2. Choose **25%**, **50%**, **75%**, **100%** or **x%**. To exit completely, select **100%**. If **$x** appears, Cove converts the dollar value into a share of the position. Check the resulting percentage.
-    3. Tap the red **Close** button with the intended percentage. Cove requests a quote for that share of every leg together. An amount marked **~** is an estimate.
-    4. Check **Closed**, **Received** or **Paid to close**, and **Still open**. A partial close returns you to the remaining position. A full close returns you to the Options list.
+    4. Wait for **Closed**. Read **Received** or **Paid to close** for the actual amount. Here we received **\$4.68** for the call we bought for **\$4.50**. The realized profit was **\$0.18**.
+
+    <OptionsScreen name="closed" />
+
+    5. If the receipt says **Still open**, check the remaining size and TP/SL levels. After a full sale, check that the row is gone in `/positions` → **Options**. [Follow the entire sale](/features/options-trading#9-sell-early-or-wait-for-expiry) or [practice with sample funds](/features/options#try-your-first-trade).
   </Tab>
   <Tab title="Add to a position">
     1. Tap **Closing** to switch to **Adding** when available.

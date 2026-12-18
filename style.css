@@ -945,7 +945,7 @@ img.cove-guide-shot, img.cove-guide-wide {
   .cop-stats > div:last-child { flex-basis: 100%; }
   .cop-readout b { font-size: 22px; }
 }
-/* Guided options order. Real text and controls stay legible at phone width. */
+/* Settlement exercise for the filled call in the Options walkthrough. */
 .cove-lesson {
   scroll-margin-top: 132px;
   --lesson-fg: #122335;
@@ -978,18 +978,13 @@ img.cove-guide-shot, img.cove-guide-wide {
   color: var(--lesson-blue);
 }
 .cove-lesson button:focus-visible { outline: 3px solid #599ffc; outline-offset: 3px; }
-.ol-top, .ol-bottom, .ol-line {
+.ol-line {
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 6px 12px;
 }
-.ol-top, .ol-bottom { font-size: 14px; color: var(--lesson-muted); }
-.ol-top { margin-top: -7px; }
-.ol-bottom { min-height: 42px; margin-bottom: -10px; }
-.ol-bottom span { margin-left: auto; }
-.ol-top button:hover, .ol-bottom button:hover { text-decoration: underline; }
 .ol-tag {
   display: inline-flex;
   align-items: center;
@@ -998,11 +993,6 @@ img.cove-guide-shot, img.cove-guide-wide {
   color: var(--lesson-blue);
 }
 .ol-tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: currentColor; }
-.ol-progress { display: flex; gap: 5px; margin: 4px 0 18px; }
-.ol-progress span { height: 5px; border-radius: 4px; background: var(--lesson-edge); flex: 1; }
-.ol-progress .ol-lit { background: #248bfb; }
-.ol-guide strong { font-size: 22px; display: block; line-height: 1.3; letter-spacing: -.025em; color: inherit; margin-bottom: 6px; }
-.ol-guide > div { color: var(--lesson-muted); }
 .ol-pane {
   background: #112239;
   color: #f6f9ff;
@@ -1011,7 +1001,6 @@ img.cove-guide-shot, img.cove-guide-wide {
   margin-top: 20px;
 }
 .ol-pane > :first-child { margin-top: 0; }
-.ol-label { color: #e5f1ff; font-size: 18px; font-weight: 650; line-height: 1.4; margin: 15px 0 12px; }
 .ol-line {
   padding: 9px 0;
   border-bottom: 1px solid #30445e;
@@ -1032,29 +1021,19 @@ img.cove-guide-shot, img.cove-guide-wide {
   background: #243d57;
   border: 1px solid #3d5974;
 }
-.ol-pane .ol-target, .ol-pane button[aria-pressed=true] {
+.ol-pane button[aria-pressed=true] {
   background: #145aa9;
   border-color: #80c1ff;
   box-shadow: inset 0 0 0 1px #80c1ff;
 }
-.ol-pane .ol-next, .ol-pane .ol-close {
-  width: 100%;
-  margin-top: 15px;
-  background: #08755c;
-  border-color: #20af8c;
-}
-.ol-pane .ol-close { background: #ac344e; border-color: #e96d83; }
 .ol-pane button:hover { filter: brightness(1.16); }
 .ol-note { color: #c8d8ec; margin-top: 14px; font-size: 15px; }
-.ol-note[role=status] { border-left: 3px solid #8cc4ff; padding-left: 12px; }
 .ol-pane .ol-positive { color: #69e5b3; }
 .ol-pane .ol-negative { color: #ff9aab; }
 @container (max-width: 430px) {
   .ol-pane { padding: 14px; }
   .ol-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ol-grid > :last-child:nth-child(odd) { grid-column: 1 / -1; }
-  .ol-top, .ol-bottom { font-size: 13px; gap: 5px; }
-  .ol-guide strong { font-size: 20px; }
 }
 
 /* Telegram screenshots in the Options walkthrough. Keep the image and its
@@ -1157,3 +1136,197 @@ html:has(.os-dialog[open]) { overflow: hidden; }
   .os-zoom { gap: 4px; font-size: 12px; }
   .os-dialog { width: calc(100vw - 12px); }
 }
+
+/* Options practice bot. The Telegram keyboard and the exercise controls are visually distinct. */
+.ot {
+  --ot-line: #31455a;
+  --ot-hint: #b6cee0;
+  --ot-blue: #83ceff;
+  container-type: inline-size;
+  background: #0e1621;
+  color: #f5f9ff;
+  border: 1px solid #2e4356;
+  border-radius: 18px;
+  overflow: clip;
+  margin: 22px 0;
+  font: 16px/1.44 "Segoe UI", -apple-system, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  scroll-margin-top: 128px;
+  outline: none;
+  color-scheme: dark;
+}
+.ot *, .ot *::before, .ot *::after { box-sizing: border-box; }
+.ot b, .ot strong { font-weight: 650; color: inherit; }
+.ot .ot-up { color: #4ee0b0; }
+.ot .ot-down { color: #ff91a4; }
+.ot button { font: inherit; cursor: pointer; touch-action: manipulation; }
+.ot button:focus-visible, .ot input:focus-visible { outline: 3px solid #ffe195; outline-offset: -3px; }
+.ot .ot-link { background: transparent; padding: 3px 1px; color: var(--ot-blue); border-radius: 4px; font-weight: 550; }
+.ot .ot-link:hover { text-decoration: underline; }
+.ot-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 20px;
+  background: #182533;
+  border-bottom: 1px solid var(--ot-line);
+}
+.ot .ot-bar img { width: 38px; height: 38px; margin: 0; border-radius: 50%; padding: 6px; background: #071321; object-fit: contain; }
+.ot-bar > div { flex: 1; line-height: 1.3; }
+.ot-bar span { display: block; font-size: 13px; color: #a4d5f7; margin-top: 2px; }
+.ot-bar .ot-link { font-size: 14px; padding: 10px 6px; }
+.ot-guide {
+  padding: 16px 21px;
+  color: #c9daeb;
+  background: linear-gradient(110deg, #16314b, #142638);
+  border-bottom: 1px solid #294055;
+  font-size: 15px;
+}
+.ot-guide > b { display: block; color: white; font-size: 18px; margin-bottom: 3px; }
+.ot-chat { padding: clamp(10px, 3cqw, 20px); }
+.ot-command { background: #2b5278; width: fit-content; margin: 0 0 10px auto; padding: 7px 14px; border-radius: 10px 10px 1px; }
+.ot-command span { color: #85d2ff; letter-spacing: -4px; margin-left: 9px; }
+.ot-bubble {
+  padding: 13px 15px;
+  background: #182634;
+  border-radius: 10px 10px 10px 2px;
+  overflow-wrap: anywhere;
+}
+.ot-bubble > strong { display: block; line-height: 1.3; font-size: 17px; margin-bottom: 5px; }
+.ot-views { margin-top: 12px; }
+.ot-funds { margin-top: 10px; }
+.ot-bubble .ot-link { min-height: 30px; }
+.ot-quote { border-left: 3px solid #65c399; padding: 7px 10px; background: #243f42; border-radius: 5px; margin-top: 10px; }
+.ot-line, .ot-axis, .ot-name {
+  display: flex;
+  gap: 4px 10px;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  margin: 5px 0;
+}
+.ot-line > b { text-align: right; margin-left: auto; }
+.ot-row, .ot-write { display: flex; gap: 3px; }
+.ot-row > * { min-width: 0; flex: 1 1 0; }
+.ot .ot-key, .ot-label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  margin: 3px 0 0;
+  background: #1e2d3d;
+  border-radius: 7px;
+  font-weight: 600;
+  color: #f8fbff;
+  border: 1px solid transparent;
+  line-height: 1.22;
+  min-height: 44px;
+  padding: 7px 5px;
+  text-align: center;
+  overflow-wrap: anywhere;
+  transition: background-color .12s, transform .12s, filter .12s;
+}
+.ot .ot-key[aria-pressed=true] { background: #276984; border-color: #5296af; }
+.ot .ot-green { background: #347333; }
+.ot .ot-red { background: #944534; }
+.ot .ot-send { background: #176da0; }
+.ot .ot-label { color: #d3e2f1; font-size: 14px; background: #162432; min-height: 32px; }
+.ot .ot-jumps { gap: 8px; margin-top: 10px; }
+.ot .ot-jumps .ot-key { border-color: #517b9d; background: #1c3e5a; font-size: 14px; }
+@media (hover: hover) {
+  .ot .ot-key:hover { filter: brightness(1.25); border-color: #8eb3d1; }
+}
+.ot .ot-key:active { transform: scale(.985); filter: brightness(1.4); }
+.ot-hint, .ot-note, .ot-tools, .ot-reply {
+  margin-top: 12px;
+  font-size: 15px;
+  color: #c8dcec;
+  background: #142638;
+  border-radius: 9px;
+  padding: 12px 14px;
+}
+.ot-hint, .ot-note { border-left: 3px solid #65c4ff; margin: 9px 0 6px; }
+.ot .ot-note { color: #ffe4af; background: #362d21; border-color: #ffcc78; }
+.ot-tools > b, .ot-reply > strong { display: block; color: #f4f9ff; margin-bottom: 5px; font-size: 16px; }
+.ot-tools .ot-key { background: #20394c; border-color: #345b76; margin-top: 7px; }
+.ot-write { align-items: stretch; margin: 12px 0 5px; gap: 8px; }
+.ot-write input {
+  flex: 1 1 0;
+  min-width: 0;
+  background: #0f1a26;
+  border: 1px solid #57748b;
+  border-radius: 8px;
+  padding: 12px 10px;
+  font-size: 16px;
+  color: white;
+}
+.ot-write .ot-key { width: auto; padding: 9px 14px; margin: 0; }
+.ot input[type=range] { width: 100%; height: 40px; margin: 2px 0; cursor: pointer; accent-color: #72c6ff; }
+.ot-chart { background: #101013; padding: 14px 16px 10px; border-radius: 11px 11px 0 0; }
+.ot-chart + .ot-bubble { border-radius: 0 0 9px 9px; }
+.ot-name { margin: 0 0 11px; }
+.ot-name b { font-size: 20px; letter-spacing: -.025em; }
+.ot-name span { font-size: 14px; color: #b0b9ca; }
+.ot-stats { display: grid; grid-template-columns: 1fr 1.38fr 1fr; gap: 5px; }
+.ot-stats > div { background: #1b1b1e; color: #c2c9d4; text-transform: uppercase; font-size: 12px; letter-spacing: .045em; border: 1px solid #2b2b30; border-radius: 12px; padding: 8px 10px; }
+.ot-stats b { display: block; text-transform: none; font-size: clamp(15px,3.55cqw,21px); letter-spacing: -.02em; line-height: 1.25; color: white; margin-top: 3px; overflow-wrap: anywhere; }
+.ot-graph { height: clamp(82px,18cqw,110px); position: relative; margin: 12px 0 6px; }
+.ot-graph svg { display: block; position: absolute; width: 100%; height: 100%; inset: 0; }
+.ot-graph span { position: absolute; border-radius: 50%; width: 10px; height: 10px; transform: translate(-50%,-50%); background: #15151c; border: 2px solid white; }
+.ot-graph .ot-point { background: #248bff; border-color: #0f1822; width: 12px; height: 12px; }
+.ot-axis { font-size: 13px; color: #b1bed0; margin-bottom: 2px; }
+.ot-axis b { color: #e3f3ff; border-radius: 5px; background: #17588c; padding: 2px 6px; }
+.ot-pnl { text-align: center; padding: 22px 16px; background: linear-gradient(155deg, #0d243c, #10121a); }
+.ot-pnl > b { font-size: 2.4em; display: block; margin-top: 16px; }
+.ot-pnl > div:last-child { color: var(--ot-hint); margin-top: 16px; }
+@container (max-width: 460px) {
+  .ot-chat { padding: 9px; font-size: 15px; }
+  .ot-bar { padding: 10px 11px; gap: 8px; }
+  .ot-bar span { font-size: 12px; }
+  .ot .ot-bar img { width: 32px; height: 32px; }
+  .ot-guide { padding: 12px 14px; font-size: 14px; }
+  .ot-bubble, .ot-hint, .ot-note, .ot-tools, .ot-reply { padding: 10px; }
+  .ot-chart { padding: 12px 9px 8px; }
+  .ot-stats { gap: 3px; grid-template-columns: 1fr 1.18fr 1fr; }
+  .ot-stats > div { padding: 7px 5px; border-radius: 7px; font-size: 10px; letter-spacing: 0; }
+  .ot-stats b { font-size: 14px; }
+  .ot-row .ot-key { padding-inline: 2px; font-size: 14px; }
+  .ot-row .ot-key:nth-last-child(n+4), .ot-row .ot-key:nth-last-child(n+4) ~ .ot-key { font-size: 13px; }
+  .ot-axis { font-size: 12px; gap: 3px; }
+}
+@container (max-width: 340px) {
+  .ot-bar span { max-width: 114px; }
+  .ot-tools .ot-row { flex-wrap: wrap; }
+  .ot-tools .ot-row .ot-key { flex-basis: 30%; }
+  .ot-row:has(> :nth-child(4)) { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ot-stats > div { padding-inline: 4px; }
+  .ot-stats b { font-size: 13px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ot .ot-key { transition: none; }
+}
+
+.ot .ot-caption { font-size: 14px; color: var(--ot-hint); text-align: center; padding: 8px; }
+.ot .ot-recap {
+  display: flex;
+  gap: 5px 12px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 14px;
+  text-align: left;
+  min-height: 44px;
+  width: 100%;
+  color: #d3e2f1;
+  background: #101b28;
+  padding: 9px;
+  margin-top: 5px;
+  border-radius: 6px;
+}
+.ot .ot-recap span:last-child { margin-left: auto; }
+.ot .ot-recap b:last-child { color: var(--ot-blue); }
+.ot .ot-recap:hover b:last-child { text-decoration: underline; }
+.ot .ot-extra { background: transparent; border-color: transparent; color: var(--ot-blue); font-size: 14px; }
+.ot .ot-quiz .ot-good { border-color: #51d5ae; background: #105341; }
+.ot .ot-quiz .ot-retry { border-color: #e8b465; background: #624121; }
+.ot-quiz [role=status] { padding-top: 10px; }

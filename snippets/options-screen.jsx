@@ -1,5 +1,5 @@
 export const OptionsScreen = ({ name }) => {
-  // Coordinates use pixels in the original ShareX region. Blue marks explain a value.
+  // Coordinates use pixels in the original Telegram capture. Blue marks explain a value.
   const screens = {
     command: {
       size: [503, 336],
@@ -114,13 +114,61 @@ export const OptionsScreen = ({ name }) => {
         [6, 453, 318, 29, "Paid $4.50 · Worth $3.72", "read"],
       ],
     },
-    closing: {
-      size: [593, 280],
-      alt: "The form is in Closing mode. Choosing 100% sets the size. The red Close 100% submits the sale. Close at bottom right dismisses the panel.",
+    "exit-list": {
+      size: [484, 381],
+      alt: "Options positions on Main. Refresh the list, then tap ETH for the $1,500 Long Call expiring on 25 Dec.",
       marks: [
-        [446, 47, 147, 45, "100%"],
-        [0, 141, 593, 45, "Sell"],
-        [297, 235, 296, 45, "Dismiss", "check"],
+        [162, 336, 160, 45, "Refresh"],
+        [6, 49, 294, 32, "Open the ETH row", "right"],
+      ],
+    },
+    "close-size": {
+      size: [593, 517],
+      alt: "Closing mode with 50% selected and an estimated $2.13 for half. Tap the 100% preset for the whole call.",
+      marks: [
+        [0, 237, 295, 45, "Closing mode", "check"],
+        [148, 284, 147, 45, "50% selected", "check"],
+        [446, 284, 147, 45, "Choose 100%"],
+      ],
+    },
+    "close-refresh": {
+      size: [593, 186],
+      alt: "With 100% selected, the first estimate is about $4.29. Tap Refresh beside Closing to get a new estimate.",
+      marks: [
+        [446, 47, 147, 45, "100% selected", "check"],
+        [297, 0, 296, 45, "Refresh"],
+      ],
+    },
+    closing: {
+      size: [593, 588],
+      alt: "After Refresh the call is worth $5.69. Red Close 100% shows about $5.68 and submits the sale. The plain Close at bottom right only dismisses the panel.",
+      marks: [
+        [446, 355, 147, 45, "100% selected", "check"],
+        [0, 449, 593, 45, "Sell · ~$5.68"],
+        [297, 543, 296, 45, "Dismiss only", "check"],
+      ],
+    },
+    executing: {
+      size: [191, 142],
+      alt: "Executing transaction. ETH Long Call, closing 100%. Wait for a receipt.",
+      marks: [
+        [4, 71, 122, 31, "Wait for Closed", "read"],
+      ],
+    },
+    closed: {
+      size: [403, 221],
+      alt: "Closed 100% of ETH Long Call. Sold calls on 0.15 ETH, received $4.68, realized profit +4.1% (+$0.18).",
+      marks: [
+        [5, 3, 393, 36, "Closed 100%", "read", 381, 44],
+        [6, 74, 226, 49, "Received and PnL", "read"],
+      ],
+    },
+    empty: {
+      size: [484, 271],
+      alt: "Options positions on Main with Asset set to All. The message says No open options positions.",
+      marks: [
+        [0, 179, 241, 45, "Asset · All", "check"],
+        [6, 47, 438, 36, "No open options positions", "read"],
       ],
     },
     triggers: {
@@ -167,10 +215,10 @@ export const OptionsScreen = ({ name }) => {
     <span className="os-image">
       <img src={"/assets/options-guide/" + name + ".png"} alt={alt} width={width} height={height} loading="lazy" decoding="async" />
       <svg viewBox={"0 0 " + width + " " + height} aria-hidden="true">
-        {marks.map(([x, y, w, h, label, type], i) => {
+        {marks.map(([x, y, w, h, label, type, badgeX, badgeY], i) => {
           const color = type === "read" || type === "check" ? "#66dcff" : "#ffd34d";
-          const cx = type === "arrow" ? x - 58 : type === "right" || type === "read" ? x + w - 21 : x + 22;
-          const cy = y + h / 2;
+          const cx = badgeX ?? (type === "arrow" ? x - 58 : type === "right" || type === "read" ? x + w - 21 : x + 22);
+          const cy = badgeY ?? y + h / 2;
           return (
             <g key={label}>
               <rect x={x+2} y={y+2} width={w-4} height={h-4} rx={7} fill="none" stroke="#091420" strokeWidth={5} />
