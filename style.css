@@ -1330,3 +1330,11 @@ html:has(.os-dialog[open]) { overflow: hidden; }
 .ot .ot-quiz .ot-good { border-color: #51d5ae; background: #105341; }
 .ot .ot-quiz .ot-retry { border-color: #e8b465; background: #624121; }
 .ot-quiz [role=status] { padding-top: 10px; }
+
+/* Keep the sample payout, net result and strategy names together on phones. */
+@media (max-width: 520px) {
+  #content:has(.ot-chat) table td { min-width: 0; }
+  #content:has(.ot-chat) table :is(th, td) { padding-inline: 5px; font-size: 14px; }
+  #content:has(.ot-chat) table :is(th, td):first-child { padding-left: 0; }
+  #content:has(.ot-chat) table :is(th, td):last-child { padding-right: 0; }
+}

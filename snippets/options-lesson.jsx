@@ -28,7 +28,7 @@ export const OptionsLesson = () => {
   const dates = [[1,"19 Dec"],[7,"25 Dec"],[14,"1 Jan"],[21,"8 Jan"],[98,"26 Mar"],[189,"25 Jun"]];
   const reset = {
     page: "home", coin: "BTC", id: 0, date: 1, strikes: null, usd: true, amount: 100, max: false,
-    free: 56.38, wallet: 6000, tick: 0, move: 0, percent: 50, p: null, sale: null,
+    free: 56.38, wallet: 6000, tick: 0, move: 0, percent: 50, sized: false, p: null, sale: null,
     menu: false, note: "", prompt: "", input: "", error: "", adding: false, triggers: {}, side: "tp",
   };
   const [s, set] = useState(reset);
@@ -87,6 +87,17 @@ export const OptionsLesson = () => {
   const summary = ks.map(dollars).join(" / ") + " · " + when;
   const price = base + [0, 0.12, -0.22, 0.37][s.tick] * grid;
   const replay = eth && id === 0 && date === 1 && ks[0] === 1500 && s.tick === 0;
+  // Three moments in the walkthrough. The mark changed between taps.
+  // Keep the displayed percentages and estimates from the bot, which uses
+  // more precision than the rounded dollar amounts on the card.
+  const snapshot = move => {
+    if (!p || !p.demo) return null;
+    if (move === 0.24) return { worth: 5.69, pct: 26, share: 100, estimate: 5.68 };
+    if (move !== 0) return null;
+    return s.sized ? { worth: 4.29, pct: -4.6, share: 100, estimate: 4.29 } :
+      { worth: 4.28, pct: -4.9, share: 50, estimate: 2.13 };
+  };
+  const capture = snapshot(s.move);
   const refreshed = p && p.demo && s.move === 0.24;
   const current = Math.round(base + (eth ? 15 : 260) + s.move * grid);
 
@@ -101,7 +112,8 @@ export const OptionsLesson = () => {
   const unbounded = legs.reduce((sum, leg) => sum + leg[0], 0) > 0;
   const openRate = replay ? 29.9375 : value(price, days);
   const markRate = (move, spot) => {
-    if (p && p.demo && move === 0.24) return 5.69 / 0.15;
+    const recorded = snapshot(move);
+    if (recorded) return recorded.worth / p.size;
     if (replay && move === 0) return 28.6;
     return value(spot, days * 0.88);
   };
@@ -125,7 +137,7 @@ export const OptionsLesson = () => {
   const worth = p ? round(liveRate * p.size) : 0;
   const pnl = p ? round(worth - p.paid + p.realized) : 0;
   const pct = n => (n > 0 ? "+" : n < 0 ? "−" : "") + number(Math.abs(n), 1) + "%";
-  const pnlPct = p ? round(100 * pnl / p.total, 2) : 0;
+  const pnlPct = capture ? capture.pct : p ? round(100 * pnl / p.total, 2) : 0;
   const result = spot => value(spot) * wanted - basis;
   const high = Math.max(...[0, ...ks].map(k => result(k)));
   const lows = p ? round(p.lock + p.paid) : risk;
@@ -145,7 +157,8 @@ export const OptionsLesson = () => {
   const lots = n => round(Math.floor(n / step + 1e-8) * step, 6);
   const piece = p ? (percent === 100 ? p.size : lots(p.size * percent / 100)) : 0;
   // The close button truncates a share of the mark. The actual fill may differ.
-  const estimate = refreshed && percent === 100 ? 5.68 : Math.trunc((worth + Math.sign(worth)*1e-9) * percent) / 100;
+  const estimate = capture && percent === capture.share ? capture.estimate :
+    Math.trunc((worth + Math.sign(worth) * 1e-9) * percent) / 100;
   const feeLabel = credit ? "Received" : "Paid";
   const tip = message => change({ note: message });
   const switchStrategy = next => {
@@ -197,7 +210,7 @@ export const OptionsLesson = () => {
   const moveTo = move => {
     const spot = Math.round(base + (eth ? 15 : 260) + move * grid);
     const mark = round(p.size * markRate(move, spot));
-    const performance = round(100 * (mark - p.paid + p.realized) / p.total, 2);
+    const performance = snapshot(move)?.pct ?? round(100 * (mark - p.paid + p.realized) / p.total, 2);
     const hit = ["tp","sl"].find(key => checkLevel(key, p[key], mark, performance));
     if (hit) return closePart(p.size, mark, spot, hit === "tp" ? "Take profit" : "Stop loss", move);
     change({ move, note: "New practice quote at " + coin + " " + dollars(spot) + ". Your entry cost stays the same." });
@@ -277,7 +290,7 @@ export const OptionsLesson = () => {
     }
     if (s.prompt === "share" || s.prompt === "fraction") {
       if (!/^\d{1,3}%?$/.test(raw) || !num || num > 100) return fail("Choose a whole number from 1 to 100.");
-      return done(s.prompt === "share" ? { percent: num } : { share: num, sum: round(balance * num / 100) });
+      return done(s.prompt === "share" ? { percent: num, sized: true } : { share: num, sum: round(balance * num / 100) });
     }
     if (!/^(?:\d{1,7}|\d{0,7}\.\d{1,6})$/.test(raw) || num <= 0) return fail("Enter a positive number using a decimal point if needed.");
     if (s.prompt === "strike") {
@@ -293,7 +306,7 @@ export const OptionsLesson = () => {
     if (round(num) !== num) return fail("Use no more than two decimal places for dollars.");
     if (s.prompt === "proceeds") {
       if (num > worth) return fail("The whole position is worth " + cash(worth) + ". Enter that amount or less.");
-      return done({ percent: Math.min(100, Math.max(1, Math.round(100 * num / worth))), note: "Check the rounded percentage on the sell button." });
+      return done({ sized: true, percent: Math.min(100, Math.max(1, Math.round(100 * num / worth))), note: "Check the rounded percentage on the sell button." });
     }
     if (s.prompt === "sum") {
       if (num > balance) return fail("Available amount " + cash(balance) + ". Enter less or change the transfer direction.");
@@ -492,7 +505,7 @@ export const OptionsLesson = () => {
   </div>;
   const closeControls = p && <>
     <div className="ot-row">
-      {[25,50,75,100].map(n => button(n + "%", () => change({ percent: n }), n === percent))}
+      {[25,50,75,100].map(n => button(n + "%", () => change({ percent: n, sized: true }), n === percent))}
     </div>
     <div className="ot-row">
       {button("x%", () => ask("share"))}
