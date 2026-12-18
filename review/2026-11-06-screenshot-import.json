@@ -301,6 +301,33 @@
       ],
       "width": 538,
       "height": 469
+    },
+    {
+      "filename": "withdraw_address_add_2026_11.png",
+      "sha256": "59b7b40fc950ea3fff2b766ad966f557a74fd95b111b85cc27a35913a8693873",
+      "routes": [
+        "funds/withdraw"
+      ],
+      "width": 495,
+      "height": 315
+    },
+    {
+      "filename": "withdraw_address_book_2026_11.png",
+      "sha256": "0331253e4be50b0bfb62e27dc0fec458f7743ba3d06e71b27d6fd25557452a3e",
+      "routes": [
+        "funds/withdraw"
+      ],
+      "width": 495,
+      "height": 265
+    },
+    {
+      "filename": "withdraw_saved_destination_2026_11.png",
+      "sha256": "139b4ae9e1e2336b20cd4a179866a5a40af3e0346078e89d593eabe5595cd5cf",
+      "routes": [
+        "funds/withdraw"
+      ],
+      "width": 520,
+      "height": 615
     }
   ]
 }
