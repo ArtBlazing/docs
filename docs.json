@@ -96,10 +96,11 @@
             "group": "Options",
             "pages": [
               "features/options",
-              "features/options-strategies",
               "features/options-trading",
               "features/options-positions",
-              "features/options-balance"
+              "features/options-balance",
+              "features/options-strategies",
+              "features/options-binance"
             ]
           },
           {

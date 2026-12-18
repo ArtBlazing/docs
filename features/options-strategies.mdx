@@ -13,11 +13,15 @@ Each **leg** is one option you buy or sell. The **strike** is the price where it
 
 A **debit** means you pay to open. A **credit** means you receive a premium and lock cash to cover potential losses. For either, the **breakeven** is where the combined result, including that payment or credit, reaches zero.
 
-<div className="cove-guide-figure">
-  <Frame caption="Long Butterfly on BTC. Read the selected prices from top to bottom.">
-    <img src="/assets/guide-screenshots/options-legs.png" alt="Buy the $40,000 call, sell twice as many $45,000 calls and buy the $50,000 call." width={475} height={225} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+### Example of three strike rows
+
+On a BTC **Long Butterfly**, the highlighted price under each label tells you which call you buy or sell.
+
+| Telegram row | Selected strike | For one strategy unit |
+|---|---:|---|
+| **Buy call** | \$40,000 | Buy one lower call |
+| **Sell call ×2** | \$45,000 | Sell two middle calls |
+| **Buy call** | \$50,000 | Buy one higher call |
 
 Here **Sell call ×2** means two middle calls for every call bought on each side. All four contracts have the same expiry. At \$45,000 the lower call pays \$5,000 per BTC and the other legs pay zero. At \$50,000 the lower call pays \$10,000, which the two sold calls absorb. You still have to account for the opening debit.
 

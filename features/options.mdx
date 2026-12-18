@@ -1,52 +1,64 @@
 ---
-title: "BTC and ETH options"
-sidebarTitle: "Options overview"
-description: "Preview an options trade in Telegram and see how the settlement price changes your profit or loss."
-icon: "chart-area"
+title: "Your first option in Cove"
+sidebarTitle: "Start here"
+description: "Buy an ETH call with sample funds and see how much you could lose."
+icon: "graduation-cap"
 ---
 
+import { OptionsLesson } from "/snippets/options-lesson.jsx";
 import { OptionsPayoff } from "/snippets/options-payoff.jsx";
 
-Send `/options` to [Cove in Telegram](https://t.me/cove_trading_bot). Pick **BTC** or **ETH**, then choose what you expect the price to do. You can [preview a strategy](/features/options-trading) before [adding USDC](/features/options-balance#add-usdc). Find existing trades under [Positions → Options](/features/options-positions).
+## Try your first trade
 
-<Warning>**Open** can place a real trade immediately using your Options balance on Derive. You can lose the full amount shown as **Max loss**. Options are unavailable in Paper mode.</Warning>
+Follow the highlighted buttons. **This lesson never sends an order.** For the live controls, see [Cove in Telegram](/features/options-trading) or the separate [Binance walkthrough](/features/options-binance).
+
+<OptionsLesson />
+
+## Why a rise can still lose money
+
+The example uses a call on **1 ETH**. The **strike** is \$2,500. That's where the payout starts. The **premium** is the \$100 you paid. You need to recover it before you make a profit.
+
+| ETH at expiry | You receive | After the \$100 cost |
+|---|---:|---:|
+| \$2,450 | \$0 | **−\$100** |
+| \$2,550 | \$50 | **−\$50** |
+| \$2,600 | \$100 | **\$0** |
+| \$2,700 | \$200 | **+\$100** |
+
+The **breakeven** is \$2,600. For a call on 1 ETH, add the \$100 cost to the \$2,500 strike. If ETH only reaches \$2,550, the call pays \$50 and you are still \$50 short.
+
+<Note>**Expiry** is when the option ends. Before then, you can try to sell it at a live quote. At expiry, Derive settles in USDC using an average price. [See the exact cutoff and settlement window](/features/options-positions#what-happens-at-expiry).</Note>
+
+## Open it in Telegram
+
+Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **ETH → Bullish → Long Call**. Check **Expiry**, **Buy call**, and **In USD**. Use the date and prices available to you. The real quote will differ from this lesson.
+
+<Warning>**Open** in Telegram can place a real trade with one tap. The practice example above runs only on this page. Cove Options use real USDC on Derive and are unavailable in Paper mode.</Warning>
+
+<CardGroup cols={2}>
+  <Card title="Follow the live buttons" icon="list-ol" href="/features/options-trading">From the first deposit to the fill receipt, step by step.</Card>
+  <Card title="Manage the trade" icon="chart-line" href="/features/options-positions">Close part or all, set TP/SL or wait for settlement.</Card>
+</CardGroup>
 
 ## Try a payoff chart
 
-A **call** pays out above its strike price. A **put** pays out below it. In this **Long Call** example, you pay \$100 for a call on 1 ETH with a \$2,500 strike. At \$2,700 it pays \$200, leaving \$100 profit.
-
-Move the slider to **\$2,550**. You still get a payout, but now you lose \$50. Tap a **breakeven** to find zero profit, or change the view and strategy to compare all 14 examples at the same ETH price.
+Move the slider to change the price at expiry. Tap a **breakeven** to see a zero result. For a falling market choose **Bearish → Long Put**. A put pays out below the strike. You still need to cover the premium.
 
 <OptionsPayoff />
 
-Each example uses a fixed opening price for one strategy unit on 1 ETH. The result includes the opening payment or credit. The chart shows part of the price range, while **Max loss** and **Max profit** cover every possible settlement price. These examples use no live quotes or wallet connection.
+The horizontal axis is ETH's settlement price. The vertical axis is profit or loss after the opening cost or credit. The chart shows part of the price range. **Max loss** includes outcomes beyond the edge of the chart. All 14 examples use fixed prices and one strategy unit on 1 ETH.
 
 ## Choose a view in Telegram
 
-<div className="cove-guide-figure">
-  <Frame caption="Choose the asset first. The five buttons below it open the strategies for each view.">
-    <img src="/assets/guide-screenshots/options-views.png" alt="Telegram Options menu with BTC selected, ETH beside it and five market views below." width={403} height={224} className="cove-guide-screenshot" />
-  </Frame>
-</div>
-
-| If you expect… | Choose | First strategy |
+| What you expect | Tap | First strategy |
 |---|---|---|
 | A rise | **Bullish** | Long Call |
 | A fall | **Bearish** | Long Put |
 | A large move in either direction | **Volatile** | Long Straddle |
 | A finish near a price or within a range | **Neutral** | Long Butterfly |
-| A finish above a put strike, with cash set aside for downside | **Yield** | Sell Puts |
+| A finish above a put strike | **Yield** | Sell Puts |
 
-**Yield** involves selling a put. The up-front credit is the most you can earn. A steep drop can cost far more. The [strategy guide](/features/options-strategies#yield) shows the downside in dollars.
-
-## Next steps
-
-<CardGroup cols={2}>
-  <Card title="Compare strategies" icon="layer-group" href="/features/options-strategies">Read the strikes and compare profit zones across all five views.</Card>
-  <Card title="Preview and open" icon="sliders" href="/features/options-trading">Follow a BTC Long Call from the first tap to the fill receipt.</Card>
-  <Card title="Manage a position" icon="chart-line" href="/features/options-positions">Add, close part, set TP/SL or hold through settlement.</Card>
-  <Card title="Balance and fees" icon="wallet" href="/features/options-balance">Choose your wallet, transfer USDC and check what stays locked.</Card>
-</CardGroup>
+**Yield** involves selling a put and locking cash. A steep drop can cost far more than the credit you receive. [Compare all 14 strategies](/features/options-strategies) or [check the funding and fee rules](/features/options-balance).
 
 ## If Options is missing
 
