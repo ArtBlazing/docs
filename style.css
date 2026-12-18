@@ -1056,3 +1056,104 @@ img.cove-guide-shot, img.cove-guide-wide {
   .ol-top, .ol-bottom { font-size: 13px; gap: 5px; }
   .ol-guide strong { font-size: 20px; }
 }
+
+/* Telegram screenshots in the Options walkthrough. Keep the image and its
+   annotations on the same coordinate system at every zoom level. */
+.os-frame {
+  width: 100%;
+  margin: 18px auto 28px;
+  color: #f3f8ff;
+  font: 500 14px/1.45 Inter, system-ui, sans-serif;
+  text-align: left;
+}
+.os-frame button { font: inherit; color: inherit; cursor: pointer; }
+.os-frame button:focus-visible, .os-scroll:focus-visible { outline: 3px solid #429bff; outline-offset: 3px; }
+.os-frame .os-expand {
+  display: block;
+  width: 100%;
+  padding: clamp(8px, 2vw, 15px) clamp(8px, 2vw, 15px) 0;
+  text-align: left;
+  background: #0e1722;
+  border: 1px solid #28384a;
+  border-radius: 16px;
+  cursor: zoom-in;
+  box-shadow: 0 4px 14px #06183212;
+}
+.os-expand:hover { border-color: #599ad7; }
+.os-image { display: block; position: relative; width: 100%; }
+.os-image img, #content .os-image img {
+  display: block;
+  width: 100% !important;
+  height: auto !important;
+  border-radius: 7px !important;
+  border: none !important;
+  margin: 0 !important;
+  pointer-events: none;
+}
+.os-image svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.os-footer, .os-labels, .os-label, .os-zoom, .os-tools {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.os-footer, .os-tools { justify-content: space-between; gap: 9px; }
+.os-footer { padding: 11px 3px 12px; }
+.os-labels { flex-wrap: wrap; gap: 6px 16px; }
+.os-label { color: #f2f7ff; font-weight: 580; }
+.os-label b {
+  display: inline-grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 760;
+  color: #081725;
+  border-radius: 50%;
+  width: 21px;
+  height: 21px;
+  background: #ffd34d;
+}
+.os-label b.os-read { background: #66dcff; }
+.os-zoom { font-size: 13px; white-space: nowrap; color: #99cfff; }
+.os-expand:hover .os-zoom { color: white; }
+.os-dialog {
+  width: min(94vw, 860px);
+  max-width: 100%;
+  max-height: 94dvh;
+  background: #0e1722;
+  color: #fff;
+  border-radius: 16px;
+  border: 1px solid #30445e;
+  padding: 0;
+  overflow: hidden;
+  margin: auto;
+  inset: 0;
+}
+.os-dialog[open] { display: flex; flex-direction: column; }
+.os-dialog::backdrop { background: #020910d9; }
+.os-tools, .os-dialog .os-footer { flex: none; padding: 12px; }
+.os-tools button { background: #233347; padding: 10px 15px; border-radius: 10px; min-height: 44px; }
+.os-tools button:hover { background: #354960; }
+.os-dialog .os-jump {
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 10px 6px;
+  gap: 5px;
+}
+.os-dialog .os-label {
+  min-height: 44px;
+  border: 1px solid #3c526a;
+  border-radius: 9px;
+  padding: 5px 9px;
+  background: #172534;
+}
+.os-dialog .os-label[aria-pressed=true], .os-dialog .os-label:hover {
+  border-color: #9acaf9;
+  background: #28415c;
+}
+.os-scroll { overflow: auto; overscroll-behavior: contain; margin: 0 10px; }
+html:has(.os-dialog[open]) { overflow: hidden; }
+@media (max-width: 480px) {
+  .os-frame { font-size: 13px; }
+  .os-labels { gap: 6px 10px; }
+  .os-zoom { gap: 4px; font-size: 12px; }
+  .os-dialog { width: calc(100vw - 12px); }
+}

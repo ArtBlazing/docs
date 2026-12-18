@@ -1,131 +1,178 @@
 ---
-title: "How to buy a call in Telegram"
+title: "How to open an option in the Cove bot"
 sidebarTitle: "Open an option"
-description: "Follow one ETH trade from an empty Options balance to an open position. Check each screen before you move on."
+description: "See how a 5 USDC budget turned into a call on 0.15 ETH for 4.50 USDC."
 icon: "list-ol"
 ---
 
+import { OptionsScreen } from "/snippets/options-screen.jsx";
 import { OptionsTicket } from "/snippets/options-ticket.jsx";
 
-This walkthrough uses **ETH at \$2,450**, a **\$2,500 call** expiring in seven days and a **\$100 budget**. Prices and dates are examples. If you want to try the buttons without spending money, [practice the whole trade here](/features/options#try-your-first-trade).
+We used real funds in Cove Staging. [Practice without spending money](/features/options#try-your-first-trade) or follow along below. **Tap any screenshot to zoom in.** Yellow marks show where to tap. Blue marks show what to check.
 
-## 1. Find the right market
+## 1. Open Options in Telegram
 
-Open [Cove in Telegram](https://t.me/cove_trading_bot) in a private chat. Check your profile in `/start` and send `/options`. You can preview a trade with an empty Options balance.
+Open [Cove in Telegram](https://t.me/cove_trading_bot). Check your profile in `/start`, then send this command in the private chat.
 
-1. Tap **ETH** in the top row. Check that ETH is highlighted.
-2. Tap **Bullish**. This tells Cove you expect the asset to rise.
-3. Look at the name beside **Refresh**. If it says **Long Call**, you are in the right place. Otherwise tap the name and select **Long Call**.
+```text
+/options
+```
 
-A **Long Call** buys the right to a payout above a chosen price at expiry. You pay for the option up front. The most you can lose on this call is what you pay.
+<OptionsScreen name="command" />
 
-<Accordion title="I can't find the Options button">
-  Check that you are in a real profile, then look under `/settings` → **Options**. If you see **Turn on Options**, tap it to enable the feature for this profile. Access also depends on your account and [Derive eligibility](https://www.derive.xyz/terms-of-use#eligibility).
+Look for **Options balance** below the five market directions. **Free** is what you can spend. You can preview a call even if this number is zero.
+
+<Accordion title="I can't find Options">
+  In a real profile, go to `/settings` → **Options**. If you see **Turn on Options**, tap it. Paper mode does not support options. Access also depends on your account and [Derive eligibility](https://www.derive.xyz/terms-of-use#eligibility).
 </Accordion>
 
-## 2. Choose when the call ends
+## 2. Choose ETH and Bullish
 
-Find **Expiry** below the strategy name. Suppose today is 18 December. Tap **25 Dec** for a week. Check the date and **08:00 UTC** in the text above the buttons.
+Tap **ETH** in the top row, even if BTC is selected when you arrive. Wait for the heading to say **ETH**. Then tap **Bullish** to see strategies for a price rise.
 
-If your date is missing, tap **Custom** directly under the expiry dates. Send `7d` for a week or a date such as `25 Dec`. Cove picks the nearest listed expiry, with at least 12 hours left. Use the date it shows you.
+<OptionsScreen name="market" />
 
-## 3. Choose the price where the payout starts
+## 3. Pick the date and strike
 
-Find **Buy call** below the dates. Tap **\$2,500** in this example. This is the **strike**. You still choose how much to spend in the next row.
+Check the button beside **Refresh**. If it shows a different strategy, tap it and choose **Long Call**. Under **Expiry**, choose when the call ends. We chose **25 Dec (7d)** on 18 December. Use the dates available to you.
 
-- ETH ends at **\$2,500 or below**. The call pays nothing.
-- ETH ends at **\$2,700**. The difference is \$200 for each ETH of exposure, before subtracting the cost.
+<OptionsScreen name="expiry" />
 
-Use the **Custom** button under **Buy call** for another strike. Check which listed price Cove selects. **Reset strikes** returns to the automatic choice. Changing the date can leave a manual strike without a quote.
+ETH was trading near \$1,425. We chose **\$1,500** under **Buy call**. This is the **strike**. The call pays out if ETH finishes above this price at expiry. At or below it, you lose the entire cost of the call.
 
-## 4. Set the most you want to spend
+<OptionsScreen name="strike" />
 
-Check that the amount row reads **In USD**. If it reads **In ETH**, tap it once. Select **\$100** or tap **$x** and send `100`.
+<Accordion title="My date or strike is missing">
+  Use **Custom** under **Expiry** to send `7d` or a date such as `25 Dec`. Cove picks the nearest listed expiry with at least 12 hours left. Check the date and time it returns.
 
-Try the three budgets below. For this example the all-in cost is fixed at \$100 per ETH of exposure. Doubling the budget doubles both the size and the potential loss. The breakeven stays the same.
+  For a different strike, use **Custom** next to the prices. Check the selected strike again if you change the date. If there is no quote, **Reset strikes** returns to the automatic choice.
+</Accordion>
 
-<OptionsTicket />
+## 4. Set your budget
 
-The live panel rounds to a tradable size. **Read both numbers on Open.** A \$100 budget does not guarantee a size of 1 ETH.
+Look for **In USD**. If it says **In ETH**, tap that row once to switch. Tap **\$x** at the bottom right of the amount buttons to enter your own budget.
+
+<OptionsScreen name="budget" />
+
+For a **\$5 budget**, type `5` and tap the send arrow when Cove asks for an amount. The number in the prompt is just an example. Sending `5` updates the preview. It does not place the order.
+
+<OptionsScreen name="send" />
 
 <AccordionGroup>
-  <Accordion title="How do I specify the exact size instead?">
-    Tap **In USD** to switch to **In ETH**. Choose a size or tap **x ETH** and enter it. If a custom size is already selected, tap that value. If the required cost rises above the displayed ceiling, Cove refuses the order. The same controls read **In BTC** and **x BTC** for Bitcoin.
+  <Accordion title="I want a specific amount of ETH exposure">
+    Tap **In USD** to switch to **In ETH**. Choose a size or tap **x ETH** and enter it. If a custom size is already selected, tap that value. Cove refuses the order if its cost would exceed the displayed ceiling. For Bitcoin, the same controls read **In BTC** and **x BTC**.
   </Accordion>
   <Accordion title="What does Max use?">
-    **Max** uses the free Options balance with a small reserve. Cove checks again at submission and cannot exceed the displayed ceiling. Use a preset or **$x** for a smaller budget.
+    **Max** uses the free Options balance with a small reserve. Cove checks again when you submit. Use a preset or **\$x** to limit the amount.
   </Accordion>
-  <Accordion title="Why does it say Select an amount or Select a size?">
-    Your input is outside the current limits. The preview can show the nearest limit. Enter a value in the displayed range, then check the action button again.
+  <Accordion title="The button says Select an amount or Select a size">
+    Check the displayed limits and choose a value inside the range. Cove can show a preview at the nearest limit while it waits for a valid amount.
   </Accordion>
 </AccordionGroup>
 
-## 5. Add USDC if the balance is empty
+## 5. Check whether you need USDC
 
-**If you already see Open Long Call**, go to step 6. If the button reads **Transfer to Options** or names an amount, it opens a transfer form. A deposit alone will never buy the option.
+**Already see a green Open Long Call button?** [Skip to the quote](#6-check-the-quote). If you see **Transfer to Options**, try a smaller budget with **\$x** or add funds. A deposit moves USDC into Options without buying anything.
 
-1. Tap **Transfer to Options**. If prompted, choose the wallet with your on-chain USDC. The first deposit designates that wallet for this profile.
-2. Check the title **Transfer to Options** and the wallet name. Suppose your on-chain balance is \$250. Tap **$x** and send `150` for this example. You only need enough free USDC for the displayed order. The transfer amount here is illustrative.
-3. Read the eligibility notice and [Derive terms](https://www.derive.xyz/terms-of-use#eligibility). Only proceed if eligible. **Confirm and add** starts the real transfer.
-4. Wait for the credit message. Check the **free** amount in Options. Return to the preview and tap **Refresh**, or reopen `/options` and repeat steps 1–4. Check the new price.
+<OptionsScreen name="deposit" />
 
-If the balance has yet to update, check the [transfer receipt](/features/options-balance#add-usdc) before repeating the transfer.
+<Accordion title="How to add USDC and get back to this trade">
+  1. Tap **Transfer to Options**. If prompted, select the wallet with your on-chain USDC. Your first deposit designates that wallet for this profile.
+  2. Verify **To Options**. Tap **\$X**, then send the amount to deposit. The minimum here is **\$10**, even for a \$5 trade.
 
-## 6. Check the three numbers that decide the trade
+  <OptionsScreen name="transfer" />
 
-For the \$100 example, your preview should tell you three things.
+  3. Check the amount and wallet. On your first deposit, read the [Derive terms](https://www.derive.xyz/terms-of-use#eligibility) and proceed only if eligible. **Confirm and add** starts the real transfer. On later deposits the button shows **Transfer** and the amount.
+  4. Wait for the green check and **is in your Options balance**. The receipt below confirms a deposit. No option has been bought yet.
 
-| Check | What the example means |
-|---|---|
-| **Size · 1 ETH** | Each \$1 above the strike at expiry adds \$1 to the payout. You hold an option on ETH. |
-| **Max loss · \$100** | The whole payment is at risk. A finish at or below \$2,500 loses it all. |
-| **Breakeven · \$2,600** | The first \$100 above the strike recovers your cost. Profit starts above \$2,600. |
+  <OptionsScreen name="credited" />
 
-The blue dot on the chart shows the expiry result if ETH finished at today's price. The white circle is where profit reaches zero. To estimate a sale **before** expiry, use **Worth** on the position.
-
-<Accordion title="What does the leverage number mean?">
-  A figure such as **~13× leverage** estimates how sensitive the option's value is to small moves in the asset right now. It changes with price and time. The call's maximum loss stays limited to its cost.
-
-  A multiple next to **Max profit** on a capped strategy describes total payout relative to risk. If you risk \$100 and the maximum profit is \$150, the largest payout is \$250, or **2.5×**.
+  Tap **Trade Options** or reopen `/options`. Reselect your trade if needed and check the new quote. If the credit hasn't arrived, [check the transfer status](/features/options-balance#add-usdc) before repeating it.
 </Accordion>
 
-## 7. Submit once and check for a fill
+## 6. Check the quote
 
-<Warning>**Open Long Call · 1 ETH · \$100** is an example of a real order button. Tapping Open in Telegram can spend funds immediately. Stop here if you only wanted a preview.</Warning>
+Scroll up to the chart above the buttons. Verify **ETH · Long Call**, **\$1,500 call** and **25 Dec, 08:00 UTC**. Then read the exact figures below the graph.
 
-If you decide to proceed, check the profile, ETH, expiry, strike, size and cost again. Tap **Open Long Call** once. If Cove asks for an additional large-trade confirmation, review the amount and choose **Confirm** with the strategy name or **Cancel**.
+<OptionsScreen name="preview" />
 
-Cove requests a fresh quote for the exact strikes. The receipt tells you what happened.
+1. **Breakeven · about \$1,530** is where the payout covers the cost at expiry. The white circle marks that point. The blue dot shows the result if ETH finished at today's price.
+2. **Max loss · \$4.79** is the most this order can cost. Cove rounds the size to fit your budget. The chart rounds to whole dollars, so it shows \$5.
 
-<Tabs>
-  <Tab title="Opened">
-    **Opened ETH Long Call** confirms a fill. In our example the receipt says **Spent \$100** and **Position · calls on 1 ETH**. If \$150 was free before the fill, \$50 remains free. Tap **View position** or go to `/positions` → **Options**.
-  </Tab>
-  <Tab title="Confirming">
-    Wait for the same message to update. If Cove says the outcome is unknown, use **Try again** on that message when offered. Check the balance and `/positions` before creating another order.
-  </Tab>
-  <Tab title="No fill">
-    The trade failed to execute. Check the latest quote and size. If nobody quotes this strike, try **Reset strikes** or another date. Cove will never silently switch a selected strike.
-  </Tab>
-</Tabs>
+<Accordion title="Why does the preview say about 15× leverage?">
+  This estimates how sensitive the call's value is to small moves in ETH right now. It changes with price and time. You can lose the cost of the call even if ETH rises a little.
 
-## 8. Close early or let it settle
+  On a capped strategy, a multiple beside **Max profit** describes total payout relative to risk. A \$100 risk and \$150 maximum profit give a largest payout of \$250, or **2.5×**.
+</Accordion>
+
+## 7. Open once and read the receipt
+
+<Warning>**Open Long Call** can spend real USDC in one tap. For a preview only, stop here. The plain **Close** at bottom right dismisses the panel.</Warning>
+
+Read the green button from left to right. **Long Call** is the strategy, **0.16 ETH** is the estimated size and **\$4.79** is the spending limit. If these details match your intent, tap **Open Long Call** once.
+
+<OptionsScreen name="open" />
+
+If a large-trade confirmation appears, review it before choosing **Confirm** or **Cancel**. While you see **Executing transaction…**, wait. Look for **Opened ETH Long Call** with a green check.
+
+<OptionsScreen name="receipt" />
+
+**Read Spent and Position on the receipt.** When you enter a USD budget, Cove recalculates how much fits at the new quote.
+
+- **Preview** showed 0.16 ETH for up to \$4.79.
+- **Opened** confirms 0.15 ETH for **\$4.50**.
+
+The \$29.97 per contract is a unit price. **Spent** is the total, including trading fees. Your call covers 0.15 ETH. Any payout arrives in USDC.
+
+<Accordion title="Why does the receipt say profit starts above $1,530?">
+  Divide the \$4.50 cost by 0.15 ETH. You need \$30 per ETH above the \$1,500 strike to recover your cost. That gives a breakeven of about **\$1,530**. If ETH settles at \$1,520, the call pays out but you still lose money.
+</Accordion>
+
+<Accordion title="I don't see Opened">
+  **Confirming or outcome unknown.** Check `/positions` → **Options** and your free balance. Use **Try again** on the status message if offered. Avoid submitting another order while the result is unclear.
+
+  **No fill.** The order did not execute. Check the latest price and size. If nobody quotes that strike, try **Reset strikes** or choose another date, then review the new terms.
+</Accordion>
+
+## 8. Find the position and read your PnL
+
+Tap **View position** on the receipt or scroll to the card just below it. To find it later, send `/positions`, tap **Options**, then tap the blue **ETH** link on the row with your strike and date.
+
+<OptionsScreen name="positions" />
+
+On the position card, compare **Paid** with **Worth**. At the moment shown below, we had paid **\$4.50** and the call was worth **\$3.72**. The difference was **−\$0.78**. This was an estimated loss while the position was open.
+
+<OptionsScreen name="details" />
+
+**Worth** changes as the market moves. The list and the detail screen were captured at different times. **Refresh** updates the estimate. A sale can return a different amount. [Learn how to read your positions](/features/options-positions).
+
+## 9. Sell early or wait for expiry
 
 <Tabs>
   <Tab title="Sell before expiry">
-    Suppose the position is now **Worth \$140**. Check the mode reads **Closing**. If it says **Adding**, tap it to switch. Choose **100%** and review the red **Close 100%** button. If the sale returns \$140 after costs, you made **\$40**. Check **Closed** on the receipt.
+    Check that the mode says **Closing**. If it says **Adding**, tap it once. Select **100%** for the whole position or a smaller percentage for part of it.
 
-    The plain **Close** in the footer dismisses the panel. Your position stays open.
+    <OptionsScreen name="closing" />
+
+    - **100%** selects the size. Here the estimated proceeds were **\$3.75**.
+    - The red **Close 100%** submits a real sale. Wait for **Closed** and check **Received**. We stopped at the preview.
+    - The plain **Close** at the bottom only hides the panel. Your position stays open.
+
+    To plan an automatic exit, see [how to set take profit or stop loss](/features/options-positions#set-take-profit-and-stop-loss).
   </Tab>
   <Tab title="Hold to expiry">
-    If ETH settles at **\$2,700**, the call pays \$200. Subtract the \$100 spent and you make **\$100**. If ETH settles at **\$2,550**, it pays only \$50 and you lose **\$50**.
+    This trade settles automatically in USDC. Cove stops trading this expiry at **07:45 UTC**. At **08:00 UTC**, [Derive uses the time-weighted average price over the previous 30 minutes](https://docs.derive.xyz/settlement). Any payout goes to your Options balance.
 
-    Cove stops trading this expiry in the final 15 minutes. [Derive settles automatically](https://docs.derive.xyz/settlement) at 08:00 UTC using its 30-minute average. Proceeds stay in your Options balance.
+    With the rounded numbers on the receipt, a finish at **\$1,520** pays **\$3**. That is \$20 above the strike times 0.15 ETH. After the \$4.50 cost, you still lose **\$1.50**. Try another price below.
+
+    <OptionsTicket />
   </Tab>
 </Tabs>
 
-For a partial exit, select **50%** instead. The [position guide](/features/options-positions#close-or-add) shows how to check the remaining size, set TP/SL and read realized PnL.
-
 ## Share a preview
 
-**Share** prepares a strategy card with your referral link. The recipient reviews a fresh quote and selects their own amount. The link never trades. To show an actual result, use [Generate PnL](/features/options-positions#share-a-result).
+Tap **Share** below **Customize** on the trade preview. Cove prepares a strategy card with your referral link. The recipient reviews a fresh quote and chooses their own amount. Opening the link cannot place a trade.
+
+<OptionsScreen name="share" />
+
+For a result from a position you actually opened, use [Generate PnL](/features/options-positions#share-a-result).

@@ -5,9 +5,19 @@ description: "Read live PnL, close part of a trade, set automatic exits and foll
 icon: "chart-line"
 ---
 
-Open `/positions` → **Options** in the profile you used to trade. Tap a position's title or **View position** on its receipt. To see just the positions with active take-profit or stop-loss orders, open `/orders` → **Options**.
+import { OptionsScreen } from "/snippets/options-screen.jsx";
+
+Open `/positions` → **Options** in the profile you used to trade. Match the strategy, strike and date, then tap the blue asset name. For the [call we opened in the walkthrough](/features/options-trading#7-open-once-and-read-the-receipt), that's **ETH** next to **Long Call \$1,500 · 25 Dec**.
+
+<OptionsScreen name="positions" />
+
+You can also tap **View position** on the receipt. To see just the positions with active take-profit or stop-loss orders, open `/orders` → **Options**.
 
 ## Read the position
+
+In this snapshot there is **one open call**. Its estimated value is **\$3.77**. Subtract the **\$4.50** paid and you get **−\$0.73**. The **\$1,427** on the right is the price of ETH.
+
+<OptionsScreen name="portfolio" />
 
 Use **Asset** to filter by BTC or ETH. Choose **All** to clear the filter. **Sort** lets you compare PnL percentages, worth or time left. Choose **Ends soonest** to check which positions are near the trading cutoff.
 
@@ -28,6 +38,8 @@ Use **Asset** to filter by BTC or ETH. Choose **All** to clear the filter. **Sor
 
 <Tabs>
   <Tab title="Close part or all">
+    <OptionsScreen name="closing" />
+
     1. Check that the mode reads **Closing**. If it reads **Adding**, tap it to switch.
     2. Choose **25%**, **50%**, **75%**, **100%** or **x%**. To exit completely, select **100%**. If **$x** appears, Cove converts the dollar value into a share of the position. Check the resulting percentage.
     3. Tap the red **Close** button with the intended percentage. Cove requests a quote for that share of every leg together. An amount marked **~** is an estimate.
@@ -47,7 +59,10 @@ A close receipt reports PnL for **the part just closed**. For example, you paid 
 
 **TP/SL tracks the option position itself.** Entering \$120 refers to the position's value or close cost. BTC or ETH reaching a particular price does not trigger the exit.
 
-1. In the position, tap **TP/SL**. Choose **Take profit** or **Stop loss**.
+1. In the position, tap **TP/SL**. Choose **Take profit** or **Stop loss**. In the example below, both are still **Off**.
+
+<OptionsScreen name="triggers" />
+
 2. Select a percentage preset or tap **custom**. Include the percent sign for `+40%` or `-30%`. A bare `120` means `$120`.
 3. Set the other side if needed. Review the button naming the changes and tap it to save. To cancel one side later, select **Off** on that tab and confirm removal.
 4. Check `/orders` → **Options**. One position can have one TP and one SL. Tap its row to edit them.

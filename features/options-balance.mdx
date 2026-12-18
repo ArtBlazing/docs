@@ -5,15 +5,24 @@ description: "Move USDC to and from Options, check locked cash, understand fees 
 icon: "wallet"
 ---
 
+import { OptionsScreen } from "/snippets/options-screen.jsx";
+
 Options use a separate USDC balance on **Derive**. Each real [profile](/essentials/profiles) trades options from one designated Cove wallet. A transfer moves funds between that wallet's on-chain balance and its Options balance. Closing a position leaves the proceeds in Options.
 
 ## Add USDC
 
 1. Open `/options` and tap **Transfer** next to the balance or **Add funds to start**. You can also use `/transfer` → **To Options balance**.
 2. If the profile has several eligible wallets and none is designated, choose the wallet to use. Check its **On-chain** amount. **Top up** lets you move funds from another wallet first.
-3. Check that the title reads **Transfer to Options**. Pick a percentage or enter a value with **x%** or **$x**. **100%** uses the wallet's spendable balance when the transfer runs. The amount credited can be lower after transfer costs.
+3. Check that the title reads **Transfer to Options**. Pick a percentage or enter a value with **X%** or **\$X**. **100%** uses the wallet's spendable balance when the transfer runs. The amount credited can be lower after transfer costs.
+
+<OptionsScreen name="transfer" />
+
 4. On your first deposit, review [Derive's eligibility requirements and terms](https://www.derive.xyz/terms-of-use#eligibility). Only proceed if eligible. **Confirm and add** sets up Options for that wallet and starts the transfer. Later deposits use **Transfer** with the amount and destination.
 5. Wait for the message confirming that USDC is in your Options balance. Cove routes the wallet's Solana USDC through Ethereum to Derive. The estimate is **about 2 minutes**.
+
+<OptionsScreen name="credited" />
+
+The green check above confirms a deposit. Tap **Trade Options** to [choose and review an option](/features/options-trading). You still need to submit an order to open a position.
 
 Use the form's **Smallest deposit**. The minimum starts at \$10 and can rise with the venue minimum. Cove caps a single deposit at \$100,000. Use the transfer flow so the funds reach the right account.
 
