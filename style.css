@@ -1287,6 +1287,10 @@ html:has(.os-dialog[open]) { overflow: hidden; }
 .ot-stats { display: grid; grid-template-columns: 1fr 1.38fr 1fr; gap: 5px; }
 .ot-stats > div { background: #1b1b1e; color: #c2c9d4; text-transform: uppercase; font-size: 12px; letter-spacing: .045em; border: 1px solid #2b2b30; border-radius: 12px; padding: 8px 10px; }
 .ot-stats b { display: block; text-transform: none; font-size: clamp(15px,3.55cqw,21px); letter-spacing: -.02em; line-height: 1.25; color: white; margin-top: 3px; overflow-wrap: anywhere; }
+/* Keep fractional strikes and breakevens on one line on narrow screens. */
+.ot-stats > div:nth-child(2) b { overflow-wrap: normal; word-break: normal; }
+.ot-chat[data-screen="expiry"] > .ot-row { flex-wrap: wrap; }
+.ot-chat[data-screen="expiry"] > .ot-row .ot-key { flex-basis: max-content; }
 .ot-graph { height: clamp(82px,18cqw,110px); position: relative; margin: 12px 0 6px; }
 .ot-graph svg { display: block; position: absolute; width: 100%; height: 100%; inset: 0; }
 .ot-graph span { position: absolute; border-radius: 50%; width: 10px; height: 10px; transform: translate(-50%,-50%); background: #15151c; border: 2px solid white; }
