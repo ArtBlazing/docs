@@ -19,7 +19,7 @@ In this snapshot there is **one open call**. Its estimated value is **\$3.77**. 
 
 <OptionsScreen name="portfolio" />
 
-Use **Asset** to filter by BTC or ETH. Choose **All** to clear the filter. **Sort** lets you compare PnL percentages, worth or time left. Choose **Ends soonest** to check which positions are near the trading cutoff.
+Use **Asset** to filter by a single market. Choose **All** to clear the filter. **Sort** lets you compare PnL percentages, worth or time left. Choose **Ends soonest** to check which positions are near the trading cutoff.
 
 | On screen | How to read it |
 |---|---|
@@ -65,7 +65,7 @@ A close receipt reports PnL for **the part just closed**. For example, you paid 
 
 ## Set take profit and stop loss
 
-**TP/SL tracks the option position itself.** Entering \$120 refers to the position's value or close cost. BTC or ETH reaching a particular price does not trigger the exit.
+**TP/SL tracks the option position itself.** Entering \$120 refers to the position's value or close cost. The underlying asset reaching \$120 does not trigger the exit.
 
 1. In the position, tap **TP/SL**. Choose **Take profit** or **Stop loss**. In the example below, both are still **Off**.
 
@@ -112,7 +112,7 @@ Each exit targets **the entire remaining position**. A full close clears the oth
 
 ## What happens at expiry
 
-For BTC and ETH, the times below are **UTC on the expiry date**.
+The times below are for **BTC and ETH**, in **UTC on the expiry date**. For other markets, check the expiry time on your ticket and [Derive’s settlement rules](https://docs.derive.xyz/settlement).
 
 | Time | What happens |
 |---|---|
@@ -120,7 +120,7 @@ For BTC and ETH, the times below are **UTC on the expiry date**.
 | **07:45** | Cove stops trading this expiry. You can no longer close manually or rely on TP/SL to exit. |
 | **08:00** | Derive uses the time-weighted average of its spot index over the preceding 30 minutes. The last price on a chart can differ. |
 
-[Derive settles in USDC](https://docs.derive.xyz/settlement). No exercise step or delivery of BTC or ETH is required. After settlement, Cove releases locked cash and credits any proceeds to the [Options balance](/features/options-balance#return-usdc-to-your-wallet). The final message includes earlier partial closes in the total result. If the remaining options expire worthless, that part pays zero.
+[Derive settles in USDC](https://docs.derive.xyz/settlement). No exercise step or delivery of the underlying asset is required. After settlement, Cove releases locked cash and credits any proceeds to the [Options balance](/features/options-balance#return-usdc-to-your-wallet). The final message includes earlier partial closes in the total result. If the remaining options expire worthless, that part pays zero.
 
 ## Share a result
 

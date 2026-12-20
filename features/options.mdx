@@ -1,18 +1,36 @@
 ---
 title: "Your first option in Cove"
 sidebarTitle: "Start here"
-description: "Practice opening and closing BTC and ETH options with sample USDC."
+description: "Explore 21 options markets across crypto, stocks, gold, oil and indices. Practice opening and closing a trade with sample USDC."
 icon: "graduation-cap"
 ---
 
 import { OptionsLesson } from "/snippets/options-lesson.jsx";
 import { OptionsPayoff } from "/snippets/options-payoff.jsx";
 
+## Choose a market
+
+Send `/options` to [Cove in Telegram](https://t.me/cove_trading_bot). You'll see **All** markets with the price of each underlying and its **24h %** move. Tap a category, then a ticker such as **\$SOL** or **\$NVDA** to choose a strategy.
+
+Cove supports **21 markets**. The list in Telegram can change as expiries become available.
+
+| Tab | Markets |
+|---|---|
+| **Crypto** | BTC, ETH, SOL, HYPE, XRP, ZEC, ADA, PUMP, LIT, DRV, VVV, CC |
+| **Stocks** | NVDA, TSLA, GOOGL, SNDK, ANT |
+| **Other** | XAUT (gold), WTI (oil), US100 and US500 (indices) |
+
+**Can't find a ticker?** Use the arrows below the tickers to see the next page of markets (up to 10 per page). **Top** puts BTC and ETH first in **All**. **24h change** sorts by the biggest move in either direction. **Price** puts the highest price first.
+
+<Accordion title="Why is a market or expiry missing?">
+  Switch back to **All** and check the other pages. Cove looks for listed expiries at least 12 hours away. A market can disappear when no qualifying expiry remains. A listed market can still lack a quote for a particular strike. Try a different strike or date.
+</Accordion>
+
 ## Try your first trade
 
-Choose **BTC** or **ETH**, then try any direction. To replay [the trade in our screenshots](/features/options-trading), choose **Try the \$5 call**. Choose **Practice closing** to start with that call already open.
+Try **Stocks → \$NVDA → Bullish** or **Other → \$WTI → Bearish**. Tap **Back** to switch markets. For [the ETH trade in our screenshots](/features/options-trading), choose **Try the \$5 call** or **Practice closing**.
 
-**This practice bot runs on this page.** It uses sample funds and never sends an order.
+**Practice only.** All 21 markets use sample funds, prices and dates here. No order leaves this page.
 
 <OptionsLesson />
 
@@ -38,11 +56,11 @@ The call in the guide covered **0.15 ETH** and cost **\$4.50**. Its **strike** w
 
 At **\$1,520**, ETH is \$20 above the strike. Multiply \$20 by 0.15 to get a \$3 payout. You still need \$1.50 to recover the premium. At **\$1,530**, the payout covers the full cost. That is your **breakeven** using the rounded receipt figures.
 
-<Note>**Expiry** is when the option ends. Before then, you can try to sell it at a live quote. At expiry, Derive settles in USDC using an average price. [See the exact cutoff and settlement window](/features/options-positions#what-happens-at-expiry).</Note>
+<Note>**Expiry** is when the option ends. Before then, you can try to sell it at a live quote. Derive settles in USDC. The [BTC and ETH schedule](/features/options-positions#what-happens-at-expiry) does not apply to every market. Check the time on your ticket and [how Derive calculates settlement](https://docs.derive.xyz/settlement) for your market.</Note>
 
 ## Open it in Telegram
 
-Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **ETH → Bullish → Long Call**. Check **Expiry**, **Buy call**, and **In USD**. Use the date and prices available to you. The real quote will differ from this lesson.
+Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **Crypto → \$ETH → Bullish → Long Call**. Check **Expiry**, **Buy call**, and **In USD**. Use the date and prices available to you. The real quote will differ from this lesson.
 
 <Warning>**Open** in Telegram can place a real trade with one tap. The practice example above runs only on this page. Cove Options use real USDC on Derive and are unavailable in Paper mode.</Warning>
 

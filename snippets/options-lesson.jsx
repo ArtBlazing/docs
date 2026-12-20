@@ -26,8 +26,33 @@ export const OptionsLesson = () => {
   ];
   const credits = [2,5,9,11,12,13];
   const dates = [[1,"19 Dec"],[7,"25 Dec"],[14,"1 Jan"],[21,"8 Jan"],[98,"26 Mar"],[189,"25 Jun"]];
+  // Static lesson inputs, never live quotes. Catalog order matches Telegram's Top sort.
+  // Ticker, tab, example price, 24h change %, strike anchor, grid, lot, price decimals.
+  const markets = [
+    ["BTC", "Crypto", 44073, -0.62, 44000, 2000, 0.0001, 0],
+    ["ETH", "Crypto", 1425, -0.12, 1400, 100, 0.01, 0],
+    ["SOL", "Crypto", 60.02, 0.28, 60, 5, 0.1, 2],
+    ["HYPE", "Crypto", 66.56, -0.29, 65, 5, 0.1, 2],
+    ["XRP", "Crypto", 0.7852, -0.51, 0.8, 0.05, 1, 4],
+    ["ZEC", "Crypto", 663, -2.07, 650, 50, 0.01, 2],
+    ["ADA", "Crypto", 0.1332, -0.06, 0.13, 0.01, 10, 4],
+    ["PUMP", "Crypto", 0.002864, -1.22, 0.0028, 0.0002, 100, 6],
+    ["LIT", "Crypto", 2.466, -4.9, 2.5, 0.2, 1, 4],
+    ["DRV", "Crypto", 0.3374, -3.01, 0.34, 0.02, 10, 4],
+    ["VVV", "Crypto", 30.43, 6.56, 30, 2, 0.1, 2],
+    ["CC", "Crypto", 0.07699, -1.4, 0.075, 0.005, 10, 5],
+    ["NVDA", "Stocks", 139.67, -0.68, 140, 10, 0.1, 2],
+    ["TSLA", "Stocks", 391.43, -0.57, 390, 25, 0.01, 2],
+    ["GOOGL", "Stocks", 285.89, -0.14, 285, 20, 0.01, 2],
+    ["SNDK", "Stocks", 91.52, -0.78, 90, 5, 0.1, 2],
+    ["ANT", "Stocks", 150.62, -2.36, 150, 10, 0.1, 2],
+    ["XAUT", "Other", 3637.63, -0.07, 3600, 200, 0.001, 2],
+    ["WTI", "Other", 81.05, -0.06, 80, 5, 0.1, 2],
+    ["US100", "Other", 27827, -0.23, 28000, 2000, 0.0001, 0],
+    ["US500", "Other", 7295, -0.14, 7300, 500, 0.001, 0],
+  ];
   const reset = {
-    page: "home", coin: "BTC", id: 0, date: 1, strikes: null, usd: true, amount: 100, max: false,
+    page: "markets", tab: "All", sort: "Top", offset: 0, coin: "BTC", id: 0, date: 1, strikes: null, usd: true, amount: 100, max: false,
     free: 56.38, wallet: 6000, tick: 0, move: 0, percent: 50, sized: false, p: null, sale: null,
     menu: false, note: "", prompt: "", input: "", error: "", adding: false, triggers: {}, side: "tp",
   };
@@ -67,20 +92,22 @@ export const OptionsLesson = () => {
   const ask = (prompt, slot = 0) => change({ prompt, slot, input: "" });
   const round = (n, k = 2) => Math.sign(n) * Math.round(Math.abs(n) * 10 ** k + 1e-8) / 10 ** k;
   const number = (n, dp = 2) => n.toLocaleString("en-US", { maximumFractionDigits: dp });
-  const dollars = n => "$" + number(Math.abs(n));
+  const dollars = n => "$" + number(Math.abs(n), 6);
   const cash = n => "$" + Math.abs(round(n)).toLocaleString("en-US", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
   const sign = n => (round(n) > 0 ? "+" : round(n) < 0 ? "−" : "") + cash(n);
   const tone = n => round(n) > 0 ? "ot-up" : round(n) < 0 ? "ot-down" : "";
   const { page, coin, id, date, p, sale, free, wallet, percent, adding } = s;
   const eth = coin === "ETH";
-  const base = eth ? 1425 : 44073;
-  const grid = eth ? 100 : 2000;
-  const step = eth ? 0.01 : 0.0001;
+  const [, , base, , anchor, grid, step, digits] = markets.find(row => row[0] === coin);
+  const pricePoint = n => round(n, digits);
+  const strikeAt = i => round(anchor + i * grid, 6);
+  const practiceSpot = move => pricePoint(base + (eth ? 15 : coin === "BTC" ? 260 : grid * 0.15) + move * grid);
+  const clock = eth || coin === "BTC" ? " · 08:00 UTC" : " · Sample expiry";
   const [days, when] = dates[date];
   const [view, name, legs, intro] = book[id];
   const credit = credits.includes(id);
   const unit = n => number(n, 8) + " " + coin;
-  const def = legs.map(leg => (eth ? 1400 : 44000) + leg[2] * grid);
+  const def = legs.map(leg => strikeAt(leg[2]));
   const ks = s.strikes || def;
   const label = ([c, q]) => ((c || q) > 0 ? "Buy " : "Sell ") + (q && c ? "call + put" : q ? "put" : "call") + (Math.abs(c || q) === 2 ? " ×2" : "");
   const contract = coin + " · " + name;
@@ -99,17 +126,23 @@ export const OptionsLesson = () => {
   };
   const capture = snapshot(s.move);
   const refreshed = p && p.demo && s.move === 0.24;
-  const current = Math.round(base + (eth ? 15 : 260) + s.move * grid);
+  const current = practiceSpot(s.move);
 
   // A smooth synthetic time value gives comparable practice quotes across strikes.
   // Only the guide's specific quote and receipts use the values from the screenshots.
-  const value = (spot, time = 0) => legs.reduce((total, [c, q], i) => {
-    const diff = spot - ks[i];
-    const spread = Math.sqrt(diff * diff + spot * ks[i] * time * 0.00588 / 7);
-    return total + c * (spread + diff) / 2 + q * (spread - diff) / 2;
-  }, 0);
-  const floor = Math.min(0, ...[0, ...ks].map(k => value(k)));
   const unbounded = legs.reduce((sum, leg) => sum + leg[0], 0) > 0;
+  const value = (spot, time = 0) => {
+    // Above the final strike a capped payoff is flat. Avoid subtracting
+    // large, nearly equal leg values for very small strikes.
+    const ref = !time && !unbounded ? Math.min(spot, ks[ks.length - 1]) : spot;
+    return legs.reduce((total, [c, q], i) => {
+      const diff = ref - ks[i];
+      if (!time) return total + c * Math.max(diff, 0) + q * Math.max(-diff, 0);
+      const spread = Math.sqrt(diff * diff + ref * ks[i] * time * 0.00588 / 7);
+      return total + c * (spread + diff) / 2 + q * (spread - diff) / 2;
+    }, 0);
+  };
+  const floor = Math.min(0, ...[0, ...ks].map(k => value(k)));
   const openRate = replay ? 29.9375 : value(price, days);
   const markRate = (move, spot) => {
     const recorded = snapshot(move);
@@ -148,7 +181,8 @@ export const OptionsLesson = () => {
     if (fa * fb < 0) roots.push(a + (b - a) * fa / (fa - fb));
     if (fb === 0) roots.push(b);
   });
-  const breakText = roots.length ? roots.map(n => dollars(Math.round(n))).join(" / ") : "—";
+  const showPrice = n => "$" + number(Math.abs(n), Math.min(9, digits + 3));
+  const breakText = roots.length ? roots.map(showPrice).join(" / ") : "—";
   const ends = spot => round(round(value(spot) * wanted) - basis);
   const triggerText = t => !t ? "Off" : t.kind === "pct" ? pct(t.n) : cash(t.n);
 
@@ -170,13 +204,13 @@ export const OptionsLesson = () => {
     go(exit ? "position" : "trade", { ...starter,
       ...(exit ? { free: 51.88, p: { size: 0.15, paid: 4.5, lock: 0, total: 4.5, realized: 0, demo: true } } : {}) });
   };
-  const clear = () => go("home", reset);
+  const clear = () => go("markets", reset);
   const open = () => {
     const demo = !adding && example;
     const cost = demo ? 4.50 : paid;
     const qty = demo ? 0.15 : size;
     const fill = { size: qty, paid: cost, lock, ceiling: limit, preview: size,
-      price: demo ? 1426 : adding ? current : Math.round(price), rate: demo ? 29.97 : rate };
+      price: demo ? 1426 : adding ? current : pricePoint(price), rate: demo ? 29.97 : rate };
     const position = {
       ...p, demo, size: round((p ? p.size : 0) + qty, 6), paid: round((p ? p.paid : 0) + cost),
       lock: round((p ? p.lock : 0) + lock), total: round((p ? p.total : 0) + cost + lock),
@@ -208,7 +242,7 @@ export const OptionsLesson = () => {
     return side === "tp" ? difference >= 0 : difference <= 0;
   };
   const moveTo = move => {
-    const spot = Math.round(base + (eth ? 15 : 260) + move * grid);
+    const spot = practiceSpot(move);
     const mark = round(p.size * markRate(move, spot));
     const performance = snapshot(move)?.pct ?? round(100 * (mark - p.paid + p.realized) / p.total, 2);
     const hit = ["tp","sl"].find(key => checkLevel(key, p[key], mark, performance));
@@ -248,16 +282,16 @@ export const OptionsLesson = () => {
     return { strikes, note: label(legs[i]) + " at " + dollars(k) + ". Check the updated risk before opening." };
   };
   const allowed = (k, i) => (!i || k > ks[i - 1]) && (i === ks.length - 1 || k < ks[i + 1]);
-  const ladder = Array.from({ length: 25 }, (_, i) => (eth ? 1400 : 44000) + (i - 12) * grid / 2);
+  const ladder = Array.from({ length: 25 }, (_, i) => strikeAt((i - 12) / 2));
   const nearby = i => ladder.filter(k => allowed(k, i));
   const nearest = (values, n) => values.reduce((a,b) => Math.abs(n-b) < Math.abs(n-a) ? b : a);
-  const pickDate = i => ({ date: i, note: dates[i][1] + ", 08:00 UTC. Check each strike and the new price." });
+  const pickDate = i => ({ date: i, note: dates[i][1] + clock + ". Check each strike and the new price." });
   const setTrigger = (t, key = s.side) => ({ side: key, triggers: { ...draft, [key]: t } });
   const prompts = {
     expiry: ["Send an expiry", "Try 7d or 25 Dec. We match the closest practice date.", "7d"],
-    strike: ["Send a strike", "Enter a price. The nearest available practice strike will be selected.", eth ? "1500" : "46000"],
+    strike: ["Send a strike", "Enter a price. The nearest available practice strike will be selected.", String(ks[0])],
     usd: ["Send an amount in USD", "Enter your budget. Sending the number only updates the quote.", "5"],
-    size: ["Send a size in " + coin, "Enter exposure in steps of " + unit(step) + ".", eth ? "0.15" : "0.01"],
+    size: ["Send a size in " + coin, "Enter exposure in steps of " + unit(step) + ".", eth ? "0.15" : String(round(step * 10, 6))],
     share: ["How much do you want to close?", "Enter a whole percentage from 1 to 100.", "40"],
     proceeds: ["Send a dollar value to close", "We’ll convert it to a share. Check the percentage before selling.", "2"],
     sum: ["Send a transfer amount", "Use the available balance shown in the form.", "100"],
@@ -330,7 +364,7 @@ export const OptionsLesson = () => {
   const hint = text => <div className="ot-hint">{text}</div>;
   const normal = () => go("position", { adding: false, percent: 50, max: false });
   const list = () => go("list", { adding: false, max: false, percent: 50 });
-  const newTrade = () => go("home", { ...reset, coin, free, wallet });
+  const newTrade = () => go("markets", { ...reset, coin, free, wallet });
   const notes = s.note && <div role="status" className="ot-note">{s.note}</div>;
   const custom = s.prompt && <div className="ot-reply">
     <strong>{prompts[s.prompt][0]}</strong>
@@ -360,7 +394,7 @@ export const OptionsLesson = () => {
     const y = n => 10 + 80 * (hi - n) / (hi - lo || 1);
     const accent = n => n > 0 ? "#37ddab" : "#ff6481";
     return <div className="ot-chart">
-      <div className="ot-name"><b>{contract}</b><span>{when} · 08:00 UTC</span></div>
+      <div className="ot-name"><b>{contract}</b><span>{when}{clock}</span></div>
       <div className="ot-stats">
         <div>Max loss<b className="ot-down">{cash(lows)}</b></div>
         <div>{p && !settling ? (worth < 0 ? "To close" : "Worth now") : "Breakeven"}<b>{p && !settling ? cash(worth) : breakText}</b></div>
@@ -383,7 +417,7 @@ export const OptionsLesson = () => {
         {roots.map((n,i) => <span key={i} style={{ left: x(n)+"%", top: y(0)+"%" }} />)}
         {spot >= low && spot <= top && <span className="ot-point" style={{ left: x(spot)+"%", top: y(result(spot))+"%" }} />}
       </div>
-      <div className="ot-axis"><span>{dollars(Math.round(low))}</span><b>{settling ? "At expiry" : "Now"} {dollars(Math.round(spot))}</b><span>{dollars(Math.round(top))}</span></div>
+      <div className="ot-axis"><span>{dollars(pricePoint(low))}</span><b>{settling ? "At expiry" : "Now"} {dollars(pricePoint(spot))}</b><span>{dollars(pricePoint(top))}</span></div>
     </div>;
   };
 
@@ -415,6 +449,7 @@ export const OptionsLesson = () => {
   };
   const action = invalid ? hint("These strikes change how the trade is funded. Reset the strikes to get a new practice quote.") :
     (short && !tooSmall) || (s.max && tooSmall) || free < min ? <>
+      <button type="button" className="ot-key" disabled>Not enough balance</button>
       {hint("You have " + cash(free) + " free. " + (tooSmall ? "Add practice funds for this size." : "This order needs " + cash(round(risk + 0.01)) + " including a small reserve. Choose less or add practice funds."))}
       {button("⇄ Transfer to Options", fund, undefined, "ot-green")}
     </> : tooSmall ? <>
@@ -443,7 +478,7 @@ export const OptionsLesson = () => {
     </div>)}
     {button("Custom", () => ask("expiry"))}
     {legs.map((leg,i) => {
-      const prices = nearby(i).filter(k => k % grid === 0 || k === ks[i])
+      const prices = nearby(i).filter(k => Math.abs((k - anchor) / grid - Math.round((k - anchor) / grid)) < 1e-7 || k === ks[i])
         .sort((a,b) => Math.abs(a - ks[i]) - Math.abs(b - ks[i])).slice(0,3).sort((a,b) => a-b);
       return <div className="ot-slot" key={i} role="group" aria-label={label(leg) + " strike " + (i+1)}>
         <div className="ot-label">{label(leg)}</div>
@@ -480,7 +515,7 @@ export const OptionsLesson = () => {
     {message("✅ " + (page === "added" ? "Added to " : "Opened ") + coin + " " + name, <>
       <div>{summary}</div>
       {line(credit ? "Received" : "Spent", cash(fill.paid))}
-      {line(page === "added" ? "Added" : "Position", unit(fill.size) + " at " + cash(fill.rate) + " per contract")}
+      {line(page === "added" ? "Added" : "Position", unit(fill.size) + " at " + (Math.abs(fill.rate) < 1 ? "$" + number(Math.abs(fill.rate), 9) : cash(fill.rate)) + " per contract")}
       {page === "added" && line("Position now", unit(p.size))}
       {line(coin + " price", dollars(fill.price))}
       {line("Breakeven at expiry", breakText)}
@@ -587,9 +622,9 @@ export const OptionsLesson = () => {
     {chart(s.settle, true)}
     {message("Hold " + unit(p.size) + " until " + when, <>
       <div>This exercise assumes you keep the remaining size through expiry without TP/SL.</div>
-      {line(coin + " settlement price", dollars(s.settle))}
-      <input type="range" min="0" max={Math.max(base * 2, ks[ks.length - 1] + grid * 3)} step="1"
-        aria-label={"Practice " + coin + " settlement price"} aria-valuetext={dollars(s.settle)} value={s.settle}
+      {line(coin + " settlement price", showPrice(s.settle))}
+      <input type="range" min="0" max={Math.max(base * 2, ks[ks.length - 1] + grid * 3)} step={10 ** -digits}
+        aria-label={"Practice " + coin + " settlement price"} aria-valuetext={showPrice(s.settle)} value={s.settle}
         onChange={event => change({ settle: Number(event.target.value) })} />
       {line(p.paid < 0 ? "Credit kept at entry" : "Cost of this part", cash(p.paid))}
       {line(value(s.settle) < 0 ? "Owed at expiry" : "Payout at expiry", cash(value(s.settle) * p.size))}
@@ -597,12 +632,12 @@ export const OptionsLesson = () => {
       {line("Total result", sign(ends(s.settle) + p.realized), tone(ends(s.settle) + p.realized))}
     </>)}
     <div className="ot-row">
-      {(p.demo ? [1500,1520,1530,1600] : [...new Set([ks[0], ...roots.map(Math.round), ks[ks.length - 1] + grid])]).map(n =>
-        button(dollars(n), () => change({ settle: n }), s.settle === n))}
+      {(p.demo ? [1500,1520,1530,1600] : [...new Set([ks[0], ...roots, pricePoint(ks[ks.length - 1] + grid)])]).map(n =>
+        button(showPrice(n), () => change({ settle: n }), s.settle === n, "", n))}
     </div>
-    {button("Settle at " + dollars(s.settle), () => closePart(p.size, round(value(s.settle) * p.size), s.settle, "Expiry"), undefined, "ot-send")}
+    {button("Settle at " + showPrice(s.settle), () => closePart(p.size, round(value(s.settle) * p.size), s.settle, "Expiry"), undefined, "ot-send")}
     {button("← Return to position", normal)}
-    {hint("In Telegram, settlement is automatic at 08:00 UTC. This practice button skips ahead to that moment.")}
+    {hint("Settlement is automatic. Check your contract’s expiry time in Telegram. This practice button skips ahead to settlement.")}
   </>;
   const sold = page === "sold" && <>
     {message("✅ " + (sale.reason === "Expiry" ? "Settled " : "Closed " + sale.percent + "% of ") + coin + " " + name, <>
@@ -678,8 +713,38 @@ export const OptionsLesson = () => {
       {notes}
     </>}
   </>;
-  const home = page === "home" && <>
+  const filtered = markets.filter(row => s.tab === "All" || row[1] === s.tab);
+  if (s.sort === "24h change") filtered.sort((a,b) => Math.abs(b[3]) - Math.abs(a[3]));
+  if (s.sort === "Price") filtered.sort((a,b) => b[2] - a[2]);
+  const pages = Math.ceil(filtered.length / 10);
+  const directory = page === "markets" && <>
     <div className="ot-command">/options <span>✓✓</span></div>
+    {message("🎴 Options · " + filtered.length + " markets", <>
+      <div>Sample prices and 24h changes</div>
+      {balanceLine}
+    </>)}
+    <div className="ot-row" role="group" aria-label="Market category">
+      {["All","Crypto","Stocks","Other"].map(tab => button(tab, () => change({ tab, offset: 0 }), s.tab === tab))}
+    </div>
+    <div className="ot-row" role="group" aria-label="Sort markets">
+      {["Top","24h change","Price"].map(sort => button(sort, () => change({ sort, offset: 0 }), s.sort === sort))}
+    </div>
+    <div className="ot-markets">
+      {filtered.slice(s.offset * 10, s.offset * 10 + 10).map(([ticker,,spot,move]) =>
+        <button key={ticker} type="button" className="ot-key ot-market" aria-label={"$" + ticker}
+          onClick={() => go("home", { coin: ticker, strikes: null, date: 1, tick: 0 })}>
+          <span><b>${ticker}</b><span className={tone(move)}>{move > 0 ? "+" : "−"}{number(Math.abs(move))}%</span></span>
+          <span>{dollars(spot)}</span>
+        </button>)}
+    </div>
+    {pages > 1 && <div className="ot-row ot-pager">
+      <button type="button" className="ot-key" disabled={!s.offset} aria-label="Previous markets" onClick={() => change({ offset: s.offset - 1 })}>←</button>
+      <span aria-live="polite">{s.offset + 1} / {pages}</span>
+      <button type="button" className="ot-key" disabled={s.offset + 1 >= pages} aria-label="Next markets" onClick={() => change({ offset: s.offset + 1 })}>→</button>
+    </div>}
+    {pair(button("/positions", list), button("✕ Close", dismiss))}
+  </>;
+  const home = page === "home" && <>
     {message("🎴 Options · " + coin + " " + dollars(base), <>
       <div>Pick what you expect {coin} to do.</div>
       <div className="ot-views">
@@ -687,11 +752,8 @@ export const OptionsLesson = () => {
       </div>
       {balanceLine}
     </>)}
-    <div className="ot-row">
-      {["BTC","ETH"].map(c => button(c, () => change({ coin: c }), c === coin))}
-    </div>
     {views.map(([v,icon], i) => button(icon + " " + v, () => switchStrategy(book.findIndex(row => row[0] === i))))}
-    {pair(button("/positions", list), button("✕ Close", dismiss))}
+    {footer(() => go("markets"))}
   </>;
   const chat = page === "chat" && <>
     {message("Panel closed", p ? "Your " + contract + " is still open. To sell, go back to the position and use the red Close button with a percentage." :
@@ -711,7 +773,8 @@ export const OptionsLesson = () => {
     {hint("No fill is a final message. A pending order is different. If the result is unclear, check your positions and balance before submitting anything else.")}
   </>;
   const guides = {
-    home: ["Choose a market", "Try ETH → Bullish to build the guide’s call, or pick any asset and view. Blue shows your selection."],
+    markets: ["Choose a market", "Filter by category, then tap a ticker. Try Stocks → $NVDA or follow the ETH example below."],
+    home: ["Choose a view for " + coin, "Pick a direction to see its strategies. Use Back to choose a different market."],
     miss: ["Handle a missed trade", "An acceptable price was unavailable. Check what stayed in your account."],
     trade: [example ? "Review the $5 call" : "Build your order", example ?
       "Check the $1,500 strike, 25 Dec expiry and $4.79 maximum loss. Scroll to the green Open button for a practice fill." :
@@ -742,14 +805,14 @@ export const OptionsLesson = () => {
     </div>
     <div className="ot-guide" aria-live="polite">
       <b>{title}</b><div>{help}</div>
-      {page === "home" && <div className="ot-row ot-jumps">
+      {page === "markets" && <div className="ot-row ot-jumps">
         {button("Try the $5 call", () => practice(false))}
         {button("Practice closing", () => practice(true))}
       </div>}
     </div>
     <div className="ot-chat" data-screen={page}>
       {s.prompt ? custom : <>
-        {home}{ticket}{entry}{position}{triggers}{expiry}{sold}{positions}{missed}
+        {directory}{home}{ticket}{entry}{position}{triggers}{expiry}{sold}{positions}{missed}
         {transferPanel}{funded}{chat}{pnlCard}
         {page === "opening" && message("⏳ Executing transaction…", <div>{contract} · {summary}</div>)}
         {page === "working" && message("⏳ Executing transaction…", <>
