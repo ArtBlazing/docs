@@ -945,6 +945,34 @@ img.cove-guide-shot, img.cove-guide-wide {
   .cop-stats > div:last-child { flex-basis: 100%; }
   .cop-readout b { font-size: 22px; }
 }
+.oc .oc-buttons { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 6px; }
+.oc .oc-buttons button { padding: 8px 5px; }
+.oc .oc-buttons button[aria-pressed=true] { border-color: #82ceff; background: #184d73; }
+@container (max-width: 500px) {
+  .oc .oc-buttons { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .oc .oc-buttons button { font-size: 14px; }
+}
+.cove-payoff .cop-label { font-weight: 650; color: #fff; font-size: 17px; margin: 20px 0 11px; line-height: 1.35; }
+.cove-payoff .cop-label:first-child { margin-top: 0; }
+.cove-payoff .cop-guide { border-left: 3px solid #78bcff; background: #16283f; border-radius: 2px 9px 9px 2px; padding: 13px 15px; margin: 12px 0; }
+.cove-payoff :is(.cop-note, .cop-guide p, .cop-details p, .cop-breakdown) { color: #d3e2f5; font-size: 15px; margin: 12px 0; line-height: 1.55; }
+.cove-payoff .cop-guide p { margin: 0 0 8px; }
+.cop-views button { min-height: 44px; }
+.cop-views button span { display: block; color: #bdd9f3; font-size: 12px; font-weight: 450; margin-top: 4px; }
+.cop-views button[aria-pressed=true] { box-shadow: inset 0 0 0 1px #5299e7; }
+.cop-choices { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); }
+.cop-choices button:last-child:nth-child(odd) { grid-column: 1 / -1; }
+.cop-equation { display: flex; justify-content: space-between; gap: 4px 12px; flex-wrap: wrap; padding: 4px 0; }
+.cop-equation b { margin-left: auto; }
+.cop-details { padding: 0 12px; border: 1px solid #395574; border-radius: 9px; }
+.cop-details summary { font-weight: 600; cursor: pointer; color: #97d2ff; padding: 12px 0; }
+.cop-details .cop-equation:last-of-type { border-top: 1px solid #395574; margin-top: 6px; padding-top: 10px; }
+@container (max-width: 560px) {
+  .cop-views button { flex-basis: 29%; padding: 8px 4px; }
+  .cop-views.cop-prices { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); }
+  .cop-prices:has(button:nth-child(4):last-child) { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+
 /* Settlement exercise for the filled call in the Options walkthrough. */
 .cove-lesson {
   scroll-margin-top: 132px;
@@ -1351,6 +1379,136 @@ html:has(.os-dialog[open]) { overflow: hidden; }
 .ot .ot-quiz .ot-good { border-color: #51d5ae; background: #105341; }
 .ot .ot-quiz .ot-retry { border-color: #e8b465; background: #624121; }
 .ot-quiz [role=status] { padding-top: 10px; }
+
+.ot .ot-explain summary { color: #97daff; font-weight: 600; cursor: pointer; min-height: 40px; padding: 8px 0; }
+.ot .ot-explain > div { background: #101f30; padding: 12px; border-radius: 9px; color: #dfedfb; }
+.ot .ot-explain > div > div + div { margin-top: 7px; }
+.ot .ot-explain a { color: #97daff; text-decoration: underline; }
+/* Beginner Options lessons. Keep practice controls visually separate from live links. */
+.oc {
+  --sky: #89d2ff;
+  --edge: #35485f;
+  --muted: #bfd0e1;
+  background: #101b2a;
+  border: 1px solid var(--edge);
+  color: #f5f9ff;
+  border-radius: 17px;
+  overflow: hidden;
+  container-type: inline-size;
+  font-size: 16px;
+  line-height: 1.5;
+  margin: 20px 0 24px;
+  scroll-margin-top: 144px;
+  font-variant-numeric: tabular-nums;
+}
+.oc .oc-top, .oc .oc-line, .oc .oc-nav, .oc .oc-actions, .oc .oc-steps {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+.oc .oc-top, .oc .oc-line, .oc .oc-nav { justify-content: space-between; }
+.oc .oc-top {
+  background: linear-gradient(110deg,#143657,#162538);
+  padding: 14px 22px;
+  font-size: 14px;
+  color: var(--sky);
+  font-weight: 650;
+}
+.oc .oc-main { padding: 21px 24px 18px; }
+.oc .oc-main p { color: #d6e2ef; font-size: inherit; margin: 7px 0 0; line-height: 1.5; }
+.oc .oc-main b { color: white; }
+.oc .oc-title { color: white; font-size: clamp(19px,4cqw,24px); letter-spacing: -.025em; line-height: 1.2; display: block; }
+.oc .oc-caption { color: var(--muted); font-size: 14px; font-weight: 600; }
+.oc p + .oc-caption { margin-top: 18px; }
+.oc button, .oc .oc-primary, .oc input {
+  color: #f3f8ff;
+  background: #22354a;
+  border: 1px solid #3c526a;
+  border-radius: 9px;
+  min-height: 45px;
+  padding: 9px 11px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+  text-align: center;
+  text-decoration: none;
+  touch-action: manipulation;
+}
+.oc input { width: 100%; background: #0c1622; margin-top: 12px; font-size: 16px; text-align: left; cursor: text; }
+.oc input::placeholder { color: #b6cadd; }
+.oc .oc-actions { margin-top: 12px; align-items: stretch; }
+.oc .oc-actions > button { flex: 1 1 0; min-width: 0; }
+.oc .oc-actions:empty { display: none; }
+.oc .oc-steps { border-bottom: 1px solid var(--edge); gap: 0; }
+.oc .oc-steps button { border: 0; border-bottom: 3px solid transparent; border-radius: 0; background: transparent; color: var(--muted); flex: 1; padding-inline: 3px; }
+.oc .oc-steps button[aria-pressed=true] { border-color: #57bdff; color: white; background: #1b3853; }
+.oc .oc-actions button[aria-pressed=true], .oc .oc-fields button[aria-pressed=true] {
+  background: #174e76;
+  border-color: #6bcfff;
+  box-shadow: inset 0 0 0 1px #6bcfff;
+}
+.oc .oc-totals, .oc .oc-fields { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; margin-top: 14px; }
+.oc .oc-totals > div { background:#0a1421; border-radius: 10px; padding: 14px; color: var(--muted); font-size: 14px; }
+.oc .oc-totals b { display: block; font-size: clamp(18px,4.7cqw,27px); letter-spacing: -.04em; }
+.oc .oc-main .oc-win { color: #69efc4; }
+.oc .oc-main .oc-loss { color: #ff9aab; }
+.oc .oc-main .oc-explain {
+  color: #e2effc;
+  background: #192e43;
+  border-left: 3px solid #77caff;
+  border-radius: 2px 9px 9px 2px;
+  padding: 12px 14px;
+  margin: 15px 0 0;
+  font-size: 15px;
+}
+.oc .oc-sum, .oc .oc-demo { background: #0a1421; padding: 13px 15px; border-radius: 11px; margin-top: 14px; }
+.oc .oc-line { font-size: 15px; color: var(--muted); padding-block: 4px; flex-wrap: wrap; }
+.oc .oc-line b { margin-left: auto; }
+.oc-start .oc-line { gap: 3px; }
+.oc-start .oc-sum { padding-inline: 10px; }
+.oc .oc-sum .oc-line:last-child { border-top: 1px solid var(--edge); padding-top: 9px; margin-top: 5px; }
+.oc .oc-nav { padding: 0 24px 19px; }
+.oc .oc-primary { background: #86d4ff; color: #06223f; margin-left: auto; border-color: #86d4ff; }
+.oc .oc-nav button:not(.oc-primary) { background: transparent; border: 0; color: var(--sky); }
+.oc .oc-nav button:disabled { opacity: .46; cursor: default; }
+.oc .oc-fields button { text-align: left; padding: 12px; }
+.oc .oc-fields button span { color: #d6e7f7; display: block; font-size: 14px; font-weight: 500; }
+.oc .oc-fields button b { display: block; margin-top: 3px; font-size: 18px; }
+.oc details { border-top: 1px solid var(--edge); margin-top: 16px; }
+.oc summary { cursor: pointer; color: var(--sky); padding: 13px 0 4px; font-weight: 600; }
+.oc .oc-stack { display: grid; grid-template-columns: 1fr 1fr; }
+.oc .oc-stack button:last-child:nth-child(odd), .oc .oc-stack button:first-child:nth-last-child(2) { grid-column: 1 / -1; }
+.oc .oc-stack button:first-child:nth-last-child(2) + button { grid-column: 1 / -1; }
+.oc .oc-sell { background: #963f33; border-color: #c65a51; }
+.oc .oc-open { background: #216442; border-color: #478865; }
+.oc .oc-actions button.oc-target { outline: 2px solid #ffda73; outline-offset: 1px; }
+.oc :is(button,input,a,summary):focus-visible { outline: 3px solid #fdda76; outline-offset: -3px; }
+@media (hover:hover) {
+  .oc button:enabled:hover, .oc .oc-primary:hover { filter: brightness(1.2); }
+  .oc summary:hover { color: white; }
+}
+@container (max-width: 480px) {
+  .oc .oc-top { font-size: 13px; padding: 11px 14px; }
+  .oc .oc-main { padding: 16px 13px 13px; font-size: 15px; }
+  .oc .oc-nav { padding: 0 12px 13px; gap: 4px; }
+  .oc .oc-nav button, .oc .oc-primary, .oc .oc-steps button, .oc .oc-actions button { padding-inline: 5px; font-size: 14px; }
+  .oc .oc-actions, .oc .oc-totals { gap: 4px; }
+  .oc .oc-totals > div { padding: 10px 6px; font-size: 12px; text-align: center; }
+  .oc .oc-main .oc-explain, .oc .oc-line { font-size: 14px; }
+  .oc .oc-fields { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+  .oc .oc-fields button { padding: 9px; }
+  .oc .oc-fields button b { font-size: 16px; }
+  .oc .oc-sum, .oc .oc-demo { padding: 10px; }
+  .oc .oc-actions:has(button:nth-child(4)) { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@container (max-width: 340px) {
+  .oc .oc-steps button { font-size: 13px; padding-inline: 1px; }
+  .oc .oc-totals > div { padding-inline: 2px; }
+  .oc .oc-nav button, .oc .oc-primary { font-size: 13px; }
+  .oc .oc-top { font-size: 12px; }
+}
 
 /* Keep the sample payout, net result and strategy names together on phones. */
 @media (max-width: 520px) {

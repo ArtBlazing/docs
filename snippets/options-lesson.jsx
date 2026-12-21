@@ -45,7 +45,7 @@ export const OptionsLesson = () => {
     ["TSLA", "Stocks", 391.43, -0.57, 390, 25, 0.01, 2],
     ["GOOGL", "Stocks", 285.89, -0.14, 285, 20, 0.01, 2],
     ["SNDK", "Stocks", 91.52, -0.78, 90, 5, 0.1, 2],
-    ["ANT", "Stocks", 150.62, -2.36, 150, 10, 0.1, 2],
+    ["ANT", "Stocks", 150.62, -2.36, 150, 10, 1, 2],
     ["XAUT", "Other", 3637.63, -0.07, 3600, 200, 0.001, 2],
     ["WTI", "Other", 81.05, -0.06, 80, 5, 0.1, 2],
     ["US100", "Other", 27827, -0.23, 28000, 2000, 0.0001, 0],
@@ -510,12 +510,13 @@ export const OptionsLesson = () => {
     </div>
     {answer !== null && <div role="status">{choices[answer][1]}</div>}
   </div>;
+  const unitPrice = rate => Math.abs(rate) < 1 ? "$" + number(Math.abs(rate), 9) : cash(rate);
   const fill = s.fill;
   const entry = (page === "opened" || page === "added") && <>
     {message("✅ " + (page === "added" ? "Added to " : "Opened ") + coin + " " + name, <>
       <div>{summary}</div>
       {line(credit ? "Received" : "Spent", cash(fill.paid))}
-      {line(page === "added" ? "Added" : "Position", unit(fill.size) + " at " + (Math.abs(fill.rate) < 1 ? "$" + number(Math.abs(fill.rate), 9) : cash(fill.rate)) + " per contract")}
+      {line(page === "added" ? "Added" : "Position", unit(fill.size) + " at " + unitPrice(fill.rate) + " per contract")}
       {page === "added" && line("Position now", unit(p.size))}
       {line(coin + " price", dollars(fill.price))}
       {line("Breakeven at expiry", breakText)}
@@ -643,7 +644,7 @@ export const OptionsLesson = () => {
     {message("✅ " + (sale.reason === "Expiry" ? "Settled " : "Closed " + sale.percent + "% of ") + coin + " " + name, <>
       <div>{summary}</div>
       {sale.reason !== "Manual close" && line("Reason", sale.reason)}
-      {line(sale.reason === "Expiry" ? "Settled" : "Closed", unit(sale.qty) + (sale.reason === "Expiry" ? "" : " at " + cash(sale.total/sale.qty) + " per contract"))}
+      {line(sale.reason === "Expiry" ? "Settled" : "Closed", unit(sale.qty) + (sale.reason === "Expiry" ? "" : " at " + unitPrice(sale.total/sale.qty) + " per contract"))}
       {line(sale.total < 0 ? (sale.reason === "Expiry" ? "Owed" : "Paid to close") : "Received", cash(sale.total))}
       {line("PnL", (sale.used > 0 ? (sale.recorded ? "+4.1%" : pct(100*sale.made/sale.used)) + " · " : "") + sign(sale.made), tone(sale.made))}
       {line(coin + " price", dollars(sale.spot))}
@@ -797,6 +798,34 @@ export const OptionsLesson = () => {
     pnl: ["Preview a PnL card", "Choose which figures to include. Nothing is sent from here."],
   };
   const [title, help] = guides[page];
+  // Read the current lesson state so a changed strike, budget or partial close
+  // never leaves a fixed example beside the learner's own numbers.
+  const explain = () => {
+    if (page === "markets") return <>The price on each button is for the asset itself. The percentage shows its 24-hour move. Choose a ticker to price an option. For one instruction at a time, <a href="/features/options-trading">open the guided call</a>.</>;
+    if (page === "home") return <>You chose {coin}. Bullish means you expect a rise. Bearish means you expect a fall. Choose one to see the cost. The balance changes only after a fill or a transfer.</>;
+    if (page === "trade" || (page === "position" && adding)) {
+      if (invalid || tooSmall || !Number.isFinite(size)) return <>There is no usable order at these settings. Reset the strikes or try a larger budget. Your balance has not changed.</>;
+      return <>
+        <div>{s.usd || s.max ? "Budget " + cash(budget) : "Requested size " + unit(budget)} · {name}</div>
+        <div>{adding ? "Extra size" : "Estimated size"} <b>{unit(size)}</b>. {id < 2 || id === 3 ? "The price beside Buy is a strike for the payout calculation." : "Each leg uses this size times the number of contracts in its row."}</div>
+        <div>{credit ? "You receive " + cash(paid) + " and lock " + cash(lock) + " to cover the obligation." : "The estimated cost is " + cash(paid) + "." + (lock ? " You also lock " + cash(lock) + "." : "")} {adding ? "Additional" : "Maximum"} loss <b>{cash(risk)}</b>.</div>
+        {roots.length > 0 && <div>At expiry the result is zero near {breakText}. Selling earlier uses a new quote.</div>}
+        {short && <div>Only {cash(free)} is free. Try a smaller amount or transfer sample funds.</div>}
+      </>;
+    }
+    if (page === "opened" || page === "added") return <>This fill {fill.paid < 0 ? "credited" : "cost"} <b>{cash(fill.paid)}</b> for <b>{unit(fill.size)}</b>. The per-contract price is for one unit. The receipt already accounts for the whole amount filled.</>;
+    if (page === "position") return <>
+      <div>You still hold <b>{unit(p.size)}</b>. {p.paid < 0 ? "The credit for that part was " + cash(p.paid) + ". Buying it back would cost about " + cash(worth) + "." : "That part cost " + cash(p.paid) + " and is now worth about " + cash(worth) + "."}</div>
+      <div>Profit or loss (PnL) includes {sign(p.realized)} from earlier exits. Your estimated total is <b>{sign(pnl)}</b>.</div>
+      <div>{piece ? "At " + percent + "% you would close " + unit(piece) + ". Only a fill changes the position." : "This percentage is smaller than one allowed size step. Choose a larger share."}</div>
+    </>;
+    if (page === "sold") return <>The result on this part was <b>{sign(sale.made)}</b>. Across all exits you have realized <b>{sign(sale.realized)}</b>. {p ? unit(p.size) + " is still open." : "Nothing remains to settle. Available cash stays in Options."}</>;
+    if (page === "triggers") return <>Percentage levels follow your profit or loss. A dollar level tracks {credit ? "how much buying back the position costs" : "what the position is worth"}. A move in {coin} alone cannot trigger the exit.</>;
+    if (page === "expiry") return <>The slider changes the final {coin} price. Your size stays at {unit(p.size)}. At {showPrice(s.settle)}, the total result including earlier exits would be {sign(ends(s.settle) + p.realized)}.</>;
+    if (page === "transfer") return <>You have {cash(wallet)} in the practice wallet and {cash(free)} free in Options. Check the direction. Moving sample USDC never opens a trade.</>;
+    return null;
+  };
+  const explanation = !s.prompt && explain();
   return <div ref={frame} tabIndex={-1} className="not-prose ot" role="group" aria-label="Cove Options practice bot">
     <div className="ot-bar">
       <img alt="" src="/assets/brand-kit/CoveLogoBlue.svg" width="32" height="32" />
@@ -805,6 +834,10 @@ export const OptionsLesson = () => {
     </div>
     <div className="ot-guide" aria-live="polite">
       <b>{title}</b><div>{help}</div>
+      {explanation && <details className="ot-explain" key={page + String(adding)}>
+        <summary>Explain this screen</summary>
+        <div>{explanation}</div>
+      </details>}
       {page === "markets" && <div className="ot-row ot-jumps">
         {button("Try the $5 call", () => practice(false))}
         {button("Practice closing", () => practice(true))}

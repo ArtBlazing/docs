@@ -1,94 +1,173 @@
 ---
-title: "Your first option in Cove"
+title: "What is an option?"
 sidebarTitle: "Start here"
-description: "Explore 21 options markets across crypto, stocks, gold, oil and indices. Practice opening and closing a trade with sample USDC."
+description: "An option is a contract with an end date. What you get back depends on where the price finishes."
 icon: "graduation-cap"
 ---
 
+import { OptionControls } from "/snippets/options-controls.jsx";
+import { FirstCall } from "/snippets/options-first-call.jsx";
+import { OptionNumbers } from "/snippets/options-numbers.jsx";
 import { OptionsLesson } from "/snippets/options-lesson.jsx";
 import { OptionsPayoff } from "/snippets/options-payoff.jsx";
 
-## Choose a market
+<FirstCall />
 
-Send `/options` to [Cove in Telegram](https://t.me/cove_trading_bot). You'll see **All** markets with the price of each underlying and its **24h %** move. Tap a category, then a ticker such as **\$SOL** or **\$NVDA** to choose a strategy.
+[Guide me through a trade →](/features/options-trading) · [Explain the five views](#choose-a-view-in-telegram)
 
-Cove supports **21 markets**. The list in Telegram can change as expiries become available.
+[Explain the \$100 on my screen](#what-does-the-budget-button-buy) · [Look up a button](#what-does-this-button-do)
 
-| Tab | Markets |
-|---|---|
-| **Crypto** | BTC, ETH, SOL, HYPE, XRP, ZEC, ADA, PUMP, LIT, DRV, VVV, CC |
-| **Stocks** | NVDA, TSLA, GOOGL, SNDK, ANT |
-| **Other** | XAUT (gold), WTI (oil), US100 and US500 (indices) |
+## What do I own?
 
-**Can't find a ticker?** Use the arrows below the tickers to see the next page of markets (up to 10 per page). **Top** puts BTC and ETH first in **All**. **24h change** sorts by the biggest move in either direction. **Price** puts the highest price first.
+When you buy an ETH option in Cove, you own a **contract**. You don’t receive ETH. Any payout goes to your Options balance in **USDC**, a digital currency designed to track the US dollar.
 
-<Accordion title="Why is a market or expiry missing?">
-  Switch back to **All** and check the other pages. Cove looks for listed expiries at least 12 hours away. A market can disappear when no qualifying expiry remains. A listed market can still lack a quote for a particular strike. Try a different strike or date.
+- A **call** pays if the final price is **above** the price you chose.
+- A **put** pays if the final price is **below** the price you chose.
+
+That chosen price is the **strike**. The cost of the option is the **premium**. A payout only turns into profit once it covers your cost, including fees.
+
+<Accordion title="Who pays when I buy a call or a put?">
+  The buyer pays the premium up front. The seller receives it and takes on an obligation. If the option pays at expiry, the seller owes that amount. Derive handles the settlement.
+
+  **Selling a call you already own** closes your trade. **Selling a new option to open a trade** makes you responsible for its payout. In Cove, a strategy such as **Sell Puts** locks cash to cover that obligation.
 </Accordion>
 
-## Try your first trade
+<Accordion title="Why can a rise still lose money?" id="why-a-rise-can-still-lose-money">
+  Imagine ETH rises from \$1,425 to \$1,520 by the end date. Our call only pays on the last \$20, the part above the \$1,500 strike. It covers 0.15 ETH, so the payout is **\$20 × 0.15 = \$3**. After paying \$4.50 you lose **\$1.50**.
 
-Try **Stocks → \$NVDA → Bullish** or **Other → \$WTI → Bearish**. Tap **Back** to switch markets. For [the ETH trade in our screenshots](/features/options-trading), choose **Try the \$5 call** or **Practice closing**.
-
-**Practice only.** All 21 markets use sample funds, prices and dates here. No order leaves this page.
-
-<OptionsLesson />
-
-<Accordion title="What can I practice?">
-  - **Build a trade.** Try **ETH → Bullish**. Change the date and strike. Compare a \$5 budget with a specific ETH size. If there is too little free USDC, transfer sample funds or pick a smaller amount.
-  - **Read a sale.** Choose **Practice closing → 100% → Refresh**. Compare the estimate on the red button with **Received** on the receipt. Try a partial sale next and find **Still open**.
-  - **Handle a failed order.** Use **Practice a no-fill order** or **Practice a no-fill close**. Check your balance and positions to see what happened.
-  - **Set an exit.** Open **TP/SL**, save a level, then change the practice price. You can also use **What if I hold to expiry?** to try settlement prices.
-
-  The \$5 example uses figures from the guide. Other quotes and fills are simulated. The exercise tracks one position at a time, with simplified price steps, fees and fills. Live orders can fail. **Restart** resets only this exercise.
+  Using the rounded figures from the [opening receipt](/features/options-trading#7-open-once-and-read-the-receipt), you need \$4.50 ÷ 0.15 = \$30 above the strike to recover your cost. The **breakeven** at expiry is about **\$1,530**.
 </Accordion>
 
-## Why a rise can still lose money
+<Accordion title="What if I sell the option before the end?">
+  You can request a sale while the option is tradable. Buyers may pay for the time left. In our example, ETH was only \$1,461 when we sold the call for \$4.68. Subtract the \$4.50 cost and you get **\$0.18 profit**. We sold the whole position, so we had nothing left to collect at expiry.
 
-The call in the guide covered **0.15 ETH** and cost **\$4.50**. Its **strike** was **\$1,500**. We sold it early. Imagine we had kept it until expiry instead.
+  If you keep the position, **expiry** is when it ends. Derive calculates the final price and settles in USDC. Check the time on your ticket. The [BTC and ETH schedule](/features/options-positions#what-happens-at-expiry) differs from [other markets](https://docs.derive.xyz/settlement).
+</Accordion>
 
-| ETH at expiry | Payout | Net result |
-|---|---:|---:|
-| \$1,500 | \$0 | **−\$4.50** |
-| \$1,520 | \$3.00 | **−\$1.50** |
-| \$1,530 | \$4.50 | **\$0** |
-| \$1,600 | \$15.00 | **+\$10.50** |
-
-At **\$1,520**, ETH is \$20 above the strike. Multiply \$20 by 0.15 to get a \$3 payout. You still need \$1.50 to recover the premium. At **\$1,530**, the payout covers the full cost. That is your **breakeven** using the rounded receipt figures.
-
-<Note>**Expiry** is when the option ends. Before then, you can try to sell it at a live quote. Derive settles in USDC. The [BTC and ETH schedule](/features/options-positions#what-happens-at-expiry) does not apply to every market. Check the time on your ticket and [how Derive calculates settlement](https://docs.derive.xyz/settlement) for your market.</Note>
-
-## Open it in Telegram
-
-Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **Crypto → \$ETH → Bullish → Long Call**. Check **Expiry**, **Buy call**, and **In USD**. Use the date and prices available to you. The real quote will differ from this lesson.
-
-<Warning>**Open** in Telegram can place a real trade with one tap. The practice example above runs only on this page. Cove Options use real USDC on Derive and are unavailable in Paper mode.</Warning>
-
-<CardGroup cols={2}>
-  <Card title="Follow the live buttons" icon="list-ol" href="/features/options-trading">Open, sell and verify both receipts in Telegram.</Card>
-  <Card title="Manage the trade" icon="chart-line" href="/features/options-positions">Close part or all, set TP/SL or wait for settlement.</Card>
-</CardGroup>
-
-## Try a payoff chart
-
-Move the slider to change the price at expiry. Tap a **breakeven** to see a zero result. For a falling market choose **Bearish → Long Put**. A put pays out below the strike. You still need to cover the premium.
-
-<OptionsPayoff />
-
-The horizontal axis is ETH's settlement price. The vertical axis is profit or loss after the opening cost or credit. The chart shows part of the price range. **Max loss** includes outcomes beyond the edge of the chart. This separate chart uses fixed prices and a larger example of 1 ETH for all 14 strategies.
+<Accordion title="Can I lose more than I pay?">
+  When you **buy a call or put** as in this lesson, you can lose the entire cost. Selling an option to **open** a trade works differently. You receive a credit and lock cash. The loss can be much larger than the credit. [See the Sell Puts example](/features/options-strategies#yield).
+</Accordion>
 
 ## Choose a view in Telegram
 
-| What you expect | Tap | First strategy |
-|---|---|---|
-| A rise | **Bullish** | Long Call |
-| A fall | **Bearish** | Long Put |
-| A big move either way | **Volatile** | Long Straddle |
-| A finish in a range | **Neutral** | Long Butterfly |
-| A finish above the put strike | **Yield** | Sell Puts |
+After choosing a market, Cove asks **what you expect the price to do**. This filters the strategies you see. Choosing a view costs nothing.
 
-**Yield** involves selling a put and locking cash. A steep drop can cost far more than the credit you receive. [Compare all 14 strategies](/features/options-strategies) or [check the funding and fee rules](/features/options-balance).
+Imagine ETH starts at **\$2,500**. Pick the thought closest to yours. Each example uses one unit covering 1 ETH, separate from the smaller call above.
+
+<AccordionGroup>
+  <Accordion title="I think it will go up · Bullish">
+    **Long Call** · Pay \$100 for a call at \$2,500. At \$2,800 you get \$300 back, leaving **\$200 profit**. If ETH stays at \$2,500, you get nothing back and **lose \$100**.
+
+    Try \$2,600. You were right about the direction, but the \$100 payout only covers the cost.
+  </Accordion>
+  <Accordion title="I think it will go down · Bearish">
+    **Long Put** · Pay \$100 for a put at \$2,500. At \$2,300 you get \$200 back, leaving **\$100 profit**. At \$2,600 you get nothing back and **lose \$100**.
+
+    A put can make money when ETH falls even if you don't own ETH.
+  </Accordion>
+  <Accordion title="I expect a big move in either direction · Volatile">
+    **Long Straddle** · Buy both a call and a put at \$2,500 for \$200 total. At \$2,800 the call pays \$300. At \$2,200 the put pays \$300. Either way you **make \$100**.
+
+    If ETH jumps during the week but finishes back at \$2,500, both options pay zero. You **lose \$200**.
+  </Accordion>
+  <Accordion title="I think it will stay close to this price · Neutral">
+    **Long Butterfly** · Pay \$60 for a combination that pays most at \$2,500. If ETH ends right there, you get \$200 back and **make \$140**. At \$2,300 or \$2,700 you **lose the \$60**.
+
+    Neutral strategies differ. A butterfly rewards a finish near one target. An Iron Condor can give the same result across a range.
+  </Accordion>
+  <Accordion title="I think it will stay above a floor · Yield">
+    **Sell Puts** · You receive \$60 for agreeing to cover a fall below \$2,400. Cove locks \$2,400, including the \$60 credit. That leaves **\$2,340 of your money at risk**.
+
+    At \$2,500 you keep \$60. At \$2,000 you owe \$400, so you **lose \$340**. Yield can lose much more than it pays you.
+  </Accordion>
+</AccordionGroup>
+
+[Compare all 14 strategies at the same price](/features/options-strategies) · [Try the interactive chart](#try-a-payoff-chart)
+
+## What does the budget button buy?
+
+On a **Long Call** with **In USD** selected, **\$100 is your budget**. Cove calculates the size that fits. Tap any number on this example from the **Stocks** tab.
+
+<OptionNumbers />
+
+<Accordion title="My broker shows a $670 call. How can I enter $100 here?">
+  First check what the \$670 covers. A [standard US equity option](https://www.optionseducation.org/getcontentasset/8d382efb-64ba-431f-9b87-b7fc9b0916bf/50c2bc4c-a8ff-46ba-95c2-0e74752d147f/oic-options-overview-for-investors-final.pdf#page=3) typically covers 100 shares. If the quote is \$6.70 per share, one such contract costs **\$6.70 × 100 = \$670** before fees.
+
+  In Cove, you enter a **total budget** for an option on Derive. The venue sets the allowed size increments for that market. Check the number of units and total cost on the order, then **Position** and **Spent** on the receipt. The \$100 button alone tells you neither your size nor the price per unit.
+
+  Compare the exact underlying, expiry time, strike, contract size, settlement rules and fees before comparing totals. Matching dates and strikes alone don't make two contracts equivalent.
+</Accordion>
+
+<Accordion title="Am I buying a tokenized stock option or a share?">
+  Cove opens an option on **Derive**. You receive a position with a USDC payout at expiry. You don't receive stock, a token representing a share, or part of a brokerage contract. [How settlement works on Derive](https://docs.derive.xyz/settlement).
+</Accordion>
+
+<Accordion title="Do 9.7× and No cap tell me how much I’ll earn?">
+  **9.7×** estimates how sensitive this call’s value is to small moves in ANT right now. If ANT rose 1%, the call might gain roughly 9.7% in value if everything else stayed the same. That sensitivity changes with the price and time left. A fall can magnify losses too.
+
+  **No cap** means the call has no fixed upper limit on profit. You can still lose the entire cost. Read **Max loss** before deciding whether the risk fits your budget.
+</Accordion>
+
+## What does this button do?
+
+Choose a part of the trade, then the button you see in Telegram. These examples explain the controls without using any funds.
+
+<OptionControls />
+
+## Try your first trade
+
+**Want one step at a time?** [Start the guided ETH call](/features/options-trading). Use **Show me** whenever you get stuck.
+
+**Want to explore?** Choose **Try the \$5 call** or **Practice closing**. Tap **Explain this screen** to see how your numbers fit together. This practice bot uses sample funds and never sends an order.
+
+<OptionsLesson />
+
+<Accordion title="Give me another exercise">
+  - **Try a put.** Pick **Crypto → \$ETH → Bearish → Long Put**. After a practice fill, choose **What if I hold to expiry?** and lower the final price. Watch when the payout covers the cost.
+  - **Try a partial sale.** Start **Practice closing**. Choose **50%** and use the red button. Check **Still open** on the receipt.
+  - **Try a failed sale.** Choose **Practice a no-fill close**. Reopen the position to see what stayed in your account.
+  - **Try an automatic exit.** Open **TP/SL**, save a level, then change the practice price. A live trigger starts an attempt to close. A fill can fail.
+
+  The \$5 replay uses historical messages. Other prices, sizes, dates and fills are illustrative. This exercise tracks one position at a time. **Restart** clears only this lesson.
+</Accordion>
+
+## Open it in Telegram
+
+<Warning>**Open** in Telegram can spend real USDC in one tap. To look around, stop at the preview. Options are unavailable in Paper mode.</Warning>
+
+Send `/options` to [Cove](https://t.me/cove_trading_bot). Choose **Crypto → \$ETH → Bullish → Long Call**. Use an available expiry and strike. Read the size, maximum loss and breakeven before deciding.
+
+<CardGroup cols={2}>
+  <Card title="Follow the screenshots" icon="list-ol" href="/features/options-trading#1-open-options-in-telegram">Find each button and read the actual receipts.</Card>
+  <Card title="Manage a position" icon="chart-line" href="/features/options-positions">Sell part or all, set exits or wait for expiry.</Card>
+</CardGroup>
+
+## Choose a market
+
+Cove supports **21 markets**. After `/options`, tap a category, then a ticker. Try **Stocks → \$NVDA** or **Other → \$WTI**.
+
+<Accordion title="See the full list and sorting controls">
+  - **Crypto** · BTC, ETH, SOL, HYPE, XRP, ZEC, ADA, PUMP, LIT, DRV, VVV, CC
+  - **Stocks** · NVDA, TSLA, GOOGL, SNDK, ANT
+  - **Other** · XAUT (gold), WTI (oil), US100 and US500 (indices)
+
+  **All** shows up to ten markets per page. Use the arrows below the tickers to see the rest. **Top** puts BTC and ETH first. **24h change** sorts by the biggest move in either direction. **Price** puts the highest price first. These prices refer to the underlying assets.
+</Accordion>
+
+<Accordion title="Why is a market or expiry missing?">
+  Check **All** and the other pages. Cove looks for listed expiries at least 12 hours away. A market can disappear when no qualifying expiry remains. A particular strike might still have no quote. Try another strike or date.
+</Accordion>
+
+## Try a payoff chart
+
+Start with **Bullish → Long Call**. At \$2,600 you break even. Keep that price and switch to **Bull Call Spread**. Why does it make \$35? Open **Show each part of the calculation**.
+
+Each example covers 1 ETH and includes its opening cost or credit. Tap a breakeven below the chart to see a zero result.
+
+<OptionsPayoff />
+
+The horizontal axis shows ETH's final price. The vertical axis shows profit or loss. **Max loss** includes outcomes outside the visible chart.
 
 ## If Options is missing
 
-Check the active [profile](/essentials/profiles) and leave Paper mode. Look for **Options** in `/start` or send `/options`. If the profile has Options turned off, choose **Turn on Options** or open `/settings` → **Options**. Availability depends on your account and [Derive eligibility](https://www.derive.xyz/terms-of-use#eligibility). If you expected access, use [Support](/features/support).
+Check your [profile](/essentials/profiles) and leave Paper mode. Send `/options` or look in `/start`. If Options is off, choose **Turn on Options** or open `/settings` → **Options**. Access depends on your account and [Derive eligibility](https://www.derive.xyz/terms-of-use#eligibility). [Contact Support](/features/support) if you expected access.

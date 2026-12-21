@@ -1,11 +1,35 @@
 ---
-title: "Options strategies and strikes"
+title: "Which options strategy does what?"
 sidebarTitle: "Strategies and strikes"
-description: "Compare the 14 strategies by what you pay or receive, where they profit and where the loss stops growing."
+description: "Try the same price move with different strategies. See what you pay, what you get back and what you can lose."
 icon: "layer-group"
 ---
 
-Choose a view in `/options`, then tap the **strategy name ▾** to change the combination. Expand **How Long Call works** or the matching explanation under the card for a quick comparison. The menu shows strategies available to your account.
+import { OptionsPayoff } from "/snippets/options-payoff.jsx";
+
+A **view** is your idea about the market. A **strategy** is the combination of options you buy or sell for that idea. [Start with the basics](/features/options) if calls and puts are new to you.
+
+## Compare strategies
+
+Try **Bullish → Long Call**. Change the final price to **\$2,700**, then switch to **Bull Call Spread**. The second trade costs less. Move the price up again to see what you give up in exchange.
+
+<OptionsPayoff />
+
+Each example covers **1 ETH**. These are sample prices at expiry. In Telegram, send `/options`, choose a market and a view, then tap **strategy name ▾**. Expand **How Long Call works** or the matching explanation for your strategy.
+
+## Test your understanding
+
+<Accordion title="ETH rises to $2,600. Does every bullish trade make money?">
+  A \$2,500 call that cost \$100 pays exactly \$100. You break even. The Bull Call Spread paid the same \$100 at this price but cost only \$65, so it made \$35. The Bull Put Spread kept its \$70 credit. The same direction can give three different results.
+</Accordion>
+
+<Accordion title="What changes if ETH ends at $2,500 after a big jump?">
+  The Long Straddle loses \$200 because neither side pays. The Long Butterfly earns \$140 at its target. These outcomes use the final price. An earlier sale would depend on the quote at that time.
+</Accordion>
+
+<Accordion title="Why can I lose $340 after receiving $60?">
+  Sell Puts at \$2,400 means you cover the fall below \$2,400. At \$2,000 you owe \$400. The \$60 credit covers the first \$60. You lose the remaining \$340.
+</Accordion>
 
 ## How to read the rows
 
