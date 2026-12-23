@@ -1653,3 +1653,149 @@ html:has(.os-dialog[open]) { overflow: hidden; }
   .pd .pd-head .pd-line { justify-content: center; }
   .pd .pd-presets button:last-child { font-size: 12px; }
 }
+
+/* Private Disperse. Render the labels at reading size and keep the original in the zoom viewer. */
+figure.pds {
+  container-type: inline-size;
+  width: 100%;
+  margin: 20px auto 30px;
+  font: 16px/1.45 Inter, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.pds .pds-preview {
+  width: 100%;
+  display: block;
+  padding: 0;
+  background: #101c29;
+  color: #f6f9fc;
+  border-radius: 16px;
+  overflow: hidden;
+  text-align: left;
+  cursor: zoom-in;
+  font-size: clamp(16px, 3.45cqw, 21px);
+  letter-spacing: -.012em;
+}
+.pds .pds-preview b { color: #fff; font-weight: 600; }
+.pds-caption, .pds-caption > span, .pds-heading, .pds-actions, .pds-actions b,
+.pds-control, .pds-via > span, .pds-select, .pds-delay {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.pds-chat {
+  display: grid;
+  padding: clamp(15px, 4.4cqw, 29px);
+  gap: 8px;
+  background: #182735;
+}
+.pds-heading svg { color: #bdc9d6; flex-shrink: 0; width: 1.25em; }
+.pds-rate > span { display: inline-block; white-space: pre; }
+.pds-selection { display: grid; gap: 4px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid #405367; }
+.pds-warning { color: #ffda95; font-style: italic; }
+.pds-actions {
+  flex-wrap: wrap;
+  gap: .35em;
+  color: #7fccff;
+  margin-top: 3px;
+  font-weight: 500;
+}
+.pds-actions > span::after { content: " ·"; color: #a4b7c8; }
+.pds .pds-actions b {
+  gap: 6px;
+  border: 1.5px solid #84d9ff;
+  background: #174e76;
+  color: #e7f8ff;
+  border-radius: 8px;
+  padding: .18em .5em;
+}
+.pds .pds-caption {
+  font-size: 15px;
+  font-weight: 500;
+  color: #b6cadd;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 12px clamp(15px, 4.4cqw, 29px);
+  border-top: 1px solid #304459;
+  letter-spacing: 0;
+}
+.pds-caption > span:last-child { color: #96d5ff; }
+.pds-preview:hover .pds-caption > span:last-child { color: white; text-decoration: underline; }
+.pds-app {
+  display: grid;
+  gap: clamp(10px, 2.4cqw, 17px);
+  padding: clamp(10px, 3cqw, 20px);
+  background: #030919;
+  font-size: clamp(16px, 3.2cqw, 19px);
+}
+.pds-box {
+  display: grid;
+  gap: .7em;
+  background: #0c1525;
+  border: 1px solid #2c394b;
+  border-radius: 15px;
+  padding: clamp(12px, 3.2cqw, 21px);
+}
+.pds-randomize {
+  background: #006bdc;
+  text-align: center;
+  color: white;
+  font-weight: 600;
+  padding: .6em;
+  border-radius: 10px;
+}
+.pds-control { justify-content: space-between; gap: .7em; color: #bacbde; }
+.pds-range {
+  position: relative;
+  height: 8px;
+  border-radius: 9px;
+  background: linear-gradient(90deg, #1689ff 50%, #d6e0ea 50%);
+  flex: 1;
+}
+.pds-range::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%,-50%);
+  width: 1em;
+  height: 1em;
+  border-radius: 50%;
+  background: #1689ff;
+}
+.pds-select, .pds-amount, .pds-delay {
+  justify-content: space-between;
+  background: #131f33;
+  padding: .38em .7em;
+  border: 1px solid #2a384e;
+  border-radius: 9px;
+}
+.pds-select { flex: 1; background: #0a1220; }
+.pds-select::after {
+  content: "";
+  width: .45em;
+  height: .45em;
+  transform: rotate(45deg);
+  border: solid #dae7f8;
+  border-width: 0 2px 2px 0;
+  margin: 0 .1em .23em;
+}
+.pds-via > span:first-child { flex: 1; }
+.pds-delay { gap: 1em; }
+.pds-delay > span { color: #b1c6dc; }
+.pds .os-scroll { margin-bottom: 10px; }
+@container (max-width: 400px) {
+  .pds .pds-caption { font-size: 14px; }
+  .pds-chat { padding: 14px; }
+  .pds-actions { gap: 5px; }
+  .pds .pds-actions b { padding: .2em .35em; gap: 4px; }
+  .pds-via, .pds-via > span { gap: 6px; }
+  .pds-select, .pds-delay { padding-inline: 8px; }
+}
+@container (max-width: 333px) {
+  .pds-actions > span:nth-child(2)::after { content: ""; }
+  .pds .pds-actions b { margin-right: 50%; }
+  .pds .pds-caption { justify-content: center; }
+  .pds-caption > span:first-child { display: none; }
+  .pds-via { display: grid; grid-template-columns: 1fr; }
+  .pds-delay { flex: 1; }
+}

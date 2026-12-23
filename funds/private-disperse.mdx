@@ -5,6 +5,7 @@ icon: "shuffle"
 ---
 
 import { PrivateDisperseDemo } from "/snippets/private-disperse.jsx";
+import { DisperseScreen } from "/snippets/private-disperse-screen.jsx";
 
 **Different amounts** → Tap **Configure** in the **Private mode** preview, then **Randomize all**. Adjust **Spread** and choose **Over → Right away** to skip scheduled delays.
 
@@ -19,11 +20,7 @@ import { PrivateDisperseDemo } from "/snippets/private-disperse.jsx";
 3. Tap **Custom** and send `1000` or `2000` in the chat. This sets the **total**. An even split allocates 100 or 200 USDC per wallet before fees.
 4. Turn on **Private** above the send button. For a spread, tap **Configure** in the message, beside **Best rate**. The green button can start a real payment.
 
-<div className="cove-guide-figure">
-  <Frame caption="Look for Configure at the end of the Private mode preview.">
-    <img src="/assets/guide-screenshots/private-disperse-configure.png" alt="Telegram preview with Randomize, Best rate and Configure below the estimated receipt." width={429} height={78} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+<DisperseScreen view="configure" src="/assets/guide-screenshots/private-disperse-configure.png" />
 
 ## Try it with 10 wallets
 
@@ -40,11 +37,9 @@ With valid wallets selected, **Configure** opens Cove Wallets at **Amounts** (st
 3. Choose **Over**. **Right away** sets every delay to zero. With **30m**, **1h**, **3h**, **6h**, **12h** or **24h**, one wallet starts right away and the others start within that window. Exchanges still need time to process each payment.
 4. Make any manual edits **last**. Each row has an amount, **Via** (exchange) and **After** (delay in minutes). Changing the total, Spread or Over can replace your edits. Check that **Rows total** matches your total.
 
-<div className="cove-guide-figure">
-  <Frame caption="A two-wallet example from staging. The split is $575 and $425 before fees, with both delays at 0m.">
-    <img src="/assets/guide-screenshots/private-disperse-spread.png" alt="Cove Wallets showing Randomize all, Spread at 40%, Over set to Right away and two different amounts." width={364} height={437} className="cove-guide-screenshot" />
-  </Frame>
-</div>
+In this two-wallet example, 1,000 USDC splits into **575** and **425** before fees. Both delays are **0m**.
+
+<DisperseScreen view="spread" src="/assets/guide-screenshots/private-disperse-spread.png" />
 
 If **Wallets receive** appears, choose **USDC** or native **SOL** for the whole run. The paying wallet always sends Solana USDC. Changing the asset updates the quote and minimums.
 
@@ -59,11 +54,7 @@ Tap **Continue**. On **Confirm the run**, check **You send**, **Fees**, **They r
   <Accordion title="Why is Spread disabled or the amount below minimum?">
     Each wallet needs at least **12.50 USDC**. Ten wallets need at least **125 USDC** before any higher exchange minimums or fee checks. At the minimum there may be no room to vary amounts. Increase the total, choose fewer wallets or change a flagged route.
 
-    <div className="cove-guide-figure">
-      <Frame caption="This staging preview blocks a $20.24 split because each of two wallets needs at least $12.50.">
-        <img src="/assets/guide-screenshots/private-disperse-minimum.png" alt="Two recipients selected in Telegram with a below-minimum warning and an inactive Private Disperse button." width={435} height={546} className="cove-guide-screenshot" />
-      </Frame>
-    </div>
+    <DisperseScreen view="minimum" src="/assets/guide-screenshots/private-disperse-minimum.png" />
   </Accordion>
   <Accordion title="What if Configure opens an earlier step?">
     At **Which wallet pays?**, choose a funded wallet and tap **Continue**. At **Which wallets receive?**, select one profile and 1–10 of your own Solana wallets. Tap **Continue** to reach **Amounts**. Switching the receiving profile clears its selection.
