@@ -1799,3 +1799,111 @@ figure.pds {
   .pds-via { display: grid; grid-template-columns: 1fr; }
   .pds-delay { flex: 1; }
 }
+
+/* Real Telegram transfer panels. The hit areas follow the 435px staging captures. */
+.pt-panel { container-type: inline-size; }
+.pt-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 555px;
+  margin: 0 auto;
+  background: #101c29;
+  border: 1px solid #293e53;
+  border-radius: 16px;
+  overflow: hidden;
+}
+.pt-stage { background: #0e1621; min-width: 0; align-self: start; }
+.pt-tabs { display: flex; padding: 8px; align-items: center; gap: 5px; background: #101c29; }
+.pt-panel .pt-tabs button {
+  display: flex;
+  align-items: center;
+  font: 600 15px/1.2 Inter, system-ui, sans-serif;
+  color: #b6d2e8;
+  border-radius: 8px;
+  min-height: 42px;
+  padding: 6px 12px;
+}
+.pt-panel .pt-tabs button[aria-pressed=true] { color: white; background: #205577; }
+.pt-panel .pt-tabs .pt-expand { margin-left: auto; gap: 7px; color: #8ed3ff; }
+.pt-capture { position: relative; width: 100%; }
+.pt-panel .pt-original { display: block; width: 100%; padding: 0; cursor: zoom-in; }
+.pt-panel .pt-original img, #content .pt-panel .pt-original img {
+  display: block;
+  width: 100% !important;
+  max-width: none !important;
+  height: auto !important;
+  border: none !important;
+  margin: 0 !important;
+  border-radius: 0 !important;
+}
+.pt-panel .pt-private, .pt-highlight {
+  display: flex;
+  position: absolute;
+  border-radius: 7px;
+  padding: 0;
+  align-items: stretch;
+  box-shadow: inset 0 0 0 2px #ffda75, 0 0 0 1px #0e1621;
+}
+.pt-panel .pt-private {
+  left: 0.6%; right: 0.6%; top: 75.9%; height: 7.8%;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 7%;
+}
+.pt-private span { color: #ffe193; font-size: clamp(14px, 3.3cqw, 17px); font-weight: 650; }
+.pt-panel [data-private=on] .pt-private { top: 79%; height: 6.8%; box-shadow: none; }
+.pt-highlight { left: 1%; top: 39.4%; width: 71%; height: 14%; pointer-events: none; }
+.pt-hotspots { position: absolute; display: flex; bottom: 0; left: 0; width: 78%; height: 48%; pointer-events: auto; }
+.pt-panel .pt-hotspots > * { flex: 1; padding: 0; border-radius: 6px; cursor: pointer; }
+.pt-panel .pt-hotspots > :first-child { flex: 1.18; }
+.pt-panel .pt-hotspots > :nth-child(2) { flex: .9; }
+.pt-hotspots > :hover, .pt-private:hover { background: #7fd0ff1f; }
+.pt-panel .pt-explain {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 14px 18px;
+  margin: 0;
+  color: #d3e4f4;
+  font: 400 16px/1.4 Inter, system-ui, sans-serif;
+}
+.pt-panel .pt-explain > * {
+  display: grid;
+  gap: 4px;
+  text-align: left;
+  color: inherit;
+  font: inherit;
+  padding: 12px 0;
+  text-decoration: none;
+  border-top: 1px solid #2e435a;
+}
+.pt-panel .pt-explain > :last-child { padding-bottom: 4px; }
+.pt-panel .pt-explain b { font-size: 17px; color: #85d0ff; font-weight: 650; }
+.pt-panel .pt-explain strong { color: white; font-weight: 600; }
+.pt-panel .pt-explain .pt-result { padding-top: 2px; border: 0; }
+.pt-panel .pt-result b { color: #ffdf86; }
+.pt-panel .pt-result small { color: #b2c8db; font-size: 14px; }
+.pt-panel .pt-explain :is(button,a):hover b { text-decoration: underline; }
+.pt-panel a:focus-visible, .pt-panel .pt-stage button:focus-visible { outline: 3px solid #9edfff; outline-offset: -3px; }
+.pt-panel .os-scroll { margin-bottom: 10px; }
+@container (min-width: 675px) {
+  .pt-layout { max-width: none; grid-template-columns: minmax(435px, 62%) minmax(0, 1fr); align-items: center; }
+  .pt-panel .pt-explain { padding: 15px 19px; }
+}
+@container (max-width: 674px) {
+  .pt-panel .pt-explain .pt-result { display: flex; flex-wrap: wrap; gap: 3px 12px; }
+  .pt-panel .pt-explain .pt-result small { width: 100%; }
+}
+@container (max-width: 365px) {
+  .pt-panel .pt-tabs button { font-size: 14px; padding-inline: 8px; }
+  .pt-panel .pt-tabs { padding: 4px; gap: 2px; }
+  .pt-panel .pt-tabs .pt-expand { gap: 4px; }
+  .pt-private span { font-size: 13px; }
+  .pt-panel .pt-private { padding-right: 4%; }
+}
+@container (max-width: 302px) {
+  .pt-panel .pt-tabs button { font-size: 13px; padding-inline: 5px; }
+  .pt-panel .pt-tabs .pt-expand svg { display: none; }
+}
+.pd .pd-private[aria-pressed=false] { border: 2px solid #ffda75; }
+.pd .pd-send.pd-standard:disabled { background: #286541; opacity: 1; color: #dfede4; }

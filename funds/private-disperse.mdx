@@ -1,38 +1,34 @@
 ---
 title: "Private Disperse"
-description: "Split 1,000 or 2,000 USDC across 10 of your Solana wallets with equal or varied amounts."
+description: "Open /transfer → On-chain. Pick your wallets and amount, then tap Private above the green button."
 icon: "shuffle"
 ---
 
 import { PrivateDisperseDemo } from "/snippets/private-disperse.jsx";
 import { DisperseScreen } from "/snippets/private-disperse-screen.jsx";
+import { PrivateTransferPanel } from "/snippets/private-transfer-panel.jsx";
 
-**Different amounts** → Tap **Configure** in the **Private mode** preview, then **Randomize all**. Adjust **Spread** and choose **Over → Right away** to skip scheduled delays.
+<PrivateTransferPanel />
 
-**Equal shares** → Stay in Telegram. **Randomize** changes the exchange routes while keeping the split even. Check the fee and **Est. receive** before tapping **Private Disperse**.
-
-[Try the 10-wallet example ↓](#try-it-with-10-wallets)
-
-## Send to 10 wallets from your phone
-
-1. Send `/transfer` and choose **On-chain** if prompted. Under **From**, select one wallet holding Solana USDC.
-2. Under **To**, tap **Switch** and choose a different [profile](/essentials/profiles) with 10 receiving wallets. Open **To** → **Select all** and check **Selected (10)**. The source profile has room for only nine other wallets.
-3. Tap **Custom** and send `1000` or `2000` in the chat. This sets the **total**. An even split allocates 100 or 200 USDC per wallet before fees.
-4. Turn on **Private** above the send button. For a spread, tap **Configure** in the message, beside **Best rate**. The green button can start a real payment.
-
-<DisperseScreen view="configure" src="/assets/guide-screenshots/private-disperse-configure.png" />
+The green button sends funds in Telegram. It reads **Private Send** for one wallet and **Private Disperse** for several.
 
 ## Try it with 10 wallets
 
-Start with the Telegram preview or choose **Start at /transfer** to pick the wallets yourself. The demo uses sample USDC balances, routes and fees. It cannot send funds.
+1. **From** → one wallet holding Solana USDC.
+2. **To** → **Switch** to a different [profile](/essentials/profiles) with 10 wallets → **Select all**.
+3. **Custom** → enter `1000` or `2000` for the whole group → tap **Private**.
+
+**Equal amounts** — Stay in Telegram for 100 or 200 USDC per wallet before fees. Check **Est. receive** before sending.
+
+**Different amounts** — Tap **Configure** → **Randomize all** → adjust **Spread**. Choose **Over → Right away** for zero scheduled delay.
 
 <PrivateDisperseDemo />
 
 ## Set the spread and timing
 
-With valid wallets selected, **Configure** opens Cove Wallets at **Amounts** (step 3 of 4). Check **Total to disperse**. The prefilled rows start with equal shares and zero delay. The **40%** spread and **1h** window apply when you generate a split.
+With wallets selected, **Configure** opens Cove Wallets at **Amounts** (step 3 of 4). The rows start equal with no delay. Check **Total to disperse**.
 
-1. Tap **Randomize all** to generate amounts, exchanges and delays. Tap again for another split.
+1. Tap **Randomize all** to generate amounts, exchanges and delays. The defaults are **40%** spread and **1h**. Tap again for another split.
 2. Move **Spread** from **0%** to **80%** to vary the amounts. Higher values allow more variation. Rounding and exchange minimums can leave some wallets with the same amount.
 3. Choose **Over**. **Right away** sets every delay to zero. With **30m**, **1h**, **3h**, **6h**, **12h** or **24h**, one wallet starts right away and the others start within that window. Exchanges still need time to process each payment.
 4. Make any manual edits **last**. Each row has an amount, **Via** (exchange) and **After** (delay in minutes). Changing the total, Spread or Over can replace your edits. Check that **Rows total** matches your total.
@@ -48,8 +44,11 @@ Tap **Continue**. On **Confirm the run**, check **You send**, **Fees**, **They r
 ## If you get stuck
 
 <AccordionGroup>
-  <Accordion title="Why are the amounts still equal?">
-    Telegram’s **Randomize** tries another exchange assignment. **Best rate** requests Husher’s route. Both keep even shares and zero scheduled delay. Open **Configure** and tap **Randomize all** or move **Spread**. Check the rows before continuing.
+  <Accordion title="Does Best rate always pay more?">
+    **Best rate** quotes Husher’s own route. **Randomize** tries other eligible exchanges. In the staging example above, a 20.24 USDC payment showed **18.73 USDC** via Gate.io and **18.68 USDC** via Husher. Compare **Est. receive** each time. Both options keep the split even.
+  </Accordion>
+  <Accordion title="Why can I only select nine wallets?">
+    A profile holds up to 10 wallets. The paying wallet cannot receive its own transfer. Under **To**, use **Switch** to select a different profile for all 10 recipients.
   </Accordion>
   <Accordion title="Why is Spread disabled or the amount below minimum?">
     Each wallet needs at least **12.50 USDC**. Ten wallets need at least **125 USDC** before any higher exchange minimums or fee checks. At the minimum there may be no room to vary amounts. Increase the total, choose fewer wallets or change a flagged route.
@@ -60,7 +59,7 @@ Tap **Continue**. On **Confirm the run**, check **You send**, **Fees**, **They r
     At **Which wallet pays?**, choose a funded wallet and tap **Continue**. At **Which wallets receive?**, select one profile and 1–10 of your own Solana wallets. Tap **Continue** to reach **Amounts**. Switching the receiving profile clears its selection.
   </Accordion>
   <Accordion title="Where is Private?">
-    Use the on-chain USDC form on an enabled, live profile. Private is hidden in paper mode. It requires one source and your own wallets. For a standard transfer see [Transfer](/features/transfers). For an external address see [Private Withdraw](/funds/private-withdraw).
+    If `/transfer` opens the USDC form directly, skip **On-chain**. **Private** sits above the send button on enabled live profiles. It requires one source and your own wallets. For a standard transfer see [Transfer](/features/transfers). For an external address see [Private Withdraw](/funds/private-withdraw).
   </Accordion>
 </AccordionGroup>
 

@@ -13,7 +13,7 @@ export const PrivateDisperseDemo = () => {
   const cents = str => /^\d+(\.\d{0,2})?$/.test(str) ? Math.round(Number(str) * 100) : 0;
   const example = total => ({
     from: !!total, profile: !!total, ids: total ? wallets : [],
-    total, preset: 0, active: !!total, route: 0
+    total, preset: 0, active: false, route: 0
   });
   const [form, setForm] = useState(() => example(100000));
   const [screen, setScreen] = useState("bot");
@@ -24,11 +24,16 @@ export const PrivateDisperseDemo = () => {
   const [editing, setEditing] = useState(0);
   const box = useRef(null);
   const prompt = useRef(null);
+  const quote = useRef(null);
   const { from, profile, ids, active, total, route, preset } = form;
   const count = ids.length;
   const enough = count > 0 && total >= minimum * count;
   const complete = from && count > 0 && total > 0;
   const ready = active && complete && enough;
+  useEffect(() => {
+    if (active && quote.current && quote.current.getBoundingClientRect().top < 135)
+      quote.current.scrollIntoView({ block: "center" });
+  }, [active]);
   const go = next => {
     setScreen(next);
     setError("");
@@ -165,10 +170,11 @@ export const PrivateDisperseDemo = () => {
     !profile ? "Tap Switch under To. Choose the Trading profile for all 10 wallets." :
     !count ? "Open To and tap Select all to choose 10 wallets." :
     !total ? "Choose Custom and enter 1000 or 2000 as the total." :
-    !active ? "Turn on Private to see the route and fees." :
+    !active ? "Tap Private above the green button to reveal the three links." :
     !enough ? "Increase the total or select fewer wallets." :
     count === 1 ? "Select more wallets under To to try a spread." :
-    "Tap Configure to vary amounts. Randomize only changes the route.";
+    route === 4 ? "Best rate quotes Husher. Compare Est. receive with other routes." :
+    "Randomize changes exchanges. Use Configure to vary amounts.";
   const line = (label, value) => <div className="pd-line"><span>{label}</span><b>{value}</b></div>;
   const button = (label, onClick, selected = false) =>
     <button type="button" key={label} aria-pressed={selected} onClick={onClick}>{label}</button>;
@@ -195,11 +201,12 @@ export const PrivateDisperseDemo = () => {
           <strong>Transfer USDC</strong>
           {line("From", from ? "Main" : "Select wallet")}
           {line("Send", total ? money(total) : "Choose amount")}
+          {!active && complete && count > 1 && line("Get", "≈" + money(Math.round(total / count)) + "/wallet")}
           <div className="pd-line">
             <span>To · {profile ? "Trading" : "Main"} <button type="button" className="pd-link" onClick={() => update({}, "switch")}>Switch</button></span>
             <b>Selected ({count})</b>
           </div>
-          {active && <div className="pd-quote">
+          {active && <div className="pd-quote" ref={quote}>
             <b>Private mode · Instant</b>
             {!complete ? <div>Select a source, recipients and an amount.</div> :
              !enough ? <div className="pd-alert">Below minimum · $12.50 per recipient</div> :
@@ -242,10 +249,10 @@ export const PrivateDisperseDemo = () => {
             </form>
             {error && <div role="alert" className="pd-alert">{error}</div>}
           </>}
-          {button("Private", () => update({ active: !active }), active)}
-          <button type="button" className="pd-send" disabled={!ready || panel === "custom"} onClick={send}>
+          <button type="button" className="pd-private" aria-pressed={active} onClick={() => update({ active: !active })}>Private</button>
+          <button type="button" className={"pd-send" + (!active && complete ? " pd-standard" : "")} disabled={!ready || panel === "custom"} onClick={send}>
             {!from ? "Select wallet(s) from" : !count ? "Select wallet(s) to" : !total ? "Select amount" :
-              !active ? "Turn on Private to practice" : operation + " " + money(total) + " USDC"}
+              (!active ? count === 1 ? "Send" : "Disperse" : operation) + " " + money(total) + " USDC"}
           </button>
         </div>
         {ready && <div className="pd-foot">{count} × {total % count ? "≈" : ""}{money(Math.round(total / count))} before fees · No scheduled delay</div>}
