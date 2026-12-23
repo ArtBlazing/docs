@@ -80,7 +80,7 @@ export const TransferFlowDemo = () => {
             ? "Fix amount"
             : null;
   const action = ready
-    ? `${form.privateMode ? "Private " : ""}${operation === "Send to user" ? "Send" : operation} ${dollars(total)}${isUser ? ` to ${form.recipient}` : ""}`
+    ? `${form.privateMode ? "Private " : ""}${operation === "Send to user" || operation === "Transfer" ? "Send" : operation} ${dollars(total)}${isUser ? ` to ${form.recipient}` : ""}`
     : missing;
 
   const reset = () => {
@@ -276,13 +276,12 @@ export const TransferFlowDemo = () => {
           </div>
           {sideControls("from")}
           {sideControls("to")}
-          <DemoRow four>{[25, 50, 75, 100].map((value) => (
+          <DemoRow four>{[25, 50, 100].map((value) => (
             <DemoButton key={value} pressed={form.amount?.kind === "percent" && form.amount.value === value}
               onClick={() => setPercentage(value)}>{value}%</DemoButton>
-          ))}</DemoRow>
-          <DemoRow><DemoButton onClick={() => { setInput("amount"); setDraft(""); }}>
-            Custom {sources.length > 1 ? "%" : "USD or %"}
-          </DemoButton></DemoRow>
+          ))}
+            <DemoButton onClick={() => { setInput("amount"); setDraft(""); }}>Custom</DemoButton>
+          </DemoRow>
           <DemoRow><DemoButton tone={form.privateMode ? "blue" : ""} pressed={form.privateMode} onClick={togglePrivate}>🛡️ Private</DemoButton></DemoRow>
           {form.privateMode && <DemoRow>
             <DemoButton onClick={() => chooseRoute(false)}>Randomize</DemoButton>
@@ -323,7 +322,8 @@ export const TransferFlowDemo = () => {
           <div className="cove-demo-message">
             <p>🛡️ <b>Configure Private route</b></p>
             <p>From: {labels(form.fromIds)}<br />To: {labels(form.toIds)}<br />Via: {form.route}</p>
-            <p className="cove-demo-subtle">In Cove, Configure opens Cove Wallets to choose routes, splits and timing. This demo stays on the page.</p>
+            <p className="cove-demo-subtle">In Telegram, Randomize changes the route. In Cove Wallets, Randomize all changes amounts, routes and delays.</p>
+            <a className="cove-demo-link" href="/funds/private-disperse#try-it-with-10-wallets">Try Spread with 10 wallets →</a>
           </div>
           <DemoRow><DemoButton onClick={() => setScreen("form")}>Back to Transfer</DemoButton></DemoRow>
         </>

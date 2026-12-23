@@ -38,7 +38,7 @@ Several sources **and** several destinations are refused because there is no uni
 
 ### Choose the amount
 
-Use **25% / 50% / 75% / 100%** or **Custom**. With **one source**, typing `35` means **35 USDC** and `35%` means 35% of that wallet's balance. With **several sources**, Custom takes a percentage of **each selected wallet's balance**; `35` and `35%` both mean 35% per wallet. If you switch from one source to several, an absolute amount is cleared so it cannot silently become a percentage.
+Use **25% / 50% / 100%** or **Custom**. For 75%, enter `75%` under **Custom**. With **one source**, typing `35` means **35 USDC** and `35%` means 35% of that wallet's balance. With **several sources**, Custom takes a percentage of **each selected wallet's balance**. Both `35` and `35%` mean 35% per wallet. Switching from one source to several clears an absolute amount.
 
 The bottom action names the amount and operation when the form is ready. Before that, it identifies the first missing field, such as **Select source wallet**, **Select destination**, or **Fix amount**. Check the actual total and every destination before tapping the final action. Standard USDC transfers start at **$0.01**, subject to the live balance and any displayed cost.
 
@@ -67,13 +67,17 @@ Review the total and the per-wallet result. A partial batch can leave some legs 
 
 When offered, tap **Private** above the final action. It is available for transfers **from one source to your own receiving wallet or wallets**. It does not send privately to a `@username` and does not collect from several sources.
 
-The form shows a route preview and estimated receive amount. **Randomize** tries another eligible major exchange; **Best rate** selects the Husher route; **Configure** opens Cove Wallets for more control over the route, splits and timing. A selected route remains selected while you adjust the amount. The current minimum is **$12.50 per recipient**, or a higher live provider minimum; a quote must still be feasible after fees. Do not treat the estimate as a completed payment.
+**Private mode · Instant** splits the total evenly with no scheduled delay. **Randomize** changes exchange routes when alternatives are available. **Best rate** requests Husher's route. Check **Est. receive** and fees before sending. Each wallet needs at least **12.50 USDC**, and the exchange may require more after fees.
 
-<Frame caption="Private Disperse adds a route preview and estimated receive amount before the final action.">
-  <img src="/assets/guide-screenshots/transfer-private-preview-2026-12.png" alt="Private Disperse inside the Telegram USDC form with route, estimated receive, Randomize, Best rate and Configure controls." width={599} height={846} className="cove-guide-screenshot" />
-</Frame>
+<div className="cove-guide-figure">
+  <Frame caption="Configure opens the Mini App from the route preview.">
+    <img src="/assets/guide-screenshots/private-disperse-configure.png" alt="Private mode preview with the Configure link beside Best rate." width={429} height={78} className="cove-guide-screenshot" />
+  </Frame>
+</div>
 
-For external destinations, use [Withdraw](/funds/withdraw), which has its own Private toggle. For the full Mini App controls, see [Private Disperse](/funds/private-disperse).
+For different amounts, choose **Configure** → **Randomize all** and adjust **Spread**. Choose **Over → Right away** to keep delays at zero. [Practice splitting 1,000 or 2,000 USDC across 10 wallets](/funds/private-disperse#try-it-with-10-wallets).
+
+For external destinations, use [Withdraw](/funds/withdraw), which has its own Private toggle.
 
 ## Check the result
 
