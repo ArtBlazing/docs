@@ -1676,7 +1676,8 @@ figure.pds {
   letter-spacing: -.012em;
 }
 .pds .pds-preview b { color: #fff; font-weight: 600; }
-.pds-caption, .pds-caption > span, .pds-heading, .pds-actions, .pds-actions b,
+.pds .pds-preview:has(> .os-image) { max-width: var(--telegram-width); margin: auto; }
+.pds-caption, .pds-caption > span,
 .pds-control, .pds-via > span, .pds-select, .pds-delay {
   display: flex;
   align-items: center;
@@ -1688,26 +1689,9 @@ figure.pds {
   gap: 8px;
   background: #182735;
 }
-.pds-heading svg { color: #bdc9d6; flex-shrink: 0; width: 1.25em; }
-.pds-rate > span { display: inline-block; white-space: pre; }
 .pds-selection { display: grid; gap: 4px; padding-bottom: 12px; margin-bottom: 4px; border-bottom: 1px solid #405367; }
 .pds-warning { color: #ffda95; font-style: italic; }
-.pds-actions {
-  flex-wrap: wrap;
-  gap: .35em;
-  color: #7fccff;
-  margin-top: 3px;
-  font-weight: 500;
-}
-.pds-actions > span::after { content: " ·"; color: #a4b7c8; }
-.pds .pds-actions b {
-  gap: 6px;
-  border: 1.5px solid #84d9ff;
-  background: #174e76;
-  color: #e7f8ff;
-  border-radius: 8px;
-  padding: .18em .5em;
-}
+.pds-actions { color: #7fccff; font-weight: 500; }
 .pds .pds-caption {
   font-size: 15px;
   font-weight: 500;
@@ -1782,30 +1766,78 @@ figure.pds {
 .pds-via > span:first-child { flex: 1; }
 .pds-delay { gap: 1em; }
 .pds-delay > span { color: #b1c6dc; }
-.pds .os-scroll { margin-bottom: 10px; }
 @container (max-width: 400px) {
   .pds .pds-caption { font-size: 14px; }
   .pds-chat { padding: 14px; }
-  .pds-actions { gap: 5px; }
-  .pds .pds-actions b { padding: .2em .35em; gap: 4px; }
   .pds-via, .pds-via > span { gap: 6px; }
   .pds-select, .pds-delay { padding-inline: 8px; }
 }
 @container (max-width: 333px) {
-  .pds-actions > span:nth-child(2)::after { content: ""; }
-  .pds .pds-actions b { margin-right: 50%; }
   .pds .pds-caption { justify-content: center; }
   .pds-caption > span:first-child { display: none; }
   .pds-via { display: grid; grid-template-columns: 1fr; }
   .pds-delay { flex: 1; }
 }
 
-/* Real Telegram transfer panels. The hit areas follow the 435px staging captures. */
+/* ShareX captured Telegram at 125% scaling. Cap originals at the source size.
+   Larger reading sizes use live text, so the PNG never fills a wide dialog. */
+.pt-panel, .pds {
+  --capture-scale: 1;
+  --telegram-width: calc(544px / var(--capture-scale));
+}
+@media (min-resolution: 1.25dppx) {
+  .pt-panel, .pds { --capture-scale: 1.25; }
+}
+.capture-viewer.os-dialog {
+  --image-width: calc(var(--capture-width) / var(--capture-scale));
+  width: min(96vw, calc(var(--image-width) + 24px));
+  font: 500 15px/1.35 Inter, system-ui, sans-serif;
+}
+.capture-viewer.os-dialog[data-mode=text] { width: min(96vw, 744px); }
+.capture-viewer .os-scroll { container-type: inline-size; margin-bottom: 10px; }
+.capture-viewer .os-tools { padding: 10px; gap: 4px; }
+.capture-viewer .os-tools button { padding: 8px 11px; background: transparent; color: #b6d2e8; }
+.capture-viewer .os-tools button[aria-pressed=true] { color: white; background: #205577; }
+.capture-viewer .os-tools :last-child { margin-left: auto; color: white; background: #233347; }
+.capture-viewer .os-tools button:hover { background: #314a61; }
+.capture-viewer .os-image {
+  max-width: var(--image-width);
+  margin: 0 auto;
+  text-decoration: none;
+  cursor: zoom-in;
+}
+.capture-viewer .os-image img, #content .capture-viewer .os-image img { border-radius: 0 !important; }
+.capture-viewer .pds-app { font-size: clamp(18px, 3.5cqw, 24px); }
+.pt-transcript {
+  background: #0e1621;
+  color: #f4f9ff;
+  font: 400 clamp(18px, 3.45cqw, 24px)/1.35 "Segoe UI", system-ui, sans-serif;
+  text-align: left;
+}
+.pt-transcript b { font-weight: 600; color: #fff; }
+.pt-message { display: grid; gap: .75em; padding: 1em; background: #182735; border-radius: 10px; }
+.pt-message span { color: #79c7ff; }
+.pt-message .pt-detail { padding-left: .6em; border-left: 3px solid #ffda75; }
+.pt-keyboard, .pt-keyboard > div { display: grid; gap: 3px; margin-top: 3px; }
+.pt-keyboard > div { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); margin: 0; }
+.pt-keyboard b { display: grid; place-items: center; padding: .48em .12em; border-radius: 8px; background: #1d2b39; text-align: center; }
+.pt-keyboard .pt-chosen { background: #2b6b82; }
+.pt-keyboard .pt-green { background: #347232; }
+.pt-keyboard .pt-target { box-shadow: inset 0 0 0 2px #ffda75; }
+@container (max-width: 380px) {
+  .pt-keyboard > div { font-size: 15px; }
+  .pt-message { padding: .7em; }
+}
+@media (max-width: 395px) {
+  .capture-viewer .os-tools button { padding-inline: 6px; font-size: 14px; }
+}
+
+/* The hit areas follow the 544px Telegram captures. */
 .pt-panel { container-type: inline-size; }
 .pt-layout {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  max-width: 555px;
+  max-width: calc(var(--telegram-width) + 2px);
   margin: 0 auto;
   background: #101c29;
   border: 1px solid #293e53;
@@ -1885,9 +1917,8 @@ figure.pds {
 .pt-panel .pt-result small { color: #b2c8db; font-size: 14px; }
 .pt-panel .pt-explain :is(button,a):hover b { text-decoration: underline; }
 .pt-panel a:focus-visible, .pt-panel .pt-stage button:focus-visible { outline: 3px solid #9edfff; outline-offset: -3px; }
-.pt-panel .os-scroll { margin-bottom: 10px; }
 @container (min-width: 675px) {
-  .pt-layout { max-width: none; grid-template-columns: minmax(435px, 62%) minmax(0, 1fr); align-items: center; }
+  .pt-layout { max-width: none; grid-template-columns: clamp(435px, 62%, var(--telegram-width)) minmax(0, 1fr); align-items: center; }
   .pt-panel .pt-explain { padding: 15px 19px; }
 }
 @container (max-width: 674px) {
@@ -1895,13 +1926,13 @@ figure.pds {
   .pt-panel .pt-explain .pt-result small { width: 100%; }
 }
 @container (max-width: 365px) {
-  .pt-panel .pt-tabs button { font-size: 14px; padding-inline: 8px; }
+  .pt-panel .pt-tabs button { font-size: 14px; padding-inline: 6px; }
   .pt-panel .pt-tabs { padding: 4px; gap: 2px; }
   .pt-panel .pt-tabs .pt-expand { gap: 4px; }
   .pt-private span { font-size: 13px; }
   .pt-panel .pt-private { padding-right: 4%; }
 }
-@container (max-width: 302px) {
+@container (max-width: 330px) {
   .pt-panel .pt-tabs button { font-size: 13px; padding-inline: 5px; }
   .pt-panel .pt-tabs .pt-expand svg { display: none; }
 }

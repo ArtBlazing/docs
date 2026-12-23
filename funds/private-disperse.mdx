@@ -7,6 +7,7 @@ icon: "shuffle"
 import { PrivateDisperseDemo } from "/snippets/private-disperse.jsx";
 import { DisperseScreen } from "/snippets/private-disperse-screen.jsx";
 import { PrivateTransferPanel } from "/snippets/private-transfer-panel.jsx";
+import { CaptureViewer, TransferTranscript } from "/snippets/capture-viewer.jsx";
 
 <PrivateTransferPanel />
 
@@ -33,9 +34,9 @@ With wallets selected, **Configure** opens Cove Wallets at **Amounts** (step 3 o
 3. Choose **Over**. **Right away** sets every delay to zero. With **30m**, **1h**, **3h**, **6h**, **12h** or **24h**, one wallet starts right away and the others start within that window. Exchanges still need time to process each payment.
 4. Make any manual edits **last**. Each row has an amount, **Via** (exchange) and **After** (delay in minutes). Changing the total, Spread or Over can replace your edits. Check that **Rows total** matches your total.
 
-In this two-wallet example, 1,000 USDC splits into **575** and **425** before fees. Both delays are **0m**.
+In this two-wallet example, 1,000 USDC splits into **525** and **475** before fees. Both delays are **0m**.
 
-<DisperseScreen view="spread" src="/assets/guide-screenshots/private-disperse-spread.png" />
+<DisperseScreen view="spread" src="/assets/guide-screenshots/private-disperse-spread-native.png" />
 
 If **Wallets receive** appears, choose **USDC** or native **SOL** for the whole run. The paying wallet always sends Solana USDC. Changing the asset updates the quote and minimums.
 
@@ -53,7 +54,7 @@ Tap **Continue**. On **Confirm the run**, check **You send**, **Fees**, **They r
   <Accordion title="Why is Spread disabled or the amount below minimum?">
     Each wallet needs at least **12.50 USDC**. Ten wallets need at least **125 USDC** before any higher exchange minimums or fee checks. At the minimum there may be no room to vary amounts. Increase the total, choose fewer wallets or change a flagged route.
 
-    <DisperseScreen view="minimum" src="/assets/guide-screenshots/private-disperse-minimum.png" />
+    <DisperseScreen view="minimum" src="/assets/guide-screenshots/private-disperse-minimum-native.png" />
   </Accordion>
   <Accordion title="What if Configure opens an earlier step?">
     At **Which wallet pays?**, choose a funded wallet and tap **Continue**. At **Which wallets receive?**, select one profile and 1–10 of your own Solana wallets. Tap **Continue** to reach **Amounts**. Switching the receiving profile clears its selection.
