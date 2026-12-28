@@ -813,13 +813,16 @@ PQ20 on [pq20.org](https://pq20.org/#market) is a market for numbered inscriptio
 
 > Use cove to check the PQ20 inscription market on X Layer. Show my connected wallet, key status, OKB balance and the three cheapest listings with IDs and prices. Do not buy, sign or change anything.
 
-| Tool | Use | Access |
-|---|---|---|
-| `collectibles_market` | Read current listings, the wallet's items, native balance and `keyBackup`. Start here. | read |
-| `collectibles_buy` | Buy the cheapest eligible listings. Choose a `count` of 1–10 and a `maxTotalNative` in OKB for all items together. | RW |
-| `collectibles_list` | List one `itemId` at `priceNative` in OKB. The seller receives the proceeds after the 5% market fee if a buyer takes it. | RW |
-| `collectibles_cancel` | Cancel a listing by `itemId`. Check the result before relisting. | RW |
-| `collectibles_backup_key` | Save the encrypted backup unchanged under the returned file name. Keep the password from Telegram separate and out of chat. | RW |
+**Check the market with read access**
+
+- `collectibles_market` shows the cheapest listings, your items, OKB balance and `keyBackup` status. Reading the market places no order.
+
+**These four actions require read-write access**
+
+- `collectibles_buy` buys the cheapest eligible listings. Choose a `count` of 1–10 and a `maxTotalNative` in OKB for all items together.
+- `collectibles_list` offers one `itemId` for sale at `priceNative` in OKB. If it sells, the seller receives the proceeds after the 5% market fee.
+- `collectibles_cancel` cancels a listing by `itemId`. Check the result before relisting.
+- `collectibles_backup_key` returns an encrypted file. Save it unchanged under the returned file name. Keep the password from Telegram separate and out of chat.
 
 **Before buying**, read the [one-wallet walkthrough](https://www.cove.trade/learn/how-to-buy-pq20). A wallet already bound to another PQ20 key returns `other_key`. Keep the original key and wallet. Begin a separate purchase with a fresh wallet.
 
@@ -827,13 +830,19 @@ PQ20 on [pq20.org](https://pq20.org/#market) is a market for numbered inscriptio
 
 **Funding.** cove covers the network fee on these purchases. If OKB is short, the wallet's Solana USDC can fund up to USD 25 of additional OKB with a separate conversion fee. A completed top-up can remain even when a listing sells first. Check [OKB and pending purchases](https://www.cove.trade/learn/pq20-okb-gas-and-failed-buys).
 
+**Preview a first purchase in chat.** Fill in your own wallet name and total in OKB. The limit covers the inscriptions. A conversion fee, if needed, is separate.
+
+> Show me the cheapest PQ20 listing for [wallet name] on X Layer. My maximum for one inscription is [amount] OKB. Show the total, any OKB shortfall and any fees you can verify. Do not buy, top up, sign or change anything.
+
+Check the wallet and the price. The cheapest ID may change. The [first-order example](https://www.cove.trade/learn/how-to-buy-pq20#order) shows how to place a real order and verify ownership.
+
 **Before confirming**, check the wallet, item count and total limit. If cove returns `large_trade_confirmation_required`, nothing was purchased by that request. Only set `confirmLargeTrade` after the owner has reviewed and approved the amount.
 
 **Retries.** Buy, list and cancel require an `idempotencyKey` of 8 to 64 letters, digits, underscores or hyphens. If a request times out, check the wallet and the original request first. Use the same key and identical arguments to retrieve its result. A new key can create a second order. If a purchase stopped partway through, confirm the IDs acquired before considering a separate order.
 
 **Selling.** A listing is an offer. Check whether the wallet still holds the item before treating it as sold. See [how to sell and calculate proceeds](https://www.cove.trade/learn/sell-pq20-inscriptions).
 
-**Backup.** The first PQ20 action permanently binds the wallet to a key. One backup covers the wallet's current and future items. `backup_sent` only confirms that a file was issued. Check that you saved it and have the password. See the [backup guide](https://www.cove.trade/learn/pq20-key-backup).
+**Backup.** A wallet’s first signed PQ20 action permanently links it to a key. You can create a backup before the first purchase. One backup covers the wallet's current and future items. `backup_sent` only confirms that a file was issued. Check that you saved it and have the password. See the [backup guide](https://www.cove.trade/learn/pq20-key-backup).
 
 ### Perps tools
 
