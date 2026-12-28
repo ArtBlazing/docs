@@ -1,16 +1,16 @@
 ---
-title: Cove Agent MCP
+title: cove Agent MCP
 icon: "robot"
-description: "Connect an AI agent to your Cove trading account over the Model Context Protocol."
+description: "Connect cove to ChatGPT or Claude. Choose one wallet or a full account, approve in Telegram and use MCP to check or trade PQ20 on X Layer."
 ---
 
-Cove lets you connect an **AI agent** to your account through the **Model Context
+cove lets you connect an **AI agent** to your account through the **Model Context
 Protocol (MCP)**. Once connected, your agent can do what you do in the Telegram bot or
 mini app — check balances, research tokens, buy and sell, set limit orders and DCA
 ladders, manage profiles and wallets, and (if you allow it) withdraw, transfer, bridge,
 and fund wallets — all as MCP tools your agent calls directly.
 
-For a first connection and read-only workflow, see [Connect an AI trading agent to Cove with MCP](https://www.cove.trade/learn/ai-agent-trading-with-cove-mcp). This page is the detailed reference for tool arguments and permissions.
+New to MCP? The illustrated [ChatGPT guide](https://www.cove.trade/learn/connect-cove-mcp-to-chatgpt) and [Claude guide](https://www.cove.trade/learn/connect-cove-mcp-to-claude) show how to connect a single wallet in the browser. To check a listing or buy an inscription, follow [How to buy PQ20 on X Layer](https://www.cove.trade/learn/how-to-buy-pq20). For other trading workflows, see [cove MCP access and permissions](https://www.cove.trade/learn/ai-agent-trading-with-cove-mcp).
 
 <Card title="Perps with MCP" icon="chart-line" href="/builders/perps-mcp">
   Run a read-only market check, find your Perps wallet and preview a trade on Lighter.
@@ -27,19 +27,14 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 [Global vs Profile tokens](#global-vs-profile-tokens) for how to choose.
 
 <Note>
-  **Access is enabled by Cove, then controlled by you.** The MCP is off by default. Cove
-  switches on agent access for your **account** (once — not per profile or wallet). After
-  that, everything else is yours to manage in Telegram with **`/agent`** (or **`/mcp`**): which kind of
-  token, which wallets, whether money can leave, and how much an agent may spend.
-  See [Requesting access](#requesting-access).
+  Open [cove in Telegram](https://t.me/cove_trading_bot?start=ref_coveweb) and send `/agent`. If you see **Request Access**, tap it and wait for approval. You can then choose wallets, set limits and manage app connections for your account. See [Requesting access](#requesting-access).
 </Note>
 
 <Info>
   **Current capabilities**
 
   - **Global tokens** covering your whole account, alongside per-profile tokens.
-  - **Self-serve controls in `/agent`:** pick wallets, switch **Money-out** on per
-    wallet, and set your own **spending limits** — no support ticket needed.
+  - **Wallet controls in `/agent`** let you choose wallets, set **Withdraw** for each wallet on a Profile token and manage spending limits.
   - **Connect AI apps (OAuth):** connect apps that support MCP sign-in without pasting a
     token, approved from Telegram.
   - **Live tool discovery:** `get_capabilities` and `tools/list` show the current tool set for your token. Where your account has access, Lighter Perps tools cover market research, explicit funding, positions, TP/SL and limit orders.
@@ -69,6 +64,7 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - [Gas-surplus offers](#gas-surplus-offers)
 - [Notifications & webhooks](#notifications-&-webhooks)
 - [Tool reference](#tool-reference)
+- [PQ20 inscriptions on X Layer](#pq20-inscriptions-on-x-layer)
 - [Perps tools](#perps-tools)
 - [Errors & availability](#errors-&-availability)
 - [Need help?](#need-help)
@@ -89,8 +85,9 @@ wallets**, and you can have up to **5 live real profiles** (plus a paper profile
 - **Organise** *(Global token)* — create, rename, archive, and restore profiles; create
   and rename wallets; pick your primary (payout) wallet.
 - **Move funds** *(needs Money-out)* — withdraw to an external wallet, send USDC to
-  another Cove user, move tokens between your own wallets, bring USDC home from other
+  another cove user, move tokens between your own wallets, bring USDC home from other
   chains, buy aged wallets from the marketplace, and privately fund your own wallets.
+- **[Trade PQ20 inscriptions](#pq20-inscriptions-on-x-layer)** on X Layer. Check asking prices, buy the cheapest eligible listings, put one item up for sale or cancel a listing.
 - **[Trade Perps](/builders/perps-mcp)** — check Lighter markets, transfer funds, manage positions and place or cancel limit entries. Check `get_capabilities` for account access. Perps requires a real profile.
 
 Read-only tokens can see and research, but can never trade, change anything, or move
@@ -101,40 +98,24 @@ money.
 ## Quick start
 
 <Steps>
-  <Step title="Request agent access">
-    Ask Cove to enable agent access for your account — see
-    [Requesting access](#requesting-access).
+  <Step title="Open the bot in Telegram">
+    Send `/agent` in your private chat with [cove](https://t.me/cove_trading_bot?start=ref_coveweb). If prompted, tap **Request Access**. Wait for **Your AI agent access is on**, then send `/agent` again.
   </Step>
 
-  <Step title="Choose Global or Profile access">
-    Open `/agent` in Telegram and pick a mode:
+  <Step title="Choose one wallet or your full account">
+    For one wallet, switch to its profile in `/profiles`. Open `/agent` → **Profile agent token** → **Enable Agent Wallets**. If the pair exists, use **Manage Wallets**. Select just that wallet, leave **Withdraw** off and tap **Save**.
 
-    - **Global agent token** → **Create Global Tokens** → confirm **Enable Full Account
-      Access**; or
-    - **Profile agent token** (for the profile currently active in `/profiles`) →
-      **Manage Wallets** → choose wallets, set **Money-out** per wallet → **Save**.
+    **Global agent token** → **Create Global Tokens** → **Enable Full Account Access** grants read-write access across all current and future real wallets, including transfers and withdrawals. Only choose this if the app needs that access.
   </Step>
 
-  <Step title="Copy the token pair">
-    You get a **read** token and a **read-write** token, shown **once**, together with
-    ready-to-paste MCP configs and your MCP URL.
+  <Step title="Protect your tokens and set spending limits">
+    Keep both secret tokens private. If you need them for a client, save them securely when they appear. In **Set Limits**, choose positive **Per-Trade** and **Daily** limits in USD. Entering zero clears a limit.
   </Step>
 
-  <Step title="Connect your MCP client">
-    Use the MCP URL from the panel with `Authorization: Bearer <your-token>` — or, for a
-    Global token, use [Connect AI apps](#connecting-ai-apps-with-oauth) instead of
-    pasting a token.
-  </Step>
+  <Step title="Connect and check what the app can do">
+    For ChatGPT or Claude, use [Connect AI apps](#connecting-ai-apps-with-oauth) with a real Profile or Global token. For a read-only client, store a read-only Bearer token in the client's secure configuration. Keep secrets out of chat.
 
-  <Step title="Discover the available capabilities">
-    Have your agent call `get_capabilities` and `list_accounts` first. They tell it
-    exactly what this token can reach and do. Then try `get_balance`, `get_positions`,
-    and `search_tokens`, and `buy_token` / `sell_token` with the read-write token.
-  </Step>
-
-  <Step title="Set spending limits">
-    **Recommended:** use `/agent` → **Set Limits** before you let an agent trade
-    unattended.
+    Ask the agent to read `get_capabilities` and `list_accounts` without placing orders. Check the wallet names, permissions and spending limits before trading.
   </Step>
 </Steps>
 
@@ -172,20 +153,16 @@ available tools automatically. Example config:
 
 ## Requesting access
 
-MCP access is switched on **per Cove account**. **Open a support ticket** and ask for
-agent MCP access. Once it's on:
+Agent access applies to the whole cove account. Send `/agent` in a private chat with the bot. If you see **Request Access**, tap it once. **Request sent** means the request is pending. Wait for **Your AI agent access is on**, then open `/agent` again.
 
-- You create and manage all tokens yourself in `/agent` — Global or Profile, any
-  profile.
-- You choose which wallets a Profile token reaches, and whether each may move money.
-- You set your own spending limits.
+If the token panels are already visible, continue with [wallet selection](#global-vs-profile-tokens). You control the wallets, transfer permissions and spending limits for each Profile token.
 
 If access is later switched off for your account, every token and connected app stops
 working immediately. Your saved token settings stay in `/agent` so you can pick up where
 you left off if it's switched back on.
 
 <Note>
-  The `/agent` command isn't in the bot's command menu yet — type it directly.
+  You can type `/agent` directly even if you don't see it in the command menu.
 </Note>
 
 ---
@@ -195,12 +172,12 @@ you left off if it's switched back on.
 | | **Global agent token** | **Profile agent token** |
 |---|---|---|
 | **Reaches** | Every real wallet in every profile you own — **including ones you add later** | Only the wallets you select in **one** profile |
-| **Money-out** | **Included on every wallet** (read-write token) | Off unless you switch it on **per wallet** |
+| **Withdraw** (money-out) | **Included on every wallet** (read-write token) | Off unless you switch it on **per wallet** |
 | **Profile & wallet management** | Yes — create/archive/restore profiles, create wallets, set primary wallet | Rename its own selected wallets only |
 | **Bridge preference (`set_auto_bridge_mode`)** | Yes | No |
 | **Language setting** | Yes | No |
 | **Paper trading** | No — real wallets only | Yes, if created from a paper profile |
-| **Connect AI apps (OAuth)** | Yes | No — Bearer token only |
+| **Connect AI apps (OAuth)** | Yes, when switched on | Yes, when switched on for a real profile. Paper profiles use Bearer tokens. |
 | **How many** | One pair per account | One pair per profile |
 
 **Profile tokens are pinned**, like an exchange API key. The profile is the one active in
@@ -230,26 +207,28 @@ Every token mode gives you a **pair**:
 | Token | What it's for |
 |---|---|
 | **Read** | Look but don't touch — balances, positions, history, token research, settings, earnings, exports, marketplace and disperse quotes. |
-| **Read-write** | Everything the read token can do, **plus** trading, limit orders, settings changes, profile/wallet changes, and — where Money-out applies — withdrawals, transfers, bridging, marketplace purchases, and private disperse. |
+| **Read-write** | Everything the read token can do, **plus** trading, limit orders, settings changes, profile/wallet changes, and — where Money-out applies — withdrawals, transfers, bridging, wallet marketplace purchases, and private disperse. |
 
 Give your agent the **read** token if it only needs to watch and report, and the
 **read-write** token if it should act. Running a monitoring agent and a trading agent on
 the same wallets with different tokens is exactly what the pair is for.
 
-Tokens are shown **once**. Cove stores only a hash, so a lost token can't be recovered —
+Tokens are shown **once**. cove stores only a hash, so a lost token can't be recovered —
 rotate instead.
 
 ### Managing tokens in `/agent`
 
 | Button | What it does |
 |---|---|
-| **Copy URL** | Copies your MCP URL (Global tab). |
-| **Manage Wallets** | Choose the Profile token's wallets and per-wallet Money-out (Profile tab). **Select all** / **Deselect all** are available. |
+| **Copy URL** | Copy the public MCP server URL. Your wallet selection is confirmed in Telegram. |
+| **Manage Wallets** | Choose the wallets for a Profile token. Set **Withdraw** separately for each. **Select all** and **Deselect all** change the selection. |
 | **Set Limits** | Spending limits for this pair — see [Spending limits](#spending-limits). |
-| **Connect AI apps** | Turn OAuth connections on or off (Global tab, where available). |
+| **Connect AI apps** | Turn OAuth on or off for this real Profile or Global token. |
+| **Connected apps** | Check what each app can use and disconnect individual apps. |
 | **Set Webhook URL** | Optional fill/failure callbacks — see [Webhooks](#webhooks). |
 | **Rotate Tokens** | Issue a fresh pair; the old pair stops working immediately. Wallet selection, Money-out, limits, and webhook carry over. |
-| **Revoke This Token Pair** | Kill this pair. |
+| **Revoke This Token Pair** | Revoke this pair. |
+| **Revoke All Tokens** | Revoke every pair on your account. |
 
 - **Rotate any time** you suspect a token is exposed. Your rate limit and spending
   history follow *you*, not the token, so rotating never resets them.
@@ -257,12 +236,12 @@ rotate instead.
   and select them. (A Global token picks them up by itself.)
 - A wallet covered by a Profile token can't be moved to another profile until you revoke
   or re-scope the token.
-- Requirements: agent access enabled on your account, and a Cove account linked to
+- Requirements: agent access enabled on your account, and a cove account linked to
   Telegram (that's where agent notifications go).
 
 ### Managing tokens programmatically
 
-The HTTP token API is still available (authenticated with your normal Cove/Privy login,
+The HTTP token API is still available (authenticated with your normal cove/Privy login,
 30 requests/minute):
 
 | Route | What it does |
@@ -270,7 +249,7 @@ The HTTP token API is still available (authenticated with your normal Cove/Privy
 | `GET /agent/tokens` | List your tokens, including `accessMode` and `profileId`. |
 | `POST /agent/tokens` | Mint a **Profile** pair for the wallets you name (`accountIds`, 1–25). Replaces any existing pair for that profile. Always mints with **Money-out off**; can't mint Global tokens. |
 | `DELETE /agent/tokens/:id` | Revoke one token. |
-| `DELETE /agent/tokens/all` | Revoke **every** token you have (this is the only "revoke all" — it isn't in Telegram). |
+| `DELETE /agent/tokens/all` | Revoke every token. In Telegram, use **Revoke All Tokens**. |
 
 Spending limits, Money-out, and webhooks are set in Telegram only.
 
@@ -284,12 +263,9 @@ Each wallet a token reaches carries a **capability**, worked out fresh on every 
 |---|---|---|
 | **read** | Balances, positions, history, orders | Any token that reaches the wallet |
 | **trade** | Market & limit orders, settings changes | Read-write token on a selected wallet (Profile), or any real wallet (Global) |
-| **money_out** | Withdrawals, transfers, bridging, marketplace payments, disperse funding | Read-write token on a wallet where you switched **Money-out** on (Profile), or any real wallet (Global) |
+| **money_out** | Withdrawals, transfers, bridging, wallet marketplace payments, disperse funding | Read-write token on a wallet where you switched **Withdraw** on (Profile), or any real wallet (Global) |
 
-**Switching Money-out on for a Profile token:** `/agent` → Profile agent token → **Manage
-Wallets** → select the wallet → toggle **Money-out** → **Save**. A wallet has to be
-selected before Money-out can be switched on. There is no waiting period — it applies as
-soon as you save.
+**Withdraw** is the Telegram switch for money-out. For a Profile token, open `/agent` → **Profile agent token** → **Manage Wallets**. Select the wallet before changing **Withdraw**, then tap **Save**. Changes apply immediately. PQ20 trading does not require the Withdraw switch.
 
 Wallets that can't be used right now (a lost signer, a deleted wallet, an archived
 profile) are listed under `unavailableWallets` in `list_accounts` and `get_capabilities`
@@ -306,167 +282,96 @@ rather than silently disappearing.
 
 ## Connecting AI apps with OAuth
 
-Apps that support MCP sign-in can connect to Cove **without you pasting a token**. The
-connection is approved from your Telegram chat.
-
-**Requirements:** a **Global** read-write token with **Connect AI apps** switched **on**.
-Profile tokens and paper tokens are Bearer-only. If you don't see **Connect AI apps** in
-the Global tab, it isn't available on your account yet.
+Use **Connect AI apps** on either a real **Profile** token or a **Global** token. The app receives the chosen token's read-write permissions and shares its limits, including later changes. For one wallet, choose Profile and select only that wallet. Paper profiles and read-only access use Bearer credentials.
 
 ### Set up an OAuth connection
 
 <Steps>
-  <Step title="Create a Global token pair">
-    Open `/agent` → **Global agent token** and create the pair if you haven't.
+  <Step title="Enable one token">
+    In `/agent`, check the selected wallets and limits. Turn **Connect AI apps** on for the token you want and tap **Copy URL**. The switch starts off for each token. The URL is shared across tokens and contains no secret.
   </Step>
 
-  <Step title="Enable AI app connections">
-    Switch **Connect AI apps: ON**.
+  <Step title="Pick ChatGPT or Claude">
+    In [ChatGPT](https://www.cove.trade/learn/connect-cove-mcp-to-chatgpt), open **Plugins** → **Add** → **Add custom MCP server**. In [Claude](https://www.cove.trade/learn/connect-cove-mcp-to-claude), open **Connectors** → **+ Add** → **Add custom connector**. Paste the URL, choose OAuth and finish installing or connecting. Availability depends on your plan and workspace.
   </Step>
 
-  <Step title="Add Cove to the AI app">
-    Choose **Copy URL** and add it as a custom MCP connector in your AI app.
+  <Step title="Send the command to the bot">
+    Keep the approval page open in your browser. Select **Copy /start command** and send the complete command only to the official bot in your private Telegram conversation. The request expires after five minutes.
   </Step>
 
-  <Step title="Check the browser code">
-    The app opens a Cove page titled **"Approve this connection in Telegram"**, showing
-    the app's name, the address it will return to, and a **6-character verification code**.
+  <Step title="Review access and match the number">
+    If more than one token has **Connect AI apps** on, the bot asks **What can this app use?** Select the profile and check its wallet count. **All profiles and wallets** grants Global access. With only one eligible token, you go straight to review.
+
+    The app can choose its own name. Check where the browser will return, what wallets the app can use and whether it can send funds. Only tap the number from your own browser if you just started this connection and everything matches. Otherwise, tap **Cancel**.
   </Step>
 
-  <Step title="Open the request in Telegram">
-    Tap **Copy /start command** and send it to Cove in Telegram, or tap **Or open Cove in
-    Telegram**.
-  </Step>
+  <Step title="Return to the same browser tab">
+    Open a new conversation and enable cove. Check access before placing orders.
 
-  <Step title="Approve the matching request">
-    In Telegram, check the **"Connect an AI app?"** card. Tap **Connect** only if you
-    started this request **and the verification code matches** the browser page.
-  </Step>
-
-  <Step title="Finish connecting">
-    Return to your browser — the app finishes connecting.
+    > Show me the connected wallets and permissions. Do not trade, sign, transfer funds or make changes.
   </Step>
 </Steps>
 
-<Accordion title="Step-by-step visual walkthrough: Connecting Cove MCP to an AI agent" icon="robot">
-  <Steps>
-    <Step title="1. Enable AI App Connections in Telegram and copy your MCP URL">
-      Open Cove in Telegram and type `/agent`. Select the **Global agent token** tab. Toggle **Connect AI apps: ON**. Tap **Copy URL** to copy your global MCP server endpoint.
+<Accordion title="Step-by-step visual walkthrough: Connecting cove MCP to an AI agent" icon="robot">
+  [Watch the 2:20 lesson](https://www.cove.trade/learn/videos/buy-pq20-with-cove) or follow these steps. Screens are illustrations. Use your own wallet, URL and approval number.
 
-      <Frame caption="Enable Connect AI apps: ON in the Global agent token tab and copy your MCP URL.">
-        <img src="/assets/mcp-guide/1.jpg" alt="Telegram Cove /agent menu showing Global agent token tab and Connect AI apps toggle." />
-      </Frame>
-    </Step>
+  **1. Set up one wallet in Telegram**
 
-    <Step title="2. Open Plugins or Connectors in your AI application">
-      Launch your AI client (such as ChatGPT, SuperGrok, Claude, or OpenWebUI). Go to the settings or plugin section and select **Connectors**. Click **New Connector** in the top right corner.
+  Open [cove](https://t.me/cove_trading_bot?start=ref_coveweb) and send `/agent`. If asked, tap **Request Access** once. After approval, open `/agent` again. Choose **Profile agent token** → **Enable Agent Wallets** or **Manage Wallets**. Select one wallet, leave **Withdraw** off and save.
 
-      <Frame caption="Navigate to Connectors in your AI client settings and click New Connector.">
-        <img src="/assets/mcp-guide/2.jpg" alt="AI application settings interface with Connectors tab and New Connector button." />
-      </Frame>
-    </Step>
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/scope.webp" alt="The Profile token wallet picker in cove with one wallet selected and withdrawals off." />
 
-    <Step title="3. Add a custom connector">
-      In the connector options modal, choose **+ Custom: Add your own custom connector**.
+  Global access includes transfers and withdrawals from all your current and future real wallets. For this walkthrough, keep using Profile.
 
-      <Frame caption="Select Custom to configure a new manual MCP server endpoint.">
-        <img src="/assets/mcp-guide/3.jpg" alt="New Connector dialog with option to add a custom connector." />
-      </Frame>
-    </Step>
+  **2. Set limits and copy the server URL**
 
-    <Step title="4. Name the connector and paste your MCP server URL">
-      Enter a recognizable name (for example, Cove Trading). Paste the **MCP URL** from `/agent` into **Server URL**, then click **Add Connector**. The screenshot shows a staging example. Use your own URL for a live account.
+  Under **Set Limits**, choose positive **Per-Trade** and **Daily** limits in USD. Zero clears a limit. Switch **Connect AI apps** on, then tap **Copy URL**. Neither chat app needs the two secret tokens.
 
-      <Frame caption="Enter your custom connector name and paste your copied Cove MCP URL.">
-        <img src="/assets/mcp-guide/4.jpg" alt="Custom Connector setup form with Name and Server URL fields." />
-      </Frame>
-    </Step>
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/server.webp" alt="The cove panel shows one wallet, Connect AI apps on and the Copy URL button." />
 
-    <Step title="5. Initiate OAuth authorization">
-      Your AI client launches a Cove OAuth authorization pop-up window titled **Approve this connection in Telegram**. Note the **6-character verification code** (for example, `ASHM-U`) displayed on screen.
+  **3. Pick one chat app in your browser**
 
-      <Frame caption="The Cove OAuth window displays the requesting application name and verification code.">
-        <img src="/assets/mcp-guide/5.jpg" alt="Cove OAuth approval pop-up showing verification code and Telegram redirect button." />
-      </Frame>
-    </Step>
+  Complete one option below. Both take you back to Telegram for approval.
 
-    <Step title="6. Click Open Cove in Telegram">
-      Click **Open Cove in Telegram**. The pop-up window switches state to **Waiting for your approval in Telegram**.
+  **ChatGPT** · [Video at 0:49](https://www.cove.trade/learn/videos/buy-pq20-with-cove?t=49) · [Full guide](https://www.cove.trade/learn/connect-cove-mcp-to-chatgpt)
 
-      <Frame caption="Click Open Cove in Telegram to send the approval request to your Telegram app.">
-        <img src="/assets/mcp-guide/6.jpg" alt="OAuth popup window showing waiting status for Telegram approval." />
-      </Frame>
-    </Step>
+  In [Plugins](https://chatgpt.com/plugins), choose **Add** → **Add custom MCP server**. Name it cove, paste the server URL and choose OAuth. Review the warning, then select **Create as a plugin** if you agree. Install and connect when prompted.
 
-    <Step title="7. Verify the code and approve in Telegram">
-      In Telegram, Cove displays a **Connect an AI app?** approval request. Confirm that the self-reported app name and 6-character verification code match your browser window, then tap **Connect**.
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/chatgpt.webp" alt="ChatGPT form with Server URL, OAuth and Create as a plugin." />
 
-      <Frame caption="Check that the verification code matches your browser window, then tap Connect in Telegram.">
-        <img src="/assets/mcp-guide/7.jpg" alt="Telegram chat prompt asking to confirm connection with matching verification code." />
-      </Frame>
-    </Step>
+  **Claude** · [Video at 1:03](https://www.cove.trade/learn/videos/buy-pq20-with-cove?t=63) · [Full guide](https://www.cove.trade/learn/connect-cove-mcp-to-claude)
 
-    <Step title="8. Receive Telegram confirmation">
-      Telegram displays an approval confirmation: **AI app approved. Return to your browser to finish connecting.**
+  In [Connectors](https://claude.ai/customize/connectors), choose **+ Add** → **Add custom connector**. Paste the URL and continue. Check the name and OAuth, then choose **Add** → **Connect**.
 
-      <Frame caption="Telegram confirms the AI app connection approval.">
-        <img src="/assets/mcp-guide/8.jpg" alt="Telegram chat message confirming successful AI app approval." />
-      </Frame>
-    </Step>
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/claude.webp" alt="Claude custom connector with the cove server URL and OAuth sign-in." />
 
-    <Step title="9. Confirm active connection status in your AI app">
-      Return to your AI client window. Under the **Connected** connectors list, your Cove connector now displays a **✓ Added** badge.
+  **4. Approve the request you started**
 
-      <Frame caption="The Cove connector appears as connected with a ✓ Added indicator in your AI client.">
-        <img src="/assets/mcp-guide/9.jpg" alt="AI client connectors list showing Cove Staging as added." />
-      </Frame>
-    </Step>
+  On the cove page, choose **Copy /start command**. Send it in your private conversation with the official bot. Keep this browser tab open. [Video at 1:24](https://www.cove.trade/learn/videos/buy-pq20-with-cove?t=84)
 
-    <Step title="10. Execute trade commands using plain text prompts">
-      Prompt your AI agent with trading instructions in natural language (for example: "using my main wallet, buy \$5 worth of [token address]"). The agent calls Cove MCP trading tools, executes the market order, and returns full transaction details.
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/command.webp" alt="The cove approval page with Copy /start command and an example number." />
 
-      <Frame caption="Prompt your AI agent to execute market buys and inspect the structured fill output.">
-        <img src="/assets/mcp-guide/10.jpg" alt="AI agent chat interface demonstrating an executed buy command with fill details." />
-      </Frame>
-    </Step>
+  If the bot asks what the app can use, choose the profile with one wallet. Check the app, the domain it returns to, wallet count and **Send funds**. If everything matches, tap the number from your own browser. Cancel if something differs or someone sent you the request.
 
-    <Step title="11. Review real-time Telegram execution alerts">
-      Cove sends an instant notification to your Telegram chat (`🤖 Agent Buy / Buy Executed`), updating your position card, PnL, and active order guardrails.
+  <img width="1052" height="604" src="https://www.cove.trade/images/editorial/pq20/approval.webp" alt="Telegram approval for one wallet in Claude with three numbers to choose from." />
 
-      <Frame caption="Cove sends real-time execution receipts and live position tracking cards to Telegram.">
-        <img src="/assets/mcp-guide/11.jpg" alt="Telegram notification showing Agent Buy execution and updated token position card." />
-      </Frame>
-    </Step>
+  **5. Finish in the same browser tab**
 
-    <Step title="12. Manage and exit positions through conversation">
-      To sell holdings or adjust positions, chat naturally with your agent (for example: "Ok, sell the balance"). The agent triggers the sell order via MCP and provides a complete net summary.
+  Return to the tab to finish connecting. Start a new chat. Type **@** and choose cove in ChatGPT, or use **+** → **Connectors** in Claude.
 
-      <Frame caption="Chat with your agent to sell balances and manage positions conversationally over MCP.">
-        <img src="/assets/mcp-guide/12.jpg" alt="AI agent chat showing a completed position sell command with return calculations." />
-      </Frame>
-    </Step>
-  </Steps>
+  > Use cove to show the wallets you can access, their permissions and my spending limits. Do not trade, sign, transfer funds or make changes.
+
+  Check the response against your settings. An approved app can trade real funds. To remove its access, open `/agent` → **Connected apps**, select **Disconnect** for the app and check existing orders separately.
+
+  For an example with listings, prices and a first purchase, see [PQ20 inscriptions on X Layer](https://www.cove.trade/learn/how-to-buy-pq20).
 </Accordion>
 
-The request expires after **5 minutes**. The app name is self-reported by the app, so
-rely on the verification code, not the name.
+**Disconnect one app** in `/agent` → **Connected apps**. Check its permissions and return domain, then choose its **Disconnect** button. Other apps keep working. Existing orders stay open. Review them separately. To use a different token, disconnect the app and connect it again.
 
-**What a connected app gets:** exactly the Global read-write token's permissions and
-spending limits — **including any future changes** to them. There's no read-only or
-per-wallet OAuth grant; if you want to limit an app, use a Bearer token instead.
+**Turn off Connect AI apps** on a token to disconnect every app using that token. Turning it back on requires fresh approval. Rotating or revoking a pair also ends its app connections. These actions leave the other pairs' connections alone.
 
-**How long it lasts:** access tokens refresh automatically every hour. After **30 days**
-the app has to be approved again through Telegram.
-
-**Disconnecting apps:**
-
-- **Connect AI apps → OFF** disconnects **every** connected app. Turning it back on
-  requires fresh approvals.
-- **Rotating or revoking** the Global pair also disconnects every app, and turns
-  **Connect AI apps** off again.
-- There's no per-app disconnect yet — turn the toggle off and reconnect the apps you want.
-
-**For client authors:** Cove implements the standard MCP authorization flow — OAuth with
+Access credentials last an hour. Apps can refresh them for up to 30 days before a new approval is needed.
+**For client authors:** cove implements the standard MCP authorization flow — OAuth with
 **S256 PKCE**, public clients only (no client secret), scope `cove:agent` (plus optional
 `offline_access`). Discovery starts from the `WWW-Authenticate` header on an
 unauthenticated `POST /mcp` and `/.well-known/oauth-protected-resource`. Clients can
@@ -586,9 +491,10 @@ uncapped.
 | **Daily** | Total spend in any rolling 24-hour window. |
 
 **What counts as spend:** market and limit buys, DCA ladders (the full total, at
-creation), withdrawals and transfers, bridge authorizations, marketplace purchases and
+creation), withdrawals and transfers, bridge authorizations, wallet marketplace purchases and
 private-disperse funding (at their declared maximum), and accepted sell surcharges
 (see [Gas-surplus offers](#gas-surplus-offers)).
+For a [PQ20 purchase](#pq20-inscriptions-on-x-layer), the total OKB cap counts against your limits in USD. cove releases the unused portion once it can confirm how much was spent.
 Ordinary sells, stop-losses, take-profits, and trailing stops don't count.
 
 **How it adds up:**
@@ -599,7 +505,7 @@ Ordinary sells, stop-losses, take-profits, and trailing stops don't count.
   checked against the **calling** token's limits.
 - Still-open limit buys and pending workflows keep counting even after their window
   record ages out.
-- If Cove can't verify your open exposure, the trade is **refused** rather than risked.
+- If cove can't verify your open exposure, the trade is **refused** rather than risked.
 
 Your agent can read its own limits in `list_accounts` (`spendingLimits`). Refusals read
 like `Buy blocked: $100 exceeds per-trade limit of $50`.
@@ -625,14 +531,14 @@ built for agents:
   comes back asking you to confirm, and nothing is spent until you do. The confirmation is
   tied to the exact quote shown. See
   [Confirming high-impact trades](#confirming-high-impact-trades).
-- **Trades stay sellable.** A buy that would leave a position too small to ever sell is
+- **Spot token minimums.** A buy that would leave a position too small to sell is
   refused up front — the minimum is **\$2.50 on Solana** and **\$0.50 on other chains**
   (the \$1 minimum order also applies).
 - **Spending limits.** Set them yourself in `/agent` — see
   [Spending limits](#spending-limits).
 - **Read tokens can't spend.** A read-only token can't trade or move money at all.
 - **Money-out is opt-in** on Profile tokens, per wallet.
-- **No keys ever leave Cove.** No tool exports private keys or creates new credentials.
+- **Protect your keys.** Trading tools do not export wallet private keys. The [PQ20 backup tool](#pq20-inscriptions-on-x-layer) returns an encrypted file for a separate market key. Save it privately and keep the password from Telegram in a different place.
 - **You're always told.** Agent trades, holds, refusals, and money movements send a
   Telegram message to your linked account — see
   [Notifications](#notifications-&-webhooks).
@@ -742,7 +648,7 @@ action may already have started. Read the matching status tool (`get_balance`,
 
 ## Address-only buys, market guards, and warm quotes
 
-`buy_token` can omit `chainId` when you have a token contract address. Cove checks the
+`buy_token` can omit `chainId` when you have a token contract address. cove checks the
 candidate chains and selects one only when the tradeable chain can be established from
 liquidity. If the address trades on several chains, or another candidate's liquidity
 cannot be verified, it returns `ambiguous_chain` with candidate chains instead of
@@ -794,7 +700,7 @@ percentage or initials-based requests, proceed without this size prompt.
 
 ## Gas-surplus offers
 
-Some trades cost more in network fees than Cove sponsors. Instead of failing silently,
+Some trades cost more in network fees than cove sponsors. Instead of failing silently,
 the wallet comes back with a `surplusOffer` — the extra charge to go ahead.
 
 - For a failed market order, `get_trade_surplus_offer({ orderId })` returns the live
@@ -825,7 +731,7 @@ has a **Close** button to dismiss it.
 
 ### Webhooks
 
-Optionally, set a webhook on a token pair in `/agent` → **Set Webhook URL**. Cove `POST`s
+Optionally, set a webhook on a token pair in `/agent` → **Set Webhook URL**. cove `POST`s
 JSON to it for market and transfer orders:
 
 | Event | When |
@@ -886,7 +792,7 @@ Type `/mcp` if you prefer the short alias for the same Telegram agent controls a
 |---|---|---|---|
 | `search_tokens` | Find tokens by name or symbol. | read | — |
 | `get_token_info` | Detailed info for a token by address. | read | — |
-| `get_token_security_report` | Rug-check report — audit verdict, mint/freeze authority, top-10 holder concentration, holder count, liquidity locks, launchpad info. Same signal the Cove market panel shows. | read | — |
+| `get_token_security_report` | Rug-check report — audit verdict, mint/freeze authority, top-10 holder concentration, holder count, liquidity locks, launchpad info. Same signal the cove market panel shows. | read | — |
 
 ### Trade
 
@@ -900,6 +806,34 @@ Type `/mcp` if you prefer the short alias for the same Telegram agent controls a
 
 Buys use the wallet profile's slippage setting; a sell can pass `slippageBps` for that
 call. Check `get_settings` for the stored and effective profile values.
+
+### PQ20 inscriptions on X Layer
+
+PQ20 on [pq20.org](https://pq20.org/#market) is a market for numbered inscriptions priced in OKB. Use the collectibles tools with the ID of one **real** wallet in `accountId` and `"pq20"` in `marketId`. Each listing represents one inscription. The regular `buy_token` and `sell_token` routes handle a different kind of asset.
+
+> Use cove to check the PQ20 inscription market on X Layer. Show my connected wallet, key status, OKB balance and the three cheapest listings with IDs and prices. Do not buy, sign or change anything.
+
+| Tool | Use | Access |
+|---|---|---|
+| `collectibles_market` | Read current listings, the wallet's items, native balance and `keyBackup`. Start here. | read |
+| `collectibles_buy` | Buy the cheapest eligible listings. Choose a `count` of 1–10 and a `maxTotalNative` in OKB for all items together. | RW |
+| `collectibles_list` | List one `itemId` at `priceNative` in OKB. The seller receives the proceeds after the 5% market fee if a buyer takes it. | RW |
+| `collectibles_cancel` | Cancel a listing by `itemId`. Check the result before relisting. | RW |
+| `collectibles_backup_key` | Save the encrypted backup unchanged under the returned file name. Keep the password from Telegram separate and out of chat. | RW |
+
+**Before buying**, read the [one-wallet walkthrough](https://www.cove.trade/learn/how-to-buy-pq20). A wallet already bound to another PQ20 key returns `other_key`. Keep the original key and wallet. Begin a separate purchase with a fresh wallet.
+
+**Price and execution.** If the initial set exceeds the cap, the request stops with `price_moved`. Each item uses a separate transaction. A sold listing can be replaced within the cap. A partial result is final. Check `stopped`, `nextAction` and the wallet's items. Try the [sweep example](https://www.cove.trade/learn/pq20-sweep).
+
+**Funding.** cove covers the network fee on these purchases. If OKB is short, the wallet's Solana USDC can fund up to USD 25 of additional OKB with a separate conversion fee. A completed top-up can remain even when a listing sells first. Check [OKB and pending purchases](https://www.cove.trade/learn/pq20-okb-gas-and-failed-buys).
+
+**Before confirming**, check the wallet, item count and total limit. If cove returns `large_trade_confirmation_required`, nothing was purchased by that request. Only set `confirmLargeTrade` after the owner has reviewed and approved the amount.
+
+**Retries.** Buy, list and cancel require an `idempotencyKey` of 8 to 64 letters, digits, underscores or hyphens. If a request times out, check the wallet and the original request first. Use the same key and identical arguments to retrieve its result. A new key can create a second order. If a purchase stopped partway through, confirm the IDs acquired before considering a separate order.
+
+**Selling.** A listing is an offer. Check whether the wallet still holds the item before treating it as sold. See [how to sell and calculate proceeds](https://www.cove.trade/learn/sell-pq20-inscriptions).
+
+**Backup.** The first PQ20 action permanently binds the wallet to a key. One backup covers the wallet's current and future items. `backup_sent` only confirms that a file was issued. Check that you saved it and have the password. See the [backup guide](https://www.cove.trade/learn/pq20-key-backup).
 
 ### Perps tools
 
@@ -985,12 +919,12 @@ All of these are **irreversible**, act on **one wallet** (`accountId`), take an
 |---|---|---|---|
 | `withdraw_usdc` | Withdraw USDC to an external wallet — a set `amount` (min \$1.50) or `max` to drain — on a chosen destination chain. Cross-chain withdrawals cost a flat \$0.25; same-chain Solana withdrawals have no flat fee. | RW + money-out | one |
 | `withdraw_token` | Send a position token (or native SOL) to an external address on the same chain, by `percent`. **Solana only** for agents today. | RW + money-out | one |
-| `transfer_usdc` | Send Solana USDC to another Cove user by their Telegram username. | RW + money-out | one |
+| `transfer_usdc` | Send Solana USDC to another cove user by their Telegram username. | RW + money-out | one |
 | `transfer_token` | Move a token to another wallet you own on the same chain, by `percent` or an exact `amountRaw`. **Solana only** for agents today. A Global token can move between profiles; a Profile token needs both wallets selected. | RW + money-out | one |
 
 ### Bridge
 
-Cove keeps trading USDC on its main chain (Solana). USDC that lands on another chain is
+cove keeps trading USDC on its main chain (Solana). USDC that lands on another chain is
 either brought back **automatically** or left for you to approve (**manual** — the
 default for new and imported wallets, shown as `parkedUsd`).
 
@@ -1002,7 +936,7 @@ default for new and imported wallets, shown as `parkedUsd`).
 ### Wallet marketplace
 
 Buy pre-existing **aged wallets** (wallets with real on-chain history) from an outside
-vendor on Solana, Ethereum, Base, BNB Chain, and Robinhood Chain. Cove pays from the wallet you
+vendor on Solana, Ethereum, Base, BNB Chain, and Robinhood Chain. cove pays from the wallet you
 choose and **imports the wallets straight into the profile you name** — no private key is
 ever shown to you or your agent.
 
@@ -1012,7 +946,7 @@ ever shown to you or your agent.
 | `marketplace_catalog` | Browse wallets with filters (tier, persona, timezone, balance, price, tx count, age…). Browsing reserves nothing. | read | — |
 | `marketplace_count` | How many wallets match your filters. | read | — |
 | `marketplace_facets` | Available tiers, personas, timezones, and ranges. | read | — |
-| `marketplace_presets` | Cove's preset filters. | read | — |
+| `marketplace_presets` | cove's preset filters. | read | — |
 | `marketplace_segments` | Sampled ranges for one dimension. | read | — |
 | `marketplace_prices` | Native token USD prices, for display. | read | — |
 | `marketplace_price_quote` | Estimated catalog price for 1–10 wallets — excludes payment fees and gas, and reserves nothing. | read | — |
@@ -1071,7 +1005,7 @@ Tools return a `code` alongside a readable message. The ones your agent will see
 | `insufficient_liquidity`, `route_output_too_low` | Pool too thin for this trade | Go smaller or check the pool; don't just re-fire. |
 | `not_tradeable` | Token is migrating/graduating | Try later. |
 | `transfer_restricted` | Token contract blocks transfers from this wallet | Stop and tell the user. |
-| `signer_lost` | Wallet lost its signing access | Stop — the user restores it in the Cove app. |
+| `signer_lost` | Wallet lost its signing access | Stop — the user restores it in the cove app. |
 | `funds_manual_bridge` | Funds are parked on another chain | User runs `/bridge`, or use `authorize_bridge`. |
 | `outcome_unknown` | A bridge/marketplace/disperse action may have started | Read its status; retry only with the same key. |
 | `global_required`, `profile_required` | Needs a Global token / needs an explicit `profileId` | Use the right token or pass `profileId`. |
@@ -1089,7 +1023,7 @@ Telegram's Agent panel."), or a spending-limit block ("Buy blocked: …").
 
 **Availability:**
 
-- Cove can pause the MCP globally for maintenance or emergencies; you'll get a clear
+- cove can pause the MCP globally for maintenance or emergencies; you'll get a clear
   "temporarily paused" / "disabled" response if so.
 - A feature that's switched off on the deployment still appears in `tools/list` and
   refuses when called — check `get_capabilities` to see what's enabled.
@@ -1099,6 +1033,4 @@ Telegram's Agent panel."), or a spending-limit block ("Buy blocked: …").
 
 ## Need help?
 
-Open a support ticket for anything — enabling agent access on your account, raising your
-rate limit, or help wiring up your agent. Wallet selection, Money-out, spending limits,
-webhooks, and connected apps are all self-serve in **`/agent`**.
+For initial access, send `/agent` and tap **Request Access** if offered. Contact support if you cannot request access, need a higher rate limit or have trouble connecting. Keep tokens, wallet keys and backup passwords private.
