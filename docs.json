@@ -226,12 +226,12 @@
     "primary": {
       "type": "button",
       "label": "Open Cove",
-      "href": "https://t.me/cove_trading_bot"
+      "href": "https://t.me/cove_trading_bot?start=ref_coveweb"
     }
   },
   "footer": {
     "socials": {
-      "telegram": "https://t.me/cove_trading_bot",
+      "telegram": "https://t.me/cove_trading_bot?start=ref_coveweb",
       "x": "https://x.com/covetrade",
       "website": "https://cove.trade"
     },
