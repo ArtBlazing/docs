@@ -1,6 +1,6 @@
 ---
 title: "Supported Chains"
-description: "See supported trading networks, including Elysium, and find the right funding options."
+description: "Check supported networks, including TON and Elysium, and choose the right deposit address for your trading balance."
 icon: "globe"
 ---
 
@@ -21,6 +21,7 @@ The token determines the trading chain; an ambiguous address opens a chain picke
 | Chain | Deposit address to use |
 |---|---|
 | Solana | Solana |
+| [TON (jettons)](/features/ton-trading) | For this trading flow, send **USDC on Solana** to **Deposit SOL**. |
 | Story | Check the current bot; its trading route was not active in this review |
 | Ethereum | Deposit EVM |
 | Base | Deposit EVM |
@@ -55,6 +56,14 @@ For token-specific workflows and risk checks, browse the [Cove network guides](h
   </Frame>
 </div>
 </Accordion>
+
+## Trade TON tokens with Solana USDC
+
+Select a cove wallet with spendable **USDC on Solana**. Turn off **Auto-buy on paste** in `/autobuy` and enable **Buy confirm** in **Settings → Trade Panel** before pasting a verified jetton master address. Check that the token panel shows **TON**.
+
+A supported buy delivers the jetton on TON. Selling it in cove returns USDC on Solana. You don't need to bridge funds manually or keep GRAM for gas. Never send a TON token to a Solana deposit address.
+
+[Buy and sell a TON jetton in Telegram](/features/ton-trading) · [Watch the sample trade](https://www.cove.trade/learn/videos/buy-ton-tokens-with-usdc)
 
 ## Trade tokens on Arc
 

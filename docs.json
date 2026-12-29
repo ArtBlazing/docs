@@ -64,6 +64,7 @@
             "group": "Trading",
             "pages": [
               "features/trading",
+              "features/ton-trading",
               "features/token-discovery",
               "features/token-panel",
               "features/multi-wallet-trading"

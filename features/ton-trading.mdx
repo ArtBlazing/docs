@@ -1,0 +1,82 @@
+---
+title: "Trade TON tokens with USDC in Telegram"
+sidebarTitle: "TON tokens"
+description: "Follow a 20 USDC trade from your Solana balance to a TON jetton and back without manually bridging funds."
+icon: "arrows-rotate"
+---
+
+import { TonTradingVideo } from "/snippets/ton-trading-video.jsx";
+
+In [cove on Telegram](https://t.me/cove_trading_bot?start=ref_coveweb), you can swap USDC on Solana for a supported token on The Open Network (TON). These tokens are called **jettons**. A filled buy delivers the jetton on TON to your selected cove wallet. When you sell, you receive USDC on Solana.
+
+cove handles the cross-chain part of the trade. You don't need to bridge funds manually, connect Tonkeeper, or buy Gram (GRAM, formerly Toncoin) for gas. Trading fees and price impact still apply.
+
+[Watch the 54-second example](https://www.cove.trade/learn/videos/buy-ton-tokens-with-usdc) or [try a simulated buy](https://www.cove.trade/learn/how-to-buy-ton-tokens#example) without placing an order.
+
+<Accordion title="Play the example here">
+  <TonTradingVideo />
+
+  [Open the transcript and chapters](https://www.cove.trade/learn/videos/buy-ton-tokens-with-usdc)
+</Accordion>
+
+## Buy a TON token
+
+### 1. Check your USDC
+
+Open `/start`, select one wallet, and check its **Balance**. If it already has enough spendable USDC for the order and fees, skip the deposit.
+
+To [add USDC on Solana](/essentials/getting-started), open `/deposit` and copy your own address under **Deposit SOL**. At the sending wallet, choose **USDC** on **Solana**. Wait for the credit to appear in **Balance**.
+
+<Warning>
+  Never send a TON token to a Solana deposit address. Use the jetton master only to look up the token. Never send funds to it.
+</Warning>
+
+### 2. Turn on confirmations
+
+Before you paste anything, open `/autobuy` and switch **Auto-buy on paste** off. In `/settings` → **Trade Panel**, enable **Buy confirm** and **Sell confirm**. Otherwise, pasting an address or selecting an amount can place a real order immediately.
+
+### 3. Check the jetton master
+
+Find the token's master address on the issuer's website and compare it with the token page on [Tonviewer](https://tonviewer.com/). Anyone can copy a ticker or logo. A liquidity pool and a holder's jetton wallet each have their own address.
+
+Paste the verified master into cove. Check **TON**, the full address, and the selected wallet. If two addresses look different, [compare TON address formats](https://www.cove.trade/learn/ton-jetton-master-address#example) before proceeding.
+
+### 4. Review the amount and the quote
+
+In **Buying → \$x**, enter `20` for a 20 USDC buy. Entering `20%` here requests a share of the token's total supply. Check the size, quoted output, fees, and any price impact warnings. Confirm once only if you accept the trade.
+
+### 5. Find the token in Positions
+
+Wait for **Buy Executed**. Check **Spent** and **Received** on the receipt. Open [Positions](/features/positions) in the same wallet and filter **Chains** to **TON**.
+
+For example, start with 50 USDC. A 20 USDC buy plus a 0.95 USDC trading fee leaves 29.05 USDC when there are no other costs. If the order filled for 8,000 fictional SAMPLE jettons, those 8,000 appear on TON. Your Solana address does not receive a copy of the token.
+
+## Sell a TON jetton for USDC on Solana
+
+1. Open **Positions** and select the jetton. Check which wallets are selected.
+2. Open **Selling** and choose a portion. With just the example wallet selected, **25%** selects 2,000 of the 8,000 SAMPLE jettons. The percentage applies to each selected holding.
+3. Review the proceeds and costs, then confirm once. After a successful sale, check the receipt, the 6,000 remaining jettons, and the USDC credit in **Balance**.
+
+If a sale is pending, check its status before trying again. A TON fill and the USDC credit can appear at different times. [Check a pending trade](https://www.cove.trade/learn/ton-swap-failed) or [calculate your net USDC](https://www.cove.trade/learn/sell-ton-jettons-for-usdc#example).
+
+[Watch the sale step](https://www.cove.trade/learn/videos/buy-ton-tokens-with-usdc?t=42)
+
+## Common questions
+
+### Can I sell jettons that are in Tonkeeper?
+
+Pasting a master opens the market. It does not give cove control of another wallet. This walkthrough sells a position held by your selected cove wallet. For tokens you keep in Tonkeeper, use a route that lets that wallet approve the swap.
+
+### Can I buy Gram by pasting a jetton address?
+
+Gram is TON's native coin and has no jetton master. This guide covers tokens issued on TON. A jetton using the name GRAM could be a different asset.
+
+### Why is there a fee if I don't need gas?
+
+cove sponsors up to \$5 in network gas per supported trade. Trading fees are separate. Your saved [Gas surplus budget](/features/settings/guardrails#gas-surplus-budget) can authorize an extra cost above that cap automatically. Check [fees and gas sponsorship](/essentials/fees-structure) and [compare the full cost of two quotes](https://www.cove.trade/learn/best-ton-trading-bots#quotes).
+
+### Why can I see a chart but no buy or sell quote?
+
+A token can have price history without enough liquidity for your order. Check that the network, master, and size are correct. A buy quote does not guarantee a later sale. [Check the token and its pool](https://www.cove.trade/learn/dexscreener-ton-tokens) before you trade.
+
+[See all TON trading guides](https://www.cove.trade/chains/ton)
