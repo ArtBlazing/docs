@@ -1,8 +1,23 @@
 ---
 title: cove Agent MCP
 icon: "robot"
-description: "Connect cove to ChatGPT or Claude. Choose one wallet or a full account, approve in Telegram and use MCP to check or trade PQ20 on X Layer."
+description: "Send this link to your AI and tell it what you want to do."
 ---
+
+<div className="cove-mcp-start">
+  {/* Pass plain text so Mintlify doesn't expand the copied URL into a Markdown link. */}
+  <Prompt
+    description="Use this guide to help me connect cove. Show me what to click, one step at a time. `https://docs.cove.trade/builders/mcp-tools`"
+    children={"Use this guide to help me connect cove. Show me what to click, one step at a time.\nhttps://docs.cove.trade/builders/mcp-tools"}
+  />
+
+  <div className="cove-mcp-next">
+    <span>For example, “Check PQ20 prices on X Layer.”</span>
+    <a href="https://www.cove.trade/learn/videos/buy-pq20-with-cove"><Icon icon="circle-play" /> Watch setup (2:20)</a>
+  </div>
+</div>
+
+## How cove MCP works
 
 cove lets you connect an **AI agent** to your account through the **Model Context
 Protocol (MCP)**. Once connected, your agent can do what you do in the Telegram bot or
