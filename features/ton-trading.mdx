@@ -9,7 +9,7 @@ import { TonTradingVideo } from "/snippets/ton-trading-video.jsx";
 
 In [cove on Telegram](https://t.me/cove_trading_bot?start=ref_coveweb), you can swap USDC on Solana for a supported token on The Open Network (TON). These tokens are called **jettons**. A filled buy delivers the jetton on TON to your selected cove wallet. When you sell, you receive USDC on Solana.
 
-cove handles the cross-chain part of the trade. You don't need to bridge funds manually, connect Tonkeeper, or buy Gram (GRAM, formerly Toncoin) for gas. Trading fees and price impact still apply.
+cove handles the cross-chain part of the trade. You don't need to bridge funds manually, connect a separate wallet, or buy Gram (GRAM, formerly Toncoin) for gas. Trading fees and price impact still apply.
 
 [Watch the 54-second example](https://www.cove.trade/learn/videos/buy-ton-tokens-with-usdc) or [try a simulated buy](https://www.cove.trade/learn/how-to-buy-ton-tokens#example) without placing an order.
 
@@ -65,7 +65,9 @@ If a sale is pending, check its status before trying again. A TON fill and the U
 
 ### Can I sell jettons that are in Tonkeeper?
 
-Pasting a master opens the market. It does not give cove control of another wallet. This walkthrough sells a position held by your selected cove wallet. For tokens you keep in Tonkeeper, use a route that lets that wallet approve the swap.
+Tonkeeper is now Keeper. A position held at a different Keeper address stays there. Pasting the jetton master in cove does not authorize a sale from that address. Use **Positions** for jettons in your selected cove wallet.
+
+[Compare Keeper, Walt and cove](https://www.cove.trade/learn/tonkeeper-vs-telegram-wallet) to see which balance you can use. You can also [see how a sale changes both balances](https://www.cove.trade/chains/ton#solana-to-ton) without placing an order.
 
 ### Can I buy Gram by pasting a jetton address?
 
